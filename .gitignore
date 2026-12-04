@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+Remediation_Check_*.xlsx
+.DS_Store

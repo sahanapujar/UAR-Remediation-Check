@@ -1,0 +1,332 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAR Remediation Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head><body>
+<style>
+/* VOICE work: an audit control tool used by UAR / recertification analysts
+   IDEA an engineering datasheet: a test sheet that states PASS/FAIL per revoke, with the evidence beside it
+   PICTURE the revoke outcome strip: every revoke decision as one long bar split into remediated, still direct, still inherited, account missing
+   COLOUR white, black ink, cobalt #1240e0 title strip, pale cobalt zones; flags red / amber / green
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: cobalt strip, three drop zones in a row, verdict + figures + strip, then exceptions table; phone: stacked in the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#eef1fb);--mut:light-dark(#4a5163,#a5adc4);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dbef,#2a3352);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--fail:light-dark(#c8231a,#ff6b5e);--failbg:light-dark(#fde4e1,#3a1714);--rev:light-dark(#8a6100,#f5c04a);--revbg:light-dark(#fff2cf,#352a0d);--pass:light-dark(#0f7a52,#4fd39c);--passbg:light-dark(#dcf5e9,#0f2e22);--nest:light-dark(#7a1fb8,#c58bff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--co);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,3vw,36px))}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px}
+.strip h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.strip p{margin:8px 0 0;max-width:62ch;color:#dfe6ff}
+.lock{display:flex;gap:8px;align-items:center;font-size:14px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:6px}
+.drops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drop{position:relative;border:1.5px dashed var(--line);background:var(--zone);border-radius:8px;padding:16px;min-height:132px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--co2)}
+.drop.has{border-style:solid;border-color:var(--co2)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:600}
+.drop .n{font-size:13px;color:var(--mut)}
+.drop .f{margin-top:auto;font-size:14px;font-weight:600;color:var(--co2);overflow-wrap:anywhere}
+.drop .f.none{color:var(--mut);font-weight:400}
+.step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--co);color:#fff;font-size:13px;font-weight:600;margin-right:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button{font:600 15px Inter,sans-serif;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer;border:1.5px solid var(--co2);background:transparent;color:var(--co2)}
+button.pri{background:var(--co);border-color:var(--co);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.drop:focus-within{outline:3px solid color-mix(in srgb,var(--co2) 45%,transparent);outline-offset:2px}
+.msg{font-size:14px;color:var(--mut)}
+.err{color:var(--fail);font-weight:600}
+details.ov{margin-top:12px;font-size:14px}
+details.ov summary{cursor:pointer;color:var(--mut)}
+.ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px 14px;margin-top:10px}
+.ovg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+input[type=text],input[type=search]{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-top:3px solid var(--ink);padding-top:14px}
+.verdict h2{font-size:clamp(28px,3.6vw,40px)}
+.verdict h2.bad{color:var(--fail)}
+.verdict h2.ok{color:var(--pass)}
+.src{font-size:13px;color:var(--mut)}
+.warn{margin-top:10px;background:var(--revbg);color:var(--ink);border-left:4px solid var(--rev);padding:10px 12px;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig1{padding:12px 14px 12px 0}
+.fig1+.fig1{padding-left:14px;border-left:1px solid var(--line)}
+.fig-n{font-size:clamp(30px,3.4vw,42px);font-weight:600;white-space:nowrap}
+.fig-l{font-size:13px;color:var(--mut)}
+.c-fail{color:var(--fail)}.c-pass{color:var(--pass)}.c-rev{color:var(--rev)}
+.bars{margin-top:22px;display:grid;gap:18px}
+.bar-h{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.bar-h b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+.bar{display:flex;height:46px;border-radius:4px;overflow:hidden;background:var(--zone)}
+.seg{height:100%;display:flex;align-items:center;padding:0 8px;color:#fff;font:600 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;transition:flex-grow .5s}
+.s-pass{background:var(--pass)}.s-direct{background:var(--fail)}.s-nest{background:var(--nest)}.s-rev{background:var(--rev)}
+:root .s-rev,:root .s-pass{color:light-dark(#fff,#0a0d18)}
+:root .s-direct,:root .s-nest{color:light-dark(#fff,#0a0d18)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--mut)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mut);padding:10px 12px}
+.tab.on{color:var(--ink);border-bottom-color:var(--co2)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.chip{padding:7px 12px;min-height:38px;font-size:14px;border-color:var(--line);color:var(--mut)}
+.chip.on.FAIL{background:var(--failbg);border-color:var(--fail);color:var(--fail)}
+.chip.on.REVIEW{background:var(--revbg);border-color:var(--rev);color:var(--rev)}
+.chip.on.PASS{background:var(--passbg);border-color:var(--pass);color:var(--pass)}
+.tools input{flex:1 1 220px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);background:var(--zone);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.path{font-size:13px;color:var(--nest);overflow-wrap:anywhere}
+.flag{display:inline-block;font-weight:700;font-size:12px;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.flag.FAIL{background:var(--failbg);color:var(--fail)}.flag.REVIEW{background:var(--revbg);color:var(--rev)}.flag.PASS{background:var(--passbg);color:var(--pass)}
+.more{font-size:13px;color:var(--mut);margin-top:8px}
+.sum td:first-child{font-weight:600;white-space:nowrap}
+.sum td:nth-child(2){font-family:"Space Grotesk",sans-serif;font-weight:600;white-space:nowrap}
+.sum td:last-child{color:var(--mut)}
+.sum tr.sub td:first-child{padding-left:26px;font-weight:500}
+.sum tr.sub2 td:first-child{padding-left:42px;font-weight:500}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:820px){.drops{grid-template-columns:minmax(0,1fr)}.drop{min-height:auto}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding:10px 8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px;flex:none}.sum td:first-child{white-space:normal}.fig1+.fig1{border-left:0;padding-left:0}.fig1{padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.seg{transition:none}}
+</style>
+
+<header class="band strip">
+  <div class="wrap">
+    <div>
+      <h1>UAR Remediation Check</h1>
+      <p>Proves that every access marked for removal in the review is actually gone from Active Directory, including access a user still inherits through nested groups.</p>
+    </div>
+    <div class="lock"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7V4.5a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Files are read in this browser. Nothing is uploaded.</div>
+  </div>
+</header>
+
+<section class="band" style="padding-bottom:8px">
+  <div class="wrap">
+    <div class="drops">
+      <label class="drop" id="d-review"><input type="file" id="f-review" accept=".xlsx,.xls,.csv"><b><span class="step">1</span>Review decisions</b><span class="n">SailPoint or any cert export: user, entitlement, decision</span><span class="f none" id="n-review">Drop file or click</span></label>
+      <label class="drop" id="d-ad"><input type="file" id="f-ad" accept=".xlsx,.xls,.csv"><b><span class="step">2</span>AD membership export</b><span class="n">Source of truth: sAMAccountName and MemberOf</span><span class="f none" id="n-ad">Drop file or click</span></label>
+      <label class="drop" id="d-nest"><input type="file" id="f-nest" accept=".xlsx,.xls,.csv"><b><span class="step">3</span>Group nesting export <span style="font-weight:400;font-size:14px;color:var(--mut)">optional</span></b><span class="n">Each group and its MemberOf. Needed to catch inherited access.</span><span class="f none" id="n-nest">Drop file or click</span></label>
+    </div>
+    <details class="ov"><summary>Column overrides, only if auto-detect picks the wrong column</summary>
+      <div class="ovg">
+        <label>Review: user column<input type="text" id="o-review_user"></label>
+        <label>Review: entitlement column<input type="text" id="o-review_ent"></label>
+        <label>Review: decision column<input type="text" id="o-review_decision"></label>
+        <label>AD: user column<input type="text" id="o-ad_user"></label>
+        <label>AD: groups / MemberOf column<input type="text" id="o-ad_groups"></label>
+      </div>
+    </details>
+    <div class="actions">
+      <button class="pri" id="run" disabled>Run check</button>
+      <button id="sample">Load 100-account sample</button>
+      <button id="clear">Clear files</button>
+      <span class="msg" id="msg">Loading…</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="out" hidden style="padding-top:18px">
+  <div class="wrap">
+    <div class="verdict"><h2 id="v-h"></h2><span class="src" id="v-src"></span></div>
+    <div id="v-warn"></div>
+    <div class="figs" id="figs"></div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band" id="detail" hidden style="padding-top:8px">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-t="rows" id="t-rows">Exceptions</button>
+      <button class="tab" data-t="sum" id="t-sum">Summary and metric definitions</button>
+    </div>
+    <div id="p-rows">
+      <div class="tools">
+        <button class="chip FAIL on" data-f="FAIL">FAIL</button>
+        <button class="chip REVIEW on" data-f="REVIEW">REVIEW</button>
+        <button class="chip PASS" data-f="PASS">PASS</button>
+        <input type="search" id="q" placeholder="Filter by user or group">
+        <button id="copy">Copy rows for Excel</button>
+      </div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Account</th><th>Entitlement</th><th>Decision</th><th>In AD</th><th>Enabled</th><th>Direct</th><th>Nested</th><th>Nesting path</th><th>Flag</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="more" id="more"></div>
+    </div>
+    <div id="p-sum" hidden>
+      <div class="scroll"><table class="sum stack"><thead><tr><th>Metric</th><th>Value</th><th>What it means</th></tr></thead><tbody id="sum"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot"><div class="wrap">The sample is generated test data: 100 accounts, 456 review lines, with deleted, disabled and nested-group cases. The same engine ships as a Python app and CLI that writes the full evidence workbook.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---------- engine (port of remediation_check.py) ---------- */
+const ALIASES={
+ user:["samaccountname","sam account name","samid","sam id","accountname","account name","account","userid","user id","loginid","login id","login","username","user name","nativeidentity","native identity","identity","employeeid"],
+ ent:["entitlement","entitlementvalue","entitlement value","adgroup","ad group","group","groupname","group name","permission","permissions","access","value","attribute value"],
+ decision:["decision","action","status","reviewdecision","review decision","certification decision","outcome","result"],
+ groups:["memberof","member of","groups","group","groupname","group name","adgroup","ad group","permission","permissions","entitlement"]};
+const normCol=c=>String(c).toLowerCase().replace(/_/g,' ').replace(/[^a-z0-9 ]/g,'').trim();
+const nosp=s=>s.replace(/ /g,'');
+function pick(cols,key,ov,excl=[]){
+  if(ov){if(!cols.includes(ov))throw new Error(`Column "${ov}" not found. Available: ${cols.join(', ')}`);return ov}
+  const normed=new Map();cols.filter(c=>!excl.includes(c)).forEach(c=>normed.set(normCol(c),c));
+  for(const a of ALIASES[key])for(const [nc,o] of normed)if(nc===a||nosp(nc)===nosp(a))return o;
+  throw new Error(`Could not detect the ${({user:'user',ent:'entitlement',decision:'decision',groups:'groups / MemberOf'})[key]} column. Columns found: ${cols.join(', ')}. Use a column override.`);
+}
+const normUser=v=>{if(v==null)return'';let s=String(v).trim();if(!s)return'';s=s.split('\\').pop().split('@')[0];return s.toLowerCase()};
+function normGroup(v){if(v==null)return'';let s=String(v).trim();const m=s.match(/^\s*cn=((?:\\,|[^,])+)/i);if(m)s=m[1].replace(/\\,/g,',');s=s.split('\\').pop();return s.trim().toLowerCase()}
+const splitGroups=v=>v==null||!String(v).trim()?[]:String(v).split(/[;|\n\r]+/).map(x=>x.trim()).filter(Boolean);
+const REVOKE=new Set(["revoke","revoked","remove","removed","remediate","remediated","deny","denied","reject","rejected","delete","revocation","remove access"]);
+const APPROVE=new Set(["approve","approved","keep","retain","certify","certified","allow","allowed","maintain","accept","accepted"]);
+function classify(v){const s=String(v??'').trim().toLowerCase();
+  if(REVOKE.has(s)||["revok","remov","reject","deni","deny"].some(w=>s.includes(w)))return'Revoke';
+  if(APPROVE.has(s)||["approv","certif","keep","retain"].some(w=>s.includes(w)))return'Approve';return'Other'}
+
+function readSheet(buf){const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(ws,{raw:false,defval:''});
+  return rows.map(r=>{const o={};for(const k in r)o[String(k).trim()]=r[k];return o})}
+const colsOf=rows=>rows.length?Object.keys(rows[0]):[];
+
+function reconcile(rv,ad,nest,ov){
+  const rc=colsOf(rv),ac=colsOf(ad);
+  const rU=pick(rc,'user',ov.review_user),rE=pick(rc,'ent',ov.review_ent,[rU]),rD=pick(rc,'decision',ov.review_decision,[rU,rE]);
+  const aU=pick(ac,'user',ov.ad_user),aG=pick(ac,'groups',ov.ad_groups,[aU]);
+  const aEn=ac.find(c=>["enabled","account enabled","status"].includes(normCol(c)))||null;
+  const accts=new Set(),mem=new Set(),en={},direct={};
+  for(const r of ad){const u=normUser(r[aU]);if(!u)continue;accts.add(u);if(aEn)en[u]=String(r[aEn]).trim();
+    for(const g of splitGroups(r[aG])){const ng=normGroup(g);mem.add(u+'\u0001'+ng);(direct[u]??=new Set()).add(ng)}}
+  const parents={};let nG=null,nC=null;
+  if(nest){const nc=colsOf(nest);
+    nG=nc.find(c=>["groupname","group","name","samaccountname","cn","distinguishedname"].includes(nosp(normCol(c))))||null;
+    nC=nc.find(c=>c!==nG&&["memberof","parentgroups","parentgroup","parent"].includes(nosp(normCol(c))))||null;
+    if(!nG||!nC)throw new Error(`Nesting file needs a group column and a MemberOf/parent column. Columns found: ${nc.join(', ')}`);
+    for(const r of nest){const ch=normGroup(r[nG]);if(ch){const s=(parents[ch]??=new Set());splitGroups(r[nC]).forEach(x=>s.add(normGroup(x)))}}}
+  const hasNest=Object.keys(parents).length>0;
+  const inh=u=>{const paths={};const q=[...(direct[u]||[])].sort().map(g=>[g,[g]]);const seen=new Set(q.map(x=>x[0]));
+    while(q.length){const [g,p]=q.shift();for(const pa of [...(parents[g]||[])].sort()){if(!seen.has(pa)){seen.add(pa);paths[pa]=[...p,pa];q.push([pa,[...p,pa]])}}}return paths};
+  const cache={},out=[];
+  for(const r of rv){const u=normUser(r[rU]),g=normGroup(r[rE]),dec=classify(r[rD]);const inA=accts.has(u);
+    const dir=mem.has(u+'\u0001'+g);if(!(u in cache))cache[u]=hasNest?inh(u):{};const via=cache[u][g];const inh_=!!via;
+    let st,fl;
+    if(dec==='Revoke'){
+      if(!inA)[st,fl]=["ACCOUNT NOT IN AD - Verify deletion/disablement evidence","REVIEW"];
+      else if(dir&&inh_)[st,fl]=["NOT REMEDIATED - Still a direct member AND inherited via nested group","FAIL"];
+      else if(dir)[st,fl]=["NOT REMEDIATED - Revoked access still present in AD","FAIL"];
+      else if(inh_)[st,fl]=["NOT REMEDIATED - Direct membership removed but access still inherited via nested group","FAIL"];
+      else[st,fl]=["REMEDIATED - Access removed","PASS"];
+    }else if(dec==='Approve'){
+      if(!inA)[st,fl]=["ACCOUNT NOT IN AD - Approved access missing","REVIEW"];
+      else if(dir)[st,fl]=["RETAINED - Approved access present","PASS"];
+      else if(inh_)[st,fl]=["RETAINED - Approved access present via nested group only","PASS"];
+      else[st,fl]=["APPROVED ACCESS MISSING - Removed without revoke decision","REVIEW"];
+    }else[st,fl]=[`UNRECOGNIZED DECISION '${r[rD]}'`,"REVIEW"];
+    out.push({acct:r[rU],ent:r[rE],decision:r[rD],u,g,cls:dec,inAD:inA?'Yes':'No',enabled:inA?(en[u]??''):'',direct:dir?'Yes':'No',
+      nested:inh_?'Yes':(hasNest?'No':'Not checked'),path:via?via.join(' > '):'',status:st,flag:fl})}
+  const ord={FAIL:0,REVIEW:1,PASS:2};out.sort((a,b)=>ord[a.flag]-ord[b.flag]||(a.u<b.u?-1:a.u>b.u?1:0));
+  const cnt={};out.forEach(o=>{const k=o.u+'\u0001'+o.g;cnt[k]=(cnt[k]||0)+1});const dupes=out.filter(o=>cnt[o.u+'\u0001'+o.g]>1).length;
+  return{rows:out,dupes,cols:{rU,rE,rD,aU,aG,aEn,nG,nC},nGroups:Object.keys(parents).length,hasNestFile:!!nest}
+}
+
+function metrics(R){const rv=R.rows.filter(o=>o.cls==='Revoke'),ev=rv.filter(o=>o.inAD==='Yes'),ap=R.rows.filter(o=>o.cls==='Approve');
+  const c=f=>rv.filter(f).length;
+  return{total:R.rows.length,revoke:rv.length,pass:c(o=>o.flag==='PASS'),fail:c(o=>o.flag==='FAIL'),
+    failDirect:c(o=>o.flag==='FAIL'&&o.direct==='Yes'),failNest:c(o=>o.flag==='FAIL'&&o.direct==='No'&&o.nested==='Yes'),
+    gone:c(o=>o.flag==='REVIEW'),rate:ev.length?ev.filter(o=>o.flag==='PASS').length/ev.length:null,
+    approve:ap.length,apMiss:ap.filter(o=>o.flag==='REVIEW').length,other:R.rows.filter(o=>o.cls==='Other').length,dupes:R.dupes}}
+
+/* ---------- UI ---------- */
+const files={review:null,ad:null,nest:null};let R=null,M=null;const show=new Set(['FAIL','REVIEW']);
+const pct=x=>x==null?'n/a':(x*100).toFixed(1)+'%';
+function setFile(k,name,buf){files[k]=buf?{name,buf}:null;const n=$('n-'+k);n.textContent=buf?name:'Drop file or click';n.classList.toggle('none',!buf);
+  $('d-'+k).classList.toggle('has',!!buf);$('run').disabled=!(files.review&&files.ad);}
+for(const k of ['review','ad','nest']){const d=$('d-'+k),inp=$('f-'+k);
+  inp.addEventListener('change',async()=>{const f=inp.files[0];if(f)setFile(k,f.name,await f.arrayBuffer());inp.value=''});
+  d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});
+  d.addEventListener('dragleave',()=>d.classList.remove('over'));
+  d.addEventListener('drop',async e=>{e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f)setFile(k,f.name,await f.arrayBuffer())})}
+
+function run(){const msg=$('msg');msg.className='msg';
+  try{const ov={};['review_user','review_ent','review_decision','ad_user','ad_groups'].forEach(k=>{const v=$('o-'+k).value.trim();if(v)ov[k]=v});
+    R=reconcile(readSheet(files.review.buf),readSheet(files.ad.buf),files.nest?readSheet(files.nest.buf):null,ov);M=metrics(R);
+    window.__result={rows:R.rows,metrics:M};render();msg.textContent=`Checked ${R.rows.length} review lines.`;
+  }catch(e){msg.className='msg err';msg.textContent=e.message;$('out').hidden=$('detail').hidden=true}}
+$('run').onclick=run;
+$('clear').onclick=()=>{['review','ad','nest'].forEach(k=>setFile(k));$('out').hidden=$('detail').hidden=true;$('msg').textContent='Add the review and AD exports to run.'};
+async function loadSample(){const msg=$('msg');msg.textContent='Loading sample…';
+  try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('Sample file missing: '+u);return r.arrayBuffer()};
+    const [a,b,c]=await Promise.all(['sample_review.csv','sample_ad.csv','sample_nesting.csv'].map(get));
+    setFile('review','Sample: Access_Review_Decisions_SailPoint.xlsx',a);setFile('ad','Sample: AD_Group_Membership_Export.xlsx',b);setFile('nest','Sample: AD_Group_Nesting_Export.xlsx',c);run();
+    msg.textContent='Showing the 100-account sample. Drop your own files to replace it.';
+  }catch(e){msg.className='msg err';msg.textContent=e.message}}
+$('sample').onclick=loadSample;
+
+function render(){$('out').hidden=$('detail').hidden=false;const bad=M.fail>0;
+  $('v-h').textContent=bad?`Exceptions found: ${M.fail} revoked ${M.fail===1?'entitlement':'entitlements'} still in AD`:'No failed remediations';
+  $('v-h').className=bad?'bad':'ok';
+  $('v-src').textContent=`${files.review.name.replace('Sample: ','')} vs ${files.ad.name.replace('Sample: ','')}`;
+  $('v-warn').innerHTML=R.hasNestFile?'':'<div class="warn">No nesting file: only direct membership was checked. Access inherited through nested groups was not evaluated.</div>';
+  const F=[[M.revoke,'Revoke decisions',''],[M.pass,'Remediated','c-pass'],[M.fail,'Not remediated','c-fail'],[M.gone,'Account not in AD','c-rev'],[pct(M.rate),'Remediation rate','']];
+  $('figs').innerHTML=F.map(([n,l,c])=>`<div class="fig1"><div class="fig-n ${c}">${esc(n)}</div><div class="fig-l">${esc(l)}</div></div>`).join('');
+  const seg=(n,cls,t)=>n?`<div class="seg ${cls}" style="flex-grow:${n}" title="${esc(t)}: ${n}">${n}</div>`:'';
+  const apPass=M.approve-M.apMiss;
+  $('bars').innerHTML=`<div><div class="bar-h"><b>Revoke decisions</b><span>${M.revoke} lines</span></div>
+   <div class="bar">${seg(M.pass,'s-pass','Remediated')}${seg(M.failDirect,'s-direct','Still direct member')}${seg(M.failNest,'s-nest','Inherited via nested group')}${seg(M.gone,'s-rev','Account not in AD')}</div>
+   <div class="key"><span style="--c:var(--pass)">Remediated ${M.pass}</span><span style="--c:var(--fail)">Still a direct member ${M.failDirect}</span><span style="--c:var(--nest)">Still inherited via nested group ${M.failNest}</span><span style="--c:var(--rev)">Account not in AD ${M.gone}</span></div></div>
+   <div><div class="bar-h"><b>Approve decisions</b><span>${M.approve} lines</span></div>
+   <div class="bar" style="height:26px">${seg(apPass,'s-pass','Present')}${seg(M.apMiss,'s-rev','Missing')}</div>
+   <div class="key"><span style="--c:var(--pass)">Approved and present ${apPass}</span><span style="--c:var(--rev)">Approved but missing ${M.apMiss}</span>${M.other?`<span style="--c:var(--rev)">Unrecognized decisions ${M.other}</span>`:''}</div></div>`;
+  renderRows();renderSum()}
+
+function filtered(){const q=$('q').value.trim().toLowerCase();
+  return R.rows.filter(o=>show.has(o.flag)&&(!q||(o.u+' '+o.g+' '+o.acct+' '+o.path).toLowerCase().includes(q)))}
+function renderRows(){const f=filtered(),cap=300;$('t-rows').textContent=`Review lines (${f.length})`;
+  $('rows').innerHTML=f.slice(0,cap).map(o=>`<tr><td data-l="Account">${esc(o.acct)}</td><td data-l="Entitlement">${esc(o.ent)}</td><td data-l="Decision">${esc(o.decision)}</td><td data-l="In AD">${o.inAD}</td><td data-l="Enabled">${esc(o.enabled)}</td><td data-l="Direct">${o.direct}</td><td data-l="Nested">${o.nested}</td><td data-l="Nesting path" class="path">${esc(o.path)}</td><td data-l="Flag"><span class="flag ${o.flag}">${o.flag}</span></td><td data-l="Status">${esc(o.status)}</td></tr>`).join('')
+   ||'<tr><td colspan="10" style="color:var(--mut)">No lines match this filter.</td></tr>';
+  $('more').textContent=f.length>cap?`Showing the first ${cap} of ${f.length}. Narrow with the filter, or copy all rows to Excel.`:''}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.f;show.has(k)?show.delete(k):show.add(k);b.classList.toggle('on');renderRows()});
+$('q').oninput=renderRows;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('p-rows').hidden=t.dataset.t!=='rows';$('p-sum').hidden=t.dataset.t!=='sum'});
+$('copy').onclick=async()=>{const h=['AccountName','Entitlement','Decision','Account In AD','AD Account Enabled','Direct Member','Inherited Via Nesting','Nesting Path','Flag','Remediation Status'];
+  const t=[h.join('\t'),...filtered().map(o=>[o.acct,o.ent,o.decision,o.inAD,o.enabled,o.direct,o.nested,o.path,o.flag,o.status].map(v=>String(v).replace(/[\t\n]/g,' ')).join('\t'))].join('\n');
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied. Paste into Excel'}catch(e){$('copy').textContent='Copy blocked by browser'}
+  setTimeout(()=>$('copy').textContent='Copy rows for Excel',2500)};
+
+function renderSum(){const c=R.cols;const rows=[
+ ['Review line items',M.total,'Every user and entitlement decision in the review file, approved and revoked.',''],
+ ['Revoke decisions',M.revoke,'Lines the reviewer marked for removal. This is what the remediation test covers.',''],
+ ['Remediated (PASS)',M.pass,'Revoked, and the user no longer has the group in AD, neither directly nor through a nested group. Removal confirmed.','sub'],
+ ['Not remediated (FAIL)',M.fail,'Revoked, but the user still has the access. Audit exception. A disabled account that keeps the group still fails.','sub'],
+ ['Still a direct member',M.failDirect,'The user is still a direct member of the revoked group. The removal was never done, or was rolled back.','sub2'],
+ ['Inherited only via nested group',M.failNest,'Direct membership was removed, but a group the user is in is nested inside the revoked group. A direct-only VLOOKUP misses these.','sub2'],
+ ['Account not in AD (REVIEW)',M.gone,'The user ID is not in the AD export. Likely deleted, so access is probably gone, but collect deletion evidence before closing. Also check for an ID typo.','sub'],
+ ['Remediation rate',pct(M.rate),'Remediated divided by revokes on accounts that still exist in AD. Deleted accounts are left out because they need evidence, not a pass or fail.',''],
+ ['Approve decisions',M.approve,'Lines the reviewer certified to keep.',''],
+ ['Approved but missing (REVIEW)',M.apMiss,'Approved, but the access or the account is not in AD. Not a control failure, but access changed outside the review.','sub'],
+ ['Unrecognized decisions',M.other,'Decision values that are neither approve nor revoke, such as blank, Pending or Delegated. Each needs a manual look.',''],
+ ['Duplicate user + entitlement lines',M.dupes,'The same user and group appear more than once in the review, possibly with conflicting decisions.',''],
+ ['Columns used: review',`${c.rU} | ${c.rE} | ${c.rD}`,'User, entitlement and decision columns detected in the review file. Confirm they are right.',''],
+ ['Columns used: AD',`${c.aU} | ${c.aG}${c.aEn?' | '+c.aEn:''}`,'User, group and enabled columns detected in the AD export.',''],
+ ['Group nesting',R.hasNestFile?`${R.nGroups} groups indexed`:'Not provided','Without a nesting file, only direct membership is checked.',''],
+ ['FAIL','','Revoked access is still present in AD, directly or inherited. Must be removed and re-tested.',''],
+ ['REVIEW','','Cannot be closed automatically. Needs analyst judgment or evidence.',''],
+ ['PASS','','AD matches the decision: revoked and gone, or approved and present.','']];
+ $('sum').innerHTML=rows.map(([m,v,d,cl])=>`<tr class="${cl}"><td data-l="Metric">${['FAIL','REVIEW','PASS'].includes(m)?`<span class="flag ${m}">${m}</span>`:esc(m)}</td><td data-l="Value">${esc(v)}</td><td data-l="Meaning">${esc(d)}</td></tr>`).join('')}
+
+if(typeof XLSX==='undefined'){$('msg').className='msg err';$('msg').textContent='The spreadsheet reader did not load. Check your connection and reload.'}
+else loadSample();
+}
+</script>
+</body></html>
