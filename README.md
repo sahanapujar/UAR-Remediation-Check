@@ -1,5 +1,7 @@
 # UAR-Remediation-Check
 
+**[▶ Try the live demo](https://sahanapujar.github.io/UAR-Remediation-Check/)** (runs in your browser on a 100-account sample; files you drop in are never uploaded)
+
 Automates the manual VLOOKUP that UAR and SOX teams use to confirm revoked access was actually removed. Upload the access review decisions and an Active Directory export, and it flags every revocation that's still in place, nested groups included, and produces an audit-ready evidence workbook.
 
 ## Why this exists
@@ -43,7 +45,7 @@ Excel (.xlsx) or CSV.
 
 ## How to run
 
-**Browser demo (no install).** Open `docs/index.html`, or the GitHub Pages link once enabled. It loads a 100-account sample automatically. Files you drop in are processed in your browser and never uploaded.
+**Browser demo (no install).** Open the [live demo](https://sahanapujar.github.io/UAR-Remediation-Check/), or `docs/index.html` locally. It loads a 100-account sample automatically. Files you drop in are processed in your browser and never uploaded.
 
 **Local drag-and-drop app.** Needs Python 3.10+.
 - Windows: double-click `Run_UAR_Check.bat`
