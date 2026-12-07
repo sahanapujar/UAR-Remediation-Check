@@ -206,7 +206,7 @@ const days = T.days;
 const slug = d => { const p = d.date.split('-'); return MON[+p[1] - 1] + '-' + (+p[2]); };
 const stopName = id => (T.stops.find(s => s.id === id) || {}).name || id;
 const OPT_NAMES = {}; T.plan2Options.forEach(o => OPT_NAMES[o.id] = o.name);
-let optId = store.get('opt', 'B'); if (!OPT_NAMES[optId]) optId = 'B';
+let optId = store.get('opt', 'C'); if (!OPT_NAMES[optId]) optId = 'C';
 let dayIdx = 1, crew = T.meta.crew.map(c => ({ ...c }));
 const savedCrew = store.get('crew', null);
 if (savedCrew) crew.forEach(c => { if (savedCrew[c.code]) c.name = savedCrew[c.code]; });

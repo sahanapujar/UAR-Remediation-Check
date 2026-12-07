@@ -5,7 +5,7 @@
     "dates": "Thu Dec 24, 2026 – Sun Jan 3, 2027",
     "home": "Wisconsin Rapids, WI",
     "asOf": "2026-12-07",
-    "lead": "Ten days, two plans, one Tucson. Plan 1 (Dec 25–30) is a Lake Superior winter adventure: Duluth, frozen waterfalls and lighthouses on the North Shore, a heated cabin by the lake and skiing Lutsen Mountains, at about $100 per person per day. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap, in three lodging options from about $65 to $130 per person per day, picked by headcount.",
+    "lead": "Ten days, two plans, one Tucson, built around fewer places done properly. Plan 1 (Dec 25–30) is a Lake Superior winter adventure: Duluth, frozen waterfalls and a cliff-top lighthouse, a heated cabin by the lake and skiing Lutsen Mountains, at about $100 per person per day. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap; the recommended two-night option keeps the whole trip near $106 a day.",
     "assumptions": [
       "Costs are per person with 4 people sharing gas and rooms; a 5th person lowers shared costs by about 20%.",
       "Gas at about $2.75/gal (Wisconsin was near $2.56 in early December 2026) and about 26 mpg for the Tucson AWD (a hybrid would be cheaper).",
@@ -113,7 +113,7 @@
       "id": "p2",
       "name": "Plan 2: Chicago New Year's",
       "range": "Dec 31–Jan 3",
-      "summary": "Deep dish, the Bean, a Christmas market and a Wrigleyville bar crawl, then midnight at Taylor Street Tap. Lodging option A, B or C depends on headcount, decided by Dec 15.",
+      "summary": "Deep dish and the Bean, a hotel reset, flaming saganaki in Greektown, a walking bar hop on Taylor Street and midnight at Taylor Street Tap. Recommended: two nights (Option C) for a full Jan 1 and Milwaukee on the way home.",
       "avg": null
     }
   ],
@@ -594,13 +594,13 @@
       "dow": "Sun",
       "label": "Dec 27",
       "title": "North Shore: frozen waterfalls, lighthouses and a cabin by the lake",
-      "tagline": "The most scenic drive in the Midwest, frozen falls and a cliff-top lighthouse, then a heated state-park cabin and a campfire on the shore.",
+      "tagline": "Two North Shore icons done properly, frozen Gooseberry Falls and Split Rock Lighthouse, then sunset on the Shovel Point cliffs and a campfire by your heated cabin.",
       "stops": [
         "dul",
         "ns"
       ],
       "overnight": "Heated camper cabin, North Shore state park (Tettegouche first choice)",
-      "drive": "About 65 miles in short hops, about 1h30 of driving",
+      "drive": "About 60 miles, about 1h15 of driving",
       "legs": [
         {
           "from": "Duluth",
@@ -631,56 +631,40 @@
           "tag": "anchor"
         },
         {
-          "t": "9:30 AM",
-          "what": "North on MN-61",
-          "detail": "",
-          "where": null,
+          "t": "9:45 AM",
+          "what": "North on MN-61, past Two Harbors",
+          "detail": "Slow roll past the Two Harbors lighthouse and the giant iron-ore docks; stop only if the light is good.",
+          "where": "Two Harbors Lighthouse, Two Harbors MN",
           "cost": null,
-          "tag": "core",
+          "tag": "flex",
           "driver": "D2"
         },
         {
-          "t": "10:00 AM",
-          "what": "Two Harbors lighthouse and the ore docks",
-          "detail": "Walk the breakwall only if it is not icy or wave-washed.",
-          "where": "Two Harbors Lighthouse, Two Harbors MN",
-          "cost": 0,
-          "tag": "flex"
-        },
-        {
-          "t": "11:00 AM",
+          "t": "10:45 AM–12:15 PM",
           "what": "Gooseberry Falls: the frozen falls",
-          "detail": "The Upper Falls trail is maintained in winter. Buy the $7 Minnesota state park day permit here; it covers every park today.",
+          "detail": "Take your time: the Upper Falls trail is maintained in winter, and the falls freeze into blue-white columns. Warm up in the visitor center (about 9–4). Buy the $7 Minnesota state park day permit here; it covers every park today.",
           "where": "Gooseberry Falls State Park, Two Harbors MN",
           "cost": 2,
-          "tag": "core"
+          "tag": "anchor"
         },
         {
           "t": "12:30 PM",
-          "what": "Split Rock Lighthouse and a packed lunch",
-          "detail": "See the lighthouse on its cliff from Pebble Beach and the shore trail in the state park. The historic site's buildings have limited winter hours; check mnhs.org/splitrock.",
+          "what": "Packed lunch with a lake view",
+          "detail": "Eat in the warm car or the Split Rock trail center.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "1:00–2:45 PM",
+          "what": "Split Rock Lighthouse: the classic view",
+          "detail": "Walk the shore trail to Pebble Beach for the lighthouse-on-the-cliff view, about 2 miles round trip in traction cleats. The historic site's buildings keep limited winter hours; check mnhs.org/splitrock.",
           "where": "Split Rock Lighthouse State Park, Two Harbors MN",
           "cost": 0,
-          "tag": "core"
+          "tag": "anchor"
         },
         {
-          "t": "2:00 PM",
-          "what": "Palisade Head",
-          "detail": "Cliffs 300 feet above the lake, if the access road is open in winter.",
-          "where": "Palisade Head, Silver Bay MN",
-          "cost": 0,
-          "tag": "flex"
-        },
-        {
-          "t": "2:45 PM",
-          "what": "Tettegouche High Falls hike",
-          "detail": "About 1.5–3 miles round trip depending on the trailhead. Wear traction cleats and turn around by 3:45 PM.",
-          "where": "Tettegouche State Park, Silver Bay MN",
-          "cost": 0,
-          "tag": "core"
-        },
-        {
-          "t": "4:15 PM",
+          "t": "3:15 PM",
           "what": "Check in to the heated camper cabin",
           "detail": "Buy firewood at the park. Confirm heat, electricity and drive-up access when booking, and bring sleeping bags and pillows.",
           "where": "Tettegouche State Park, Silver Bay MN",
@@ -688,9 +672,17 @@
           "tag": "anchor"
         },
         {
-          "t": "4:30 PM",
-          "what": "Sunset campfire by the lake",
-          "detail": "Use a designated fire ring. Roast sausages and s'mores as the light goes.",
+          "t": "3:45 PM",
+          "what": "Shovel Point at sunset",
+          "detail": "A short trail, about 1.4 miles round trip from the Tettegouche visitor center, to cliffs over Lake Superior. Sunset about 4:20 PM.",
+          "where": "Shovel Point, Tettegouche State Park, Silver Bay MN",
+          "cost": 0,
+          "tag": "core"
+        },
+        {
+          "t": "5:00 PM",
+          "what": "Campfire dinner by the lake",
+          "detail": "Use a designated fire ring. Sausages, grilled cheese and s'mores over the fire.",
           "where": null,
           "cost": null,
           "tag": "core"
@@ -698,10 +690,18 @@
         {
           "t": "7:00 PM",
           "what": "Cabin night and an aurora check",
-          "detail": "Cards, hot chocolate, a dark-sky walk with headlamps. Check the NOAA aurora forecast; Lake Superior's shore is one of the darkest skies in the Midwest.",
+          "detail": "Cards, hot chocolate and a dark-sky walk with headlamps. Check the NOAA aurora forecast; the North Shore has some of the darkest skies in the Midwest.",
           "where": null,
           "cost": null,
           "tag": "core"
+        },
+        {
+          "t": "Optional",
+          "what": "Palisade Head",
+          "detail": "Cliffs 300 feet above the lake, five minutes from Tettegouche, if the access road is open in winter.",
+          "where": "Palisade Head, Silver Bay MN",
+          "cost": 0,
+          "tag": "flex"
         }
       ],
       "food": [
@@ -712,7 +712,7 @@
           "where": null
         }
       ],
-      "skip": "Skip Palisade Head first, then the Two Harbors breakwall. Be at the cabin before dark.",
+      "skip": "Skip the Two Harbors stop and Palisade Head. Gooseberry, Split Rock and the cabin before dark are the day.",
       "backup": "Lake-effect snow or a Winter Storm Warning for Lake County: do Gooseberry and Split Rock only and check in early. Cabin unreachable: a Two Harbors motel.",
       "book": [
         "Heated camper cabin for Dec 27 on the Minnesota DNR reservation site (Tettegouche first; also Gooseberry Falls, Split Rock Lighthouse, Temperance River)",
@@ -927,10 +927,10 @@
       "date": "2026-12-29",
       "dow": "Tue",
       "label": "Dec 29",
-      "title": "Snowshoes in a river gorge, then back to Duluth",
-      "tagline": "Sunrise sea smoke on the lake, snowshoes along the Temperance or Cascade River, and Duluth's brewery night.",
+      "title": "High Falls on snowshoes, then back to Duluth",
+      "tagline": "One proper winter hike: snowshoes to Minnesota's tallest waterfall, frozen, on the way back south. Then Duluth's brewery night.",
       "stops": [
-        "lut",
+        "ns",
         "dul"
       ],
       "overnight": "Hotel, Duluth",
@@ -938,21 +938,21 @@
       "legs": [
         {
           "from": "Lodge",
-          "to": "Temperance River or Cascade River",
-          "miles": 10,
-          "time": "15 min",
+          "to": "Tettegouche State Park",
+          "miles": 40,
+          "time": "50 min",
           "driver": "D1",
-          "route": "MN-61",
-          "note": ""
+          "route": "MN-61 S",
+          "note": "Daylight."
         },
         {
-          "from": "Tofte",
+          "from": "Tettegouche",
           "to": "Two Harbors",
-          "miles": 55,
-          "time": "1h15",
+          "miles": 30,
+          "time": "40 min",
           "driver": "D1",
           "route": "MN-61 S (two-lane)",
-          "note": "Leave by 1:30 PM."
+          "note": "Leave by 1:45 PM."
         },
         {
           "from": "Two Harbors",
@@ -974,31 +974,39 @@
           "tag": "flex"
         },
         {
-          "t": "9:30 AM",
-          "what": "Snowshoe the Temperance River gorge or Cascade River",
-          "detail": "State parks rent snowshoes for about $6 a day where available; Sawtooth Outfitters in Tofte is the backup. Wear traction cleats on icy stretches.",
+          "t": "8:30 AM",
+          "what": "Lodge breakfast and check out",
+          "detail": "If you stayed near Tofte, take a 15-minute look at the Temperance River gorge on the way.",
           "where": "Temperance River State Park, Schroeder MN",
-          "cost": 10,
+          "cost": null,
           "tag": "core"
+        },
+        {
+          "t": "10:00 AM–12:30 PM",
+          "what": "Snowshoe to High Falls",
+          "detail": "The tallest waterfall entirely in Minnesota, frozen. About 1.5–3 miles round trip depending on the trailhead. The park rents snowshoes for about $6 a day when available; traction cleats work if the trail is packed.",
+          "where": "High Falls, Tettegouche State Park, Silver Bay MN",
+          "cost": 10,
+          "tag": "anchor"
         },
         {
           "t": "Or",
           "what": "Optional splurge: dog sledding",
-          "detail": "Cook County kennels such as Points Unknown in Hovland run trips from about December. Prices are not posted (often $150–250 a person); book now and only if the kennel is reached by a plowed main road.",
+          "detail": "Cook County kennels such as Points Unknown in Hovland run trips from about December. Prices are not posted (often $150–250 a person); book now and only if the kennel is reached by a plowed main road. It replaces the High Falls snowshoe.",
           "where": "Points Unknown, Hovland MN",
           "cost": null,
           "tag": "flex"
         },
         {
-          "t": "12:00 PM",
-          "what": "Lunch in Tofte or Lutsen",
+          "t": "12:45 PM",
+          "what": "Lunch in Silver Bay or Two Harbors",
           "detail": "",
           "where": null,
           "cost": 15,
           "tag": "core"
         },
         {
-          "t": "1:30 PM",
+          "t": "1:45 PM",
           "what": "Drive to Duluth",
           "detail": "",
           "where": null,
@@ -1007,8 +1015,8 @@
           "driver": "D1"
         },
         {
-          "t": "4:00 PM",
-          "what": "Duluth hotel check-in",
+          "t": "3:30 PM",
+          "what": "Duluth hotel check-in and a rest",
           "detail": "",
           "where": null,
           "cost": 33,
@@ -1016,8 +1024,8 @@
         },
         {
           "t": "5:30 PM",
-          "what": "Bent Paddle Brewing or Vikre Distillery, then dinner",
-          "detail": "Or the sauna round two, if Dec 26 was sold out.",
+          "what": "Bent Paddle Brewing, then dinner",
+          "detail": "Dinner at Fitger's Brewhouse or Pizza Lucé, whichever you skipped on Dec 26. Or the sauna round two, if Dec 26 was sold out.",
           "where": "Bent Paddle Brewing, Duluth MN",
           "cost": 30,
           "tag": "core"
@@ -1045,8 +1053,8 @@
           "where": "Fitger's Brewhouse, Duluth MN"
         }
       ],
-      "skip": "Skip the brewery stop. Being off MN-61 before dark is the anchor.",
-      "backup": "Storm warning: leave the shore by noon. Snowshoes unavailable: walk the Temperance River gorge trail in traction cleats.",
+      "skip": "Skip the Temperance River look first. Being off MN-61 before dark is the anchor.",
+      "backup": "Storm warning: leave the shore by noon. Snowshoes unavailable: hike High Falls in traction cleats, or shorten to the first overlook.",
       "book": [
         "Optional dog sledding for Dec 29 (book now; ask about road access)",
         "Duluth hotel for Dec 29"
@@ -1192,7 +1200,7 @@
       "dow": "Thu",
       "label": "Dec 31",
       "title": "New Year's Eve in Chicago, midnight at Taylor Street Tap",
-      "tagline": "Deep dish, the Bean, glühwein in Wrigleyville, a bar crawl, then the countdown at your favorite bar.",
+      "tagline": "Deep dish and the Bean, a hotel reset to change and nap, flaming cheese in Greektown, a walking bar hop on Taylor Street, then midnight at your favorite bar.",
       "stops": [
         "wr",
         "chi"
@@ -1267,11 +1275,11 @@
         },
         {
           "t": "11:45 AM",
-          "what": "Park and ride the Blue Line in",
-          "detail": "B and C: park at the hotel. A: park at the CTA Rosemont park-and-ride garage (check the rate) so nobody drives in the city after midnight. Set up the Ventra app.",
-          "where": "Rosemont CTA Blue Line station",
+          "what": "Drop bags and park, then the Blue Line in",
+          "detail": "B and C: drop bags and park at the hotel near a Blue Line stop (Oak Park or Forest Park is about 20 minutes from Taylor Street; Rosemont has more hotels, about 45). A: park at the CTA Rosemont park-and-ride garage. Set up the Ventra app.",
+          "where": null,
           "cost": 5,
-          "tag": "core",
+          "tag": "anchor",
           "opt": [
             "A",
             "B",
@@ -1279,7 +1287,7 @@
           ]
         },
         {
-          "t": "12:30 PM",
+          "t": "12:45 PM",
           "what": "Deep-dish lunch at Lou Malnati's",
           "detail": "Order a sausage (pork) Malnati Chicago Classic and a spinach pie. Deep dish takes about 40 minutes, so call ahead.",
           "where": "Lou Malnati's Pizzeria, 439 N Wells St, Chicago IL",
@@ -1294,7 +1302,7 @@
         {
           "t": "2:00 PM",
           "what": "Riverwalk, Millennium Park and the Bean",
-          "detail": "Walk the Chicago Riverwalk to Cloud Gate and the Christmas tree.",
+          "detail": "Walk the Chicago Riverwalk to Cloud Gate and the Christmas tree; skyline photos before the 4:26 PM sunset.",
           "where": "Cloud Gate, Millennium Park, Chicago IL",
           "cost": 0,
           "tag": "core",
@@ -1307,7 +1315,7 @@
         {
           "t": "3:00 PM",
           "what": "Maggie Daley Park Skating Ribbon",
-          "detail": "A skating loop under the skyline. Skate rental about $15–20; check New Year's Eve hours.",
+          "detail": "A skating loop under the skyline. Skate rental about $15–20; check New Year's Eve hours. Skip it if you would rather rest longer.",
           "where": "Maggie Daley Park Skating Ribbon, Chicago IL",
           "cost": 15,
           "tag": "flex",
@@ -1318,10 +1326,33 @@
           ]
         },
         {
-          "t": "4:45 PM",
-          "what": "Red Line to Addison",
-          "detail": "Sunset is 4:26 PM; grab skyline photos before you go underground.",
+          "t": "4:15 PM",
+          "what": "Hotel reset: check in, nap, shower, change",
+          "detail": "The trick that makes a 20-hour day work. Phones on chargers, New Year's outfits on, warm coats over them.",
           "where": null,
+          "cost": null,
+          "tag": "anchor",
+          "opt": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "4:15 PM",
+          "what": "A: Christkindlmarket Wrigleyville",
+          "detail": "No hotel, so warm up at the German Christmas market (open through Dec 31) with glühwein and potato pancakes, and change at the car.",
+          "where": "Christkindlmarket Wrigleyville, Gallagher Way, Chicago IL",
+          "cost": 12,
+          "tag": "core",
+          "opt": [
+            "A"
+          ]
+        },
+        {
+          "t": "6:00 PM",
+          "what": "Blue Line to UIC-Halsted",
+          "detail": "Greektown is a 5-minute walk from the station.",
+          "where": "UIC-Halsted CTA Blue Line station, Chicago IL",
           "cost": null,
           "tag": "core",
           "opt": [
@@ -1331,11 +1362,24 @@
           ]
         },
         {
-          "t": "5:15 PM",
-          "what": "Christkindlmarket Wrigleyville and dinner",
-          "detail": "Open through Dec 31 at Gallagher Way, next to Wrigley Field. Glühwein in the boot mug, German bites, potato pancakes. Eat a real dinner here or nearby.",
-          "where": "Christkindlmarket Wrigleyville, Gallagher Way, Chicago IL",
-          "cost": 18,
+          "t": "6:30 PM",
+          "what": "Dinner at Greek Islands, Greektown",
+          "detail": "A Chicago institution since 1971: flaming saganaki at the table (\"Opa!\"), chicken, shrimp and lemon potatoes. Reserve for New Year's Eve now.",
+          "where": "Greek Islands, 200 S Halsted St, Chicago IL",
+          "cost": 28,
+          "tag": "anchor",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "8:15 PM",
+          "what": "Walking bar hop on Taylor Street",
+          "detail": "Drum & Monkey, Vintage Lounge and Hawkeye's are a few blocks from Taylor Street Tap. Two or three rounds, no train, no rideshare surge.",
+          "where": "Drum and Monkey, Taylor St, Chicago IL",
+          "cost": null,
           "tag": "core",
           "opt": [
             "A",
@@ -1344,35 +1388,9 @@
           ]
         },
         {
-          "t": "7:00–10:15 PM",
-          "what": "Wrigleyville New Year's Eve bar crawl",
-          "detail": "A ticketed crawl of 10+ bars, 21+, listed from about $16 and rising as it sells. Wristband check-in; pace yourselves.",
-          "where": "Wrigleyville, Chicago IL",
-          "cost": 25,
-          "tag": "anchor",
-          "opt": [
-            "A",
-            "B",
-            "C"
-          ]
-        },
-        {
           "t": "10:15 PM",
-          "what": "CTA to Little Italy",
-          "detail": "Red Line Addison to Lake, transfer to the Pink Line at State/Lake, ride to Polk (about 10 minutes' walk), or Red to Jackson then Blue to Racine. About 45 minutes. Last year CTA rides were free 10 PM–4 AM; check if they repeat it.",
-          "where": "Polk CTA Pink Line station, Chicago IL",
-          "cost": 0,
-          "tag": "anchor",
-          "opt": [
-            "A",
-            "B",
-            "C"
-          ]
-        },
-        {
-          "t": "11:00 PM",
           "what": "Taylor Street Tap: midnight",
-          "detail": "1358 W Taylor St, a live music and comedy bar in Little Italy. Its New Year's plans are not online: call ahead about cover, tickets and capacity, and get in by 11 PM.",
+          "detail": "1358 W Taylor St, a live music and comedy bar in Little Italy. Its New Year's plans are not online: call now about cover, tickets and capacity, and be inside by 10:15 PM.",
           "where": "Taylor Street Tap, 1358 W Taylor St, Chicago IL",
           "cost": 55,
           "tag": "anchor",
@@ -1384,20 +1402,8 @@
         },
         {
           "t": "1:15 AM",
-          "what": "A: Blue Line to Rosemont, start the drive home",
-          "detail": "Racine to Rosemont is about 40 minutes (the Blue Line runs 24 hours). The sober driver takes I-90 W to the Belvidere Oasis, open 24 hours, and everyone sleeps 2–3 hours. Leave about 6 AM; home about 9:30 AM.",
-          "where": "Belvidere Oasis, I-90, Belvidere IL",
-          "cost": null,
-          "tag": "anchor",
-          "driver": "D1",
-          "opt": [
-            "A"
-          ]
-        },
-        {
-          "t": "1:15 AM",
           "what": "B and C: Blue Line back to the hotel",
-          "detail": "From Racine. Rideshare surge eases after about 1:30 AM.",
+          "detail": "From Racine or UIC-Halsted; the Blue Line runs 24 hours. Last year CTA rides were free 10 PM–4 AM; check if they repeat it.",
           "where": "Racine CTA Blue Line station, Chicago IL",
           "cost": null,
           "tag": "core",
@@ -1407,10 +1413,22 @@
           ]
         },
         {
-          "t": "Alt route",
-          "what": "Stay local instead: Greektown and Taylor Street",
-          "detail": "Skip Wrigleyville. Dinner at Greek Islands (flaming saganaki, chicken, shrimp), then walk-in bars on Taylor Street (Drum & Monkey, Vintage Lounge, Hawkeye's) and into Taylor Street Tap. No tickets, no cross-town train.",
-          "where": "Greek Islands, 200 S Halsted St, Chicago IL",
+          "t": "1:15 AM",
+          "what": "A: Blue Line to Rosemont, start the drive home",
+          "detail": "The sober driver takes I-90 W to the Belvidere Oasis, open 24 hours, and everyone sleeps 2–3 hours. Leave about 6 AM; home about 9:30 AM.",
+          "where": "Belvidere Oasis, I-90, Belvidere IL",
+          "cost": null,
+          "tag": "anchor",
+          "driver": "D1",
+          "opt": [
+            "A"
+          ]
+        },
+        {
+          "t": "Alt",
+          "what": "Want a ticketed event instead? Wrigleyville bar crawl",
+          "detail": "A 10+ bar crawl from about $16, 7–10 PM, after the Christkindlmarket. More party, but you must cross the city by train at 10:15 PM on New Year's Eve to reach Taylor Street Tap.",
+          "where": "Wrigleyville, Chicago IL",
           "cost": null,
           "tag": "flex",
           "opt": [
@@ -1428,14 +1446,8 @@
           "where": "Lou Malnati's Pizzeria, 439 N Wells St, Chicago IL"
         },
         {
-          "name": "Christkindlmarket",
-          "what": "Bratwurst (pork), pretzels, glühwein",
-          "veg": "Potato pancakes, pretzels, raclette",
-          "where": "Christkindlmarket Wrigleyville, Gallagher Way, Chicago IL"
-        },
-        {
-          "name": "Greek Islands (alt route)",
-          "what": "Flaming saganaki, chicken, shrimp",
+          "name": "Greek Islands",
+          "what": "Flaming saganaki, chicken, shrimp, lemon potatoes",
           "veg": "Saganaki, spanakopita, Greek salad",
           "where": "Greek Islands, 200 S Halsted St, Chicago IL"
         },
@@ -1446,12 +1458,12 @@
           "where": "Garrett Popcorn Shops, Chicago IL"
         }
       ],
-      "skip": "Drop skating first, then the Christkindlmarket. The bar crawl and being inside Taylor Street Tap by 11 PM are the anchors.",
-      "backup": "Bad roads in the morning: leave at 6:30 AM, or take the Milwaukee route (I-41 S, I-94 E). Bitter cold: swap the skating for the Riverwalk's indoor cafes.",
+      "skip": "Drop skating first. The hotel reset, dinner at 6:30 and being inside Taylor Street Tap by 10:15 PM are the anchors.",
+      "backup": "Bad roads in the morning: leave at 6:30 AM, or take the Milwaukee route (I-41 S, I-94 E). Bitter cold: skip skating and take a longer hotel rest.",
       "book": [
-        "Bar crawl tickets (each person buys their own)",
-        "Call Taylor Street Tap about New Year's Eve cover and capacity",
-        "Hotel near a Blue Line stop (B and C)",
+        "Call Taylor Street Tap now about New Year's Eve cover and capacity",
+        "Greek Islands reservation, Dec 31 around 6:30 PM",
+        "Hotel near a Blue Line stop (Option C: Dec 31 and Jan 1)",
         "Call Lou Malnati's the morning of"
       ],
       "cost": {
@@ -1473,23 +1485,15 @@
             20
           ],
           [
-            "Market and dinner",
-            18
-          ],
-          [
-            "Bar crawl ticket (est.)",
-            25
+            "Dinner",
+            28
           ],
           [
             "Drinks and cover (est.)",
             55
-          ],
-          [
-            "Skating (optional)",
-            15
           ]
         ],
-        "note": "Lodging is in the option table: A $0, B about $55 and C about $100 per person."
+        "note": "Skating adds about $15. Lodging is in the option table: A $0, B about $55 and C about $100 per person."
       }
     },
     {
@@ -1918,36 +1922,36 @@
       "name": "Night Owl",
       "nights": 0,
       "lodgingPP": 0,
-      "totalPP": 193,
-      "perDay": 65,
-      "fit": "4–5 people on a tight budget",
-      "how": "No hotel. Park at CTA Rosemont, party until about 1:15 AM, one person stays completely sober, nap 2–3 hours at the Belvidere Oasis, home about 9:30 AM on Jan 1.",
+      "totalPP": 163,
+      "perDay": 54,
+      "fit": "Not recommended; only if money is very tight",
+      "how": "No hotel. Park at CTA Rosemont, change at the car, party until about 1:15 AM, one person stays completely sober, nap 2–3 hours at the Belvidere Oasis, home about 9:30 AM on Jan 1.",
       "pros": "Cheapest by far. Jan 2 is free for a Green Bay day or a Minneapolis send-off night.",
-      "cons": "One person (realistically D1, the snow driver) cannot drink at their own favorite bar. The 2–6 AM roads on New Year's are the most dangerous of the year. Jan 1 is mostly lost to sleep."
+      "cons": "Not recommended. One person (realistically D1, the snow driver) cannot drink at their own favorite bar, nobody gets the afternoon hotel reset, and 2–6 AM on New Year's is the most dangerous time of year on the road."
     },
     {
       "id": "B",
       "name": "One Night",
       "nights": 1,
       "lodgingPP": 55,
-      "totalPP": 278,
-      "perDay": 93,
-      "fit": "4–8 people",
+      "totalPP": 248,
+      "perDay": 83,
+      "fit": "4–8 people on a tighter budget",
       "how": "Hotel on Dec 31 near a Blue Line stop (Rosemont/O'Hare, or Oak Park/Forest Park, which is closer to Taylor Street). Train both ways, dim sum and Lincoln Park on Jan 1, home by evening.",
-      "pros": "Nobody drives after drinking. Keeps the whole trip just under $100 a day.",
-      "cons": "Only half a day in Chicago on Jan 1."
+      "pros": "Nobody drives after drinking. Keeps the whole trip under $100 a day.",
+      "cons": "Jan 1 ends with a 4-hour drive home the day after New Year's Eve, and only half a day in Chicago."
     },
     {
       "id": "C",
       "name": "Two Nights",
       "nights": 2,
       "lodgingPP": 100,
-      "totalPP": 380,
-      "perDay": 127,
-      "fit": "Best with 6–12 people sharing rooms",
+      "totalPP": 350,
+      "perDay": 117,
+      "fit": "Recommended, for 4–12 people sharing rooms",
       "how": "Hotel or an Airbnb near a Blue Line stop for Dec 31 and Jan 1. A full Jan 1 in Chicago (dim sum, Lincoln Park, ZooLights, blues or Second City) and Milwaukee on the way home Jan 2.",
-      "pros": "The best experience in Chicago.",
-      "cons": "About $27 a day over the cap for these three days; with Lutsen in Plan 1 the whole trip averages about $109 a day. New Year's hotels fill early."
+      "pros": "Recommended. A full Jan 1 in Chicago with no driving the day after New Year's Eve, and Milwaukee on the way home.",
+      "cons": "About $17 a day over the cap for these three days; the whole trip averages about $106 a day. New Year's hotels fill early, so book this week."
     }
   ],
   "headcount": [
@@ -1955,13 +1959,13 @@
       "people": "4",
       "car": "All 4 in the Tucson",
       "rooms": "1 hotel room, 2 queens",
-      "pick": "B, or C if budget allows"
+      "pick": "C (B if budget is tight)"
     },
     {
       "people": "5",
       "car": "All 5 (tight, so soft bags)",
       "rooms": "1 room if the hotel allows 5, otherwise a suite or 2 rooms",
-      "pick": "B or C"
+      "pick": "C"
     },
     {
       "people": "6–8",
@@ -1973,7 +1977,7 @@
       "people": "9–12",
       "car": "5 from home; the rest meet in Chicago",
       "rooms": "3 rooms or a large Airbnb; book this week",
-      "pick": "C, or B"
+      "pick": "C"
     }
   ],
   "budget": {
@@ -2016,35 +2020,35 @@
       }
     ],
     "plan2": {
-      "A": 193,
-      "B": 278,
-      "C": 380
+      "A": 163,
+      "B": 248,
+      "C": 350
     },
     "tripAvg": {
-      "A": 88,
-      "B": 98,
-      "C": 109
+      "A": 85,
+      "B": 94,
+      "C": 106
     },
     "notes": [
       "Trip average is Days 1–9 (Dec 25–Jan 2) per person per day.",
-      "Lutsen day is the splurge ($269). The First Timer Package saves about $16; skipping the lodge for a second cabin night saves about $20.",
-      "C drops to about $122 a day by skipping skating; Second City instead of Kingston Mines adds about $25.",
-      "Optional dog sledding adds about $150–250 per person; a Jan 2 Green Bay day adds about $80 over a home day.",
+      "Recommended: Plan 1 plus Chicago Option C, about $106 a day. Option B brings the trip to about $94.",
+      "Lutsen day is the splurge ($269). The First Timer Package saves about $16; a second cabin night instead of the lodge saves about $20.",
+      "Optional: dog sledding about $150–250, Second City instead of Kingston Mines about $25, skating about $15, a Jan 2 Green Bay day (A or B) about $80 over a home day.",
       "Pickup and drop-off days (Dec 24, Jan 3) are about $28 per person in gas and snacks, outside the averages."
     ],
     "plan2Days": {
       "A": {
-        "d7": 158,
+        "d7": 128,
         "d8": 15,
         "d9": 20
       },
       "B": {
-        "d7": 213,
+        "d7": 183,
         "d8": 45,
         "d9": 20
       },
       "C": {
-        "d7": 208,
+        "d7": 178,
         "d8": 125,
         "d9": 47
       }
@@ -2052,6 +2056,12 @@
     "plan2DaysNote": "Per person per day by option, lodging included (B: $55 room on Dec 31; C: $50 room on each of Dec 31 and Jan 1)."
   },
   "booking": [
+    {
+      "by": "Dec 8",
+      "task": "Call Taylor Street Tap about New Year's Eve cover, tickets and capacity",
+      "plan": "p2",
+      "link": null
+    },
     {
       "by": "Dec 10",
       "task": "Heated camper cabin for Dec 27 (MN DNR reservations: Tettegouche first, then Gooseberry Falls, Split Rock, Temperance River)",
@@ -2083,6 +2093,18 @@
       "link": "https://www.visitcookcounty.com/adventures/dogsledding-skijoring/"
     },
     {
+      "by": "Dec 12",
+      "task": "Chicago hotel near a Blue Line stop for Dec 31 and Jan 1 (Option C), or Dec 31 only (B)",
+      "plan": "p2",
+      "link": null
+    },
+    {
+      "by": "Dec 12",
+      "task": "Greek Islands dinner reservation for Dec 31 around 6:30 PM",
+      "plan": "p2",
+      "link": null
+    },
+    {
       "by": "Dec 15",
       "task": "Group headcount and A/B/C vote (send the texts)",
       "plan": "p2",
@@ -2090,27 +2112,15 @@
     },
     {
       "by": "Dec 15",
-      "task": "Wrigleyville bar crawl tickets (each person buys their own)",
+      "task": "Optional: Wrigleyville bar crawl tickets, only if the group wants a ticketed event",
       "plan": "p2",
       "link": "https://do312.com/events/2026/12/31/chicago-nye-2027-bar-crawl-wrigleyville-s-new-year-s-eve-party-10-bars-tickets"
-    },
-    {
-      "by": "Dec 15",
-      "task": "Call Taylor Street Tap about New Year's Eve cover, tickets and capacity",
-      "plan": "p2",
-      "link": null
     },
     {
       "by": "Dec 16",
       "task": "Lutsen lift tickets and beginner rentals for Dec 28, online (10+ days ahead saves about $13)",
       "plan": "p1",
       "link": "https://www.lutsen.com/winter/lift-tickets"
-    },
-    {
-      "by": "Dec 16",
-      "task": "Chicago hotel near a Blue Line stop (B or C); check Rosemont garage rules (A)",
-      "plan": "p2",
-      "link": null
     },
     {
       "by": "Dec 20",
@@ -2312,5 +2322,5 @@
       "url": "https://wpr.org/dry-cold-air-creates-sea-smoke-phenomenon-lake-superior"
     }
   ],
-  "sourceNote": "Restaurant picks not listed in Sources (Pizza Lucé, Fitger's Brewhouse, Vikre Distillery, Bent Paddle, Sven and Ole's, Gun Flint Tavern, Chachos, Lou Malnati's, MingHin, Harold's, Kingston Mines, Greek Islands, Kopp's, Garrett Popcorn) are long-running local favorites from general knowledge or listings. Lutsen rental and lesson prices may be from last season. Confirm holiday-week hours and prices before you go."
+  "sourceNote": "Restaurant picks not listed in Sources (Pizza Lucé, Fitger's Brewhouse, Vikre Distillery, Bent Paddle, Sven and Ole's, Gun Flint Tavern, Chachos, Lou Malnati's, MingHin, Harold's, Kingston Mines, Greek Islands (Greektown since 1971), Kopp's, Garrett Popcorn) are long-running local favorites from general knowledge or listings. Lutsen rental and lesson prices may be from last season. Confirm holiday-week hours and prices before you go."
 }
