@@ -5,7 +5,7 @@
     "dates": "Thu Dec 24, 2026 – Sun Jan 3, 2027",
     "home": "Wisconsin Rapids, WI",
     "asOf": "2026-12-07",
-    "lead": "Ten days, two plans, one Tucson, built around fewer places done properly. Plan 1 (Dec 25–30) is a Lake Superior winter adventure: Duluth, frozen waterfalls and a cliff-top lighthouse, a heated cabin by the lake and skiing Lutsen Mountains, at about $100 per person per day. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap; the recommended two-night option keeps the whole trip near $106 a day.",
+    "lead": "Ten days, two plans, one Tucson, with fewer places done properly and as many miles beside the Great Lakes as possible. Plan 1 (Dec 25–30) circles Lake Superior's western end: Duluth, the North Shore, a cabin night, Lutsen skiing, then Bayfield and Chequamegon Bay, at about $105 per person per day. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap and a Lake Michigan shore drive home; the recommended two-night option puts the whole trip near $109 a day.",
     "assumptions": [
       "Costs are per person with 4 people sharing gas and rooms; a 5th person lowers shared costs by about 20%.",
       "Gas at about $2.75/gal (Wisconsin was near $2.56 in early December 2026) and about 26 mpg for the Tucson AWD (a hybrid would be cheaper).",
@@ -106,8 +106,8 @@
       "id": "p1",
       "name": "Plan 1: Lake Superior Adventure",
       "range": "Dec 24–30",
-      "summary": "Christmas football and a million lights, then four nights on Lake Superior: Duluth's lift bridge and a sauna plunge into the lake, frozen waterfalls and a cliff-top lighthouse, a heated cabin with a lakeshore campfire, skiing Lutsen Mountains above the lake, and snowshoes in a river gorge.",
-      "avg": 100
+      "summary": "Christmas football and a million lights, then four nights on Lake Superior: Duluth's sauna plunge, Old Highway 61 along the water, frozen falls and Split Rock Lighthouse, snowshoes to High Falls, a cabin campfire, skiing Lutsen above the lake, then the North Shore and Wisconsin's south shore to Bayfield, a ferry to Madeline Island and the Chequamegon Bay drive home.",
+      "avg": 105
     },
     {
       "id": "p2",
@@ -145,6 +145,10 @@
     {
       "id": "gm",
       "name": "Grand Marais"
+    },
+    {
+      "id": "bay",
+      "name": "Bayfield"
     },
     {
       "id": "chi",
@@ -485,6 +489,14 @@
           "tag": "core"
         },
         {
+          "t": "2:15 PM",
+          "what": "Park Point lakeside drive",
+          "detail": "Cross the Lift Bridge onto Minnesota Point, a 7-mile sandbar road with Lake Superior on one side and the harbor on the other. Ten minutes out, ten back.",
+          "where": "Park Point, Duluth MN",
+          "cost": 0,
+          "tag": "flex"
+        },
+        {
           "t": "3:00 PM",
           "what": "Cedar & Stone Nordic Sauna: steam, then plunge into Lake Superior",
           "detail": "A floating sauna in Canal Park with a cold plunge into the lake, about 75-minute sessions. Past prices were about $33–55 per person; book a sunset slot now and confirm 2026 hours.",
@@ -593,23 +605,22 @@
       "date": "2026-12-27",
       "dow": "Sun",
       "label": "Dec 27",
-      "title": "North Shore: frozen waterfalls, lighthouses and a cabin by the lake",
-      "tagline": "Two North Shore icons done properly, frozen Gooseberry Falls and Split Rock Lighthouse, then sunset on the Shovel Point cliffs and a campfire by your heated cabin.",
+      "title": "Old Highway 61 along the water, frozen falls, a lighthouse and a cabin night",
+      "tagline": "The North Shore's lakeside road, two icons done properly, snowshoes to a frozen 63-foot waterfall, then a campfire by your cabin.",
       "stops": [
-        "dul",
         "ns"
       ],
       "overnight": "Heated camper cabin, North Shore state park (Tettegouche first choice)",
-      "drive": "About 60 miles, about 1h15 of driving",
+      "drive": "About 60 miles, about 1h30 of driving",
       "legs": [
         {
           "from": "Duluth",
           "to": "Two Harbors",
-          "miles": 27,
-          "time": "35 min",
-          "driver": "D2",
-          "route": "MN-61 expressway (four-lane)",
-          "note": "Daylight."
+          "miles": 21,
+          "time": "40 min",
+          "driver": "D1",
+          "route": "Scenic 61 (Old Highway 61, a two-lane county highway right along the shore)",
+          "note": "Daylight and only if 511mn shows it clear; otherwise the four-lane MN-61 expressway (D2)."
         },
         {
           "from": "Two Harbors",
@@ -618,7 +629,7 @@
           "time": "about 1h with stops",
           "driver": "D1",
           "route": "MN-61 (two-lane, plowed main highway)",
-          "note": "Daylight only. Be at the cabin before dark."
+          "note": "Daylight only. At the cabin before dark."
         }
       ],
       "schedule": [
@@ -631,58 +642,50 @@
           "tag": "anchor"
         },
         {
-          "t": "9:45 AM",
-          "what": "North on MN-61, past Two Harbors",
-          "detail": "Slow roll past the Two Harbors lighthouse and the giant iron-ore docks; stop only if the light is good.",
-          "where": "Two Harbors Lighthouse, Two Harbors MN",
+          "t": "9:15 AM",
+          "what": "Scenic 61: the lakeside road to Two Harbors",
+          "detail": "The original Highway 61, about 21 miles right along Lake Superior. Stop at Stony Point, where locals watch winter waves hit the rocks. If 511mn shows snow or ice on it, take the expressway instead.",
+          "where": "Stony Point, Scenic 61, Two Harbors MN",
           "cost": null,
-          "tag": "flex",
-          "driver": "D2"
+          "tag": "core",
+          "driver": "D1"
         },
         {
-          "t": "10:45 AM–12:15 PM",
+          "t": "10:30 AM–11:45 AM",
           "what": "Gooseberry Falls: the frozen falls",
-          "detail": "Take your time: the Upper Falls trail is maintained in winter, and the falls freeze into blue-white columns. Warm up in the visitor center (about 9–4). Buy the $7 Minnesota state park day permit here; it covers every park today.",
+          "detail": "The Upper Falls trail is maintained in winter, and the falls freeze into blue-white columns. Warm up in the visitor center. Buy the $7 Minnesota state park day permit here; it covers every park today.",
           "where": "Gooseberry Falls State Park, Two Harbors MN",
           "cost": 2,
           "tag": "anchor"
         },
         {
-          "t": "12:30 PM",
-          "what": "Packed lunch with a lake view",
-          "detail": "Eat in the warm car or the Split Rock trail center.",
-          "where": null,
-          "cost": null,
-          "tag": "core"
-        },
-        {
-          "t": "1:00–2:45 PM",
-          "what": "Split Rock Lighthouse: the classic view",
-          "detail": "Walk the shore trail to Pebble Beach for the lighthouse-on-the-cliff view, about 2 miles round trip in traction cleats. The historic site's buildings keep limited winter hours; check mnhs.org/splitrock.",
+          "t": "12:00–1:30 PM",
+          "what": "Split Rock Lighthouse and a packed lunch",
+          "detail": "Eat in the warm car, then walk the shore trail to Pebble Beach for the lighthouse-on-the-cliff view (traction cleats). The historic site's buildings keep limited winter hours; check mnhs.org/splitrock.",
           "where": "Split Rock Lighthouse State Park, Two Harbors MN",
           "cost": 0,
           "tag": "anchor"
         },
         {
-          "t": "3:15 PM",
-          "what": "Check in to the heated camper cabin",
-          "detail": "Buy firewood at the park. Confirm heat, electricity and drive-up access when booking, and bring sleeping bags and pillows.",
+          "t": "2:00–4:00 PM",
+          "what": "Snowshoe to High Falls at Tettegouche",
+          "detail": "Rent snowshoes at the visitor center. The trail is 1.5 miles each way with wooden stairs to a 63-foot waterfall, frozen. Turn around by 3:15 PM to finish in daylight.",
+          "where": "High Falls, Tettegouche State Park, Silver Bay MN",
+          "cost": 10,
+          "tag": "anchor"
+        },
+        {
+          "t": "4:15 PM",
+          "what": "Check in to your heated cabin",
+          "detail": "Buy firewood at the park. See the camping options below for which cabin.",
           "where": "Tettegouche State Park, Silver Bay MN",
           "cost": 25,
           "tag": "anchor"
         },
         {
-          "t": "3:45 PM",
-          "what": "Shovel Point at sunset",
-          "detail": "A short trail, about 1.4 miles round trip from the Tettegouche visitor center, to cliffs over Lake Superior. Sunset about 4:20 PM.",
-          "where": "Shovel Point, Tettegouche State Park, Silver Bay MN",
-          "cost": 0,
-          "tag": "core"
-        },
-        {
-          "t": "5:00 PM",
-          "what": "Campfire dinner by the lake",
-          "detail": "Use a designated fire ring. Sausages, grilled cheese and s'mores over the fire.",
+          "t": "4:30 PM",
+          "what": "Campfire dinner as the light goes",
+          "detail": "Use a designated fire ring. Sausages, grilled cheese and s'mores.",
           "where": null,
           "cost": null,
           "tag": "core"
@@ -690,17 +693,17 @@
         {
           "t": "7:00 PM",
           "what": "Cabin night and an aurora check",
-          "detail": "Cards, hot chocolate and a dark-sky walk with headlamps. Check the NOAA aurora forecast; the North Shore has some of the darkest skies in the Midwest.",
+          "detail": "Cards, hot chocolate and a dark-sky walk with headlamps. Check the NOAA aurora forecast.",
           "where": null,
           "cost": null,
           "tag": "core"
         },
         {
-          "t": "Optional",
-          "what": "Palisade Head",
-          "detail": "Cliffs 300 feet above the lake, five minutes from Tettegouche, if the access road is open in winter.",
-          "where": "Palisade Head, Silver Bay MN",
-          "cost": 0,
+          "t": "Camping",
+          "what": "Pick your level of camping",
+          "detail": "Easiest: a heated, drive-up camper cabin at a North Shore state park (Gooseberry Falls, Split Rock, Temperance River or Tettegouche, whatever is open). More adventure: Tettegouche Camp's historic cabins, which have a woodstove and kitchenette, sleep 6 and have no running water; you walk or ski in, with no cars in winter. Only for the brave: a Split Rock cart-in tent site by the lake (some sites stay open in winter, gear goes in by sled), only with −20°F sleeping bags and a forecast low above about 10°F.",
+          "where": "Split Rock Lighthouse State Park cart-in campground, Two Harbors MN",
+          "cost": null,
           "tag": "flex"
         }
       ],
@@ -712,10 +715,10 @@
           "where": null
         }
       ],
-      "skip": "Skip the Two Harbors stop and Palisade Head. Gooseberry, Split Rock and the cabin before dark are the day.",
-      "backup": "Lake-effect snow or a Winter Storm Warning for Lake County: do Gooseberry and Split Rock only and check in early. Cabin unreachable: a Two Harbors motel.",
+      "skip": "Use the expressway instead of Scenic 61 if you are late. Split Rock can shrink to the overlook; High Falls and the cabin before dark are the anchors.",
+      "backup": "Lake-effect snow or a Winter Storm Warning for Lake County: skip Scenic 61 and High Falls, do Gooseberry and Split Rock, check in early.",
       "book": [
-        "Heated camper cabin for Dec 27 on the Minnesota DNR reservation site (Tettegouche first; also Gooseberry Falls, Split Rock Lighthouse, Temperance River)",
+        "Camping for Dec 27 on mndnr.gov/reservations (camper cabin, Tettegouche Camp cabin or a Split Rock cart-in site); reservations open 120 days ahead",
         "Cabin groceries in Duluth"
       ],
       "cost": {
@@ -725,8 +728,12 @@
             22
           ],
           [
-            "Camper cabin share ($90 + $8 fee)",
+            "Cabin share ($90 + $8 fee, est.)",
             25
+          ],
+          [
+            "Snowshoe rental",
+            10
           ],
           [
             "State park permit share",
@@ -855,6 +862,14 @@
           "tag": "anchor"
         },
         {
+          "t": "Or",
+          "what": "Camp a second night instead",
+          "detail": "Go back to a state-park cabin instead of the lodge. It saves about $20 each, but there are no showers after skiing.",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
           "t": "9:30 PM",
           "what": "Aurora check from the shore",
           "detail": "",
@@ -927,32 +942,23 @@
       "date": "2026-12-29",
       "dow": "Tue",
       "label": "Dec 29",
-      "title": "High Falls on snowshoes, then back to Duluth",
-      "tagline": "One proper winter hike: snowshoes to Minnesota's tallest waterfall, frozen, on the way back south. Then Duluth's brewery night.",
+      "title": "The Great Lakes drive: North Shore to Bayfield",
+      "tagline": "The whole North Shore southbound in daylight, then Lake Superior's Wisconsin shore on WI-13 to Bayfield, and a ferry ride across the lake to Madeline Island.",
       "stops": [
-        "ns",
-        "dul"
+        "lut",
+        "bay"
       ],
-      "overnight": "Hotel, Duluth",
-      "drive": "About 100 miles, about 2h15",
+      "overnight": "Inn or motel in Bayfield (or the lakeshore hotel in Ashland)",
+      "drive": "About 185 miles, about 4h",
       "legs": [
         {
           "from": "Lodge",
-          "to": "Tettegouche State Park",
-          "miles": 40,
-          "time": "50 min",
-          "driver": "D1",
-          "route": "MN-61 S",
-          "note": "Daylight."
-        },
-        {
-          "from": "Tettegouche",
           "to": "Two Harbors",
-          "miles": 30,
-          "time": "40 min",
+          "miles": 75,
+          "time": "1h40",
           "driver": "D1",
-          "route": "MN-61 S (two-lane)",
-          "note": "Leave by 1:45 PM."
+          "route": "MN-61 S beside the lake",
+          "note": "Daylight."
         },
         {
           "from": "Two Harbors",
@@ -961,13 +967,22 @@
           "time": "35 min",
           "driver": "D2",
           "route": "MN-61 expressway",
-          "note": "Before dark."
+          "note": "Daylight."
+        },
+        {
+          "from": "Duluth",
+          "to": "Bayfield",
+          "miles": 85,
+          "time": "1h45",
+          "driver": "D1",
+          "route": "Over the bridge to Superior, then WI-13, the Lake Superior Scenic Byway, via Port Wing and Cornucopia",
+          "note": "Two-lane state highway; daylight."
         }
       ],
       "schedule": [
         {
           "t": "7:55 AM",
-          "what": "Sunrise over Lake Superior",
+          "what": "Sunrise over Lake Superior from the lodge",
           "detail": "On a very cold morning sea smoke rises off the open water. It also means the ice is not safe, so never walk on the lake.",
           "where": null,
           "cost": null,
@@ -975,114 +990,113 @@
         },
         {
           "t": "8:30 AM",
-          "what": "Lodge breakfast and check out",
-          "detail": "If you stayed near Tofte, take a 15-minute look at the Temperance River gorge on the way.",
+          "what": "South along the North Shore",
+          "detail": "Breakfast, check out, then MN-61 with the lake on your left the whole way. Short stop at the Temperance River gorge, about 20 minutes.",
           "where": "Temperance River State Park, Schroeder MN",
-          "cost": null,
-          "tag": "core"
-        },
-        {
-          "t": "10:00 AM–12:30 PM",
-          "what": "Snowshoe to High Falls",
-          "detail": "The tallest waterfall entirely in Minnesota, frozen. About 1.5–3 miles round trip depending on the trailhead. The park rents snowshoes for about $6 a day when available; traction cleats work if the trail is packed.",
-          "where": "High Falls, Tettegouche State Park, Silver Bay MN",
           "cost": 10,
-          "tag": "anchor"
+          "tag": "core",
+          "driver": "D1"
         },
         {
-          "t": "Or",
-          "what": "Optional splurge: dog sledding",
-          "detail": "Cook County kennels such as Points Unknown in Hovland run trips from about December. Prices are not posted (often $150–250 a person); book now and only if the kennel is reached by a plowed main road. It replaces the High Falls snowshoe.",
-          "where": "Points Unknown, Hovland MN",
-          "cost": null,
-          "tag": "flex"
-        },
-        {
-          "t": "12:45 PM",
-          "what": "Lunch in Silver Bay or Two Harbors",
-          "detail": "",
-          "where": null,
+          "t": "11:00 AM",
+          "what": "Lunch in Duluth",
+          "detail": "Northern Waters Smokehaus for smoked-fish and pork sandwiches, or Chachos for tacos.",
+          "where": "Northern Waters Smokehaus, Duluth MN",
           "cost": 15,
           "tag": "core"
         },
         {
-          "t": "1:45 PM",
-          "what": "Drive to Duluth",
-          "detail": "",
-          "where": null,
+          "t": "12:00 PM",
+          "what": "WI-13: Lake Superior's south shore",
+          "detail": "Cross into Superior, then follow the Lake Superior Scenic Byway through Port Wing and Herbster to Cornucopia, a tiny harbor village 21 miles before Bayfield. Stretch your legs at the Cornucopia harbor.",
+          "where": "Cornucopia WI",
           "cost": null,
           "tag": "anchor",
           "driver": "D1"
         },
         {
-          "t": "3:30 PM",
-          "what": "Duluth hotel check-in and a rest",
-          "detail": "",
-          "where": null,
-          "cost": 33,
+          "t": "2:00 PM",
+          "what": "Bayfield: harbor and Apostle Islands views",
+          "detail": "Check in, walk the harbor and the hillside streets above it.",
+          "where": "Bayfield WI",
+          "cost": 38,
+          "tag": "core"
+        },
+        {
+          "t": "2:45 PM",
+          "what": "Madeline Island ferry across Lake Superior",
+          "detail": "A roughly 25-minute crossing to La Pointe. The ferry usually runs a reduced winter schedule until the ice thickens in mid-January; call 715-747-2051 for Dec 29 times and fares. Ride back at sunset.",
+          "where": "Madeline Island Ferry, Bayfield WI",
+          "cost": 18,
           "tag": "core"
         },
         {
           "t": "5:30 PM",
-          "what": "Bent Paddle Brewing, then dinner",
-          "detail": "Dinner at Fitger's Brewhouse or Pizza Lucé, whichever you skipped on Dec 26. Or the sauna round two, if Dec 26 was sold out.",
-          "where": "Bent Paddle Brewing, Duluth MN",
-          "cost": 30,
+          "what": "Dinner in Bayfield, or Washburn on the bay",
+          "detail": "Winter hours are short in Bayfield; check the town's dining list, or drive 10 minutes to Washburn.",
+          "where": "Bayfield WI",
+          "cost": 25,
           "tag": "core"
         },
         {
-          "t": "9:30 PM",
-          "what": "Early night",
-          "detail": "Home tomorrow.",
+          "t": "8:00 PM",
+          "what": "Quiet harbor-town night",
+          "detail": "A walk to the dark harbor and a last aurora check.",
           "where": null,
           "cost": null,
-          "tag": "core"
+          "tag": "flex"
         }
       ],
       "food": [
         {
-          "name": "Lodge or Tofte lunch",
-          "what": "Resort restaurants keep reduced winter hours; call ahead",
-          "veg": "Ask for the vegetarian plate",
-          "where": "Tofte MN"
+          "name": "Northern Waters Smokehaus",
+          "what": "Smoked-fish and pork sandwiches, a Duluth favorite",
+          "veg": "Ask for the vegetarian sandwich, or eat at Chachos",
+          "where": "Northern Waters Smokehaus, Duluth MN"
         },
         {
-          "name": "Fitger's Brewhouse or Pizza Lucé",
-          "what": "Whichever you skipped on Dec 26",
-          "veg": "Yes",
-          "where": "Fitger's Brewhouse, Duluth MN"
+          "name": "Bayfield winter dining",
+          "what": "Short winter hours; check the town dining list",
+          "veg": "Ask ahead",
+          "where": "Bayfield WI"
+        },
+        {
+          "name": "Deep Water Grille and South Shore Brewery (Ashland)",
+          "what": "Shrimp, chicken, house beer; The Alley next door does pizza",
+          "veg": "Pizza and salads at The Alley",
+          "where": "Deep Water Grille, 808 W Main St, Ashland WI"
         }
       ],
-      "skip": "Skip the Temperance River look first. Being off MN-61 before dark is the anchor.",
-      "backup": "Storm warning: leave the shore by noon. Snowshoes unavailable: hike High Falls in traction cleats, or shorten to the first overlook.",
+      "skip": "Skip Temperance River first, then the ferry. Being off two-lane roads before dark is the anchor.",
+      "backup": "Storm warning on either shore: take MN-61 to Duluth and US-53 home that night instead (all four-lane), and skip Bayfield.",
       "book": [
-        "Optional dog sledding for Dec 29 (book now; ask about road access)",
-        "Duluth hotel for Dec 29"
+        "Bayfield lodging for Dec 29 (Old Rittenhouse Inn, Bayfield Inn, Seagull Bay Motel) or Hotel Chequamegon in Ashland",
+        "Call the Madeline Island ferry about Dec 29 (715-747-2051)"
       ],
       "cost": {
         "lines": [
-          [
-            "Snowshoe rental",
-            10
-          ],
           [
             "Breakfast and lunch",
             25
           ],
           [
-            "Dinner and a drink",
-            30
+            "Madeline Island ferry (est.)",
+            18
           ],
           [
-            "Hotel share",
-            33
+            "Dinner",
+            25
+          ],
+          [
+            "Lodging share (est. $150 a night)",
+            38
           ],
           [
             "Gas share",
-            3
+            5
           ]
         ],
-        "note": "Dog sledding would add about $150–250 per person."
+        "note": "Ferry fare and Bayfield winter prices are unconfirmed; call ahead."
       }
     },
     {
@@ -1092,54 +1106,70 @@
       "date": "2026-12-30",
       "dow": "Wed",
       "label": "Dec 30",
-      "title": "Home, reset and an early night",
-      "tagline": "The interstate home, laundry and packing, then bed by 9:30. Chicago starts at 6:30 AM.",
+      "title": "Chequamegon Bay drive, then home to reset",
+      "tagline": "Bayfield to Washburn to Ashland right along the bay in morning light, then south to Wisconsin Rapids. Bed by 9:30; Chicago starts at 6:30 AM.",
       "stops": [
         "wr"
       ],
       "overnight": "Home, Wisconsin Rapids",
-      "drive": "About 250 miles, about 4h45",
+      "drive": "About 220 miles, about 4h15",
       "legs": [
         {
-          "from": "Duluth",
-          "to": "Eau Claire",
-          "miles": 150,
-          "time": "2h40",
-          "driver": "D3",
-          "route": "US-53 S",
-          "note": "Daylight."
+          "from": "Bayfield",
+          "to": "Ashland",
+          "miles": 31,
+          "time": "45 min",
+          "driver": "D2",
+          "route": "WI-13 along Chequamegon Bay via Washburn",
+          "note": "Daylight; the Escanaba-style bay drive."
         },
         {
-          "from": "Eau Claire",
+          "from": "Ashland",
           "to": "Home",
-          "miles": 105,
-          "time": "1h45",
-          "driver": "D2",
-          "route": "I-94 E, WI-54 E",
-          "note": "Daylight."
+          "miles": 190,
+          "time": "3h30",
+          "driver": "D3",
+          "route": "WI-13 S through Park Falls and Medford, or US-2, US-51 and I-39 if it is snowing (more four-lane)",
+          "note": "Daylight. D1 takes over in snow."
         }
       ],
       "schedule": [
         {
           "t": "8:30 AM",
-          "what": "Leave Duluth",
-          "detail": "Check 511wi.gov first.",
+          "what": "Bayfield to Ashland along Chequamegon Bay",
+          "detail": "WI-13 hugs the bay through Washburn. Morning light on the water, the closest drive on this trip to Escanaba.",
+          "where": "Washburn WI",
+          "cost": null,
+          "tag": "core",
+          "driver": "D2"
+        },
+        {
+          "t": "9:15 AM",
+          "what": "Coffee on Ashland's lakefront",
+          "detail": "Ashland's lakeshore and downtown murals, then a driver swap.",
+          "where": "Ashland WI",
+          "cost": 10,
+          "tag": "flex"
+        },
+        {
+          "t": "9:45 AM",
+          "what": "South to Wisconsin Rapids",
+          "detail": "",
           "where": null,
           "cost": null,
           "tag": "anchor",
           "driver": "D3"
         },
         {
-          "t": "11:15 AM",
-          "what": "Eau Claire swap and lunch",
+          "t": "12:00 PM",
+          "what": "Lunch stop on the way",
           "detail": "",
           "where": null,
           "cost": 12,
-          "tag": "core",
-          "driver": "D2"
+          "tag": "core"
         },
         {
-          "t": "1:15 PM",
+          "t": "1:30 PM",
           "what": "Home: laundry, pack for Chicago",
           "detail": "A going-out outfit and a warm coat; charge power banks.",
           "where": null,
@@ -1173,13 +1203,13 @@
       ],
       "food": [],
       "skip": "",
-      "backup": "Snow on US-53: take I-35 S and I-94 E through the Twin Cities instead (all interstate, about 45 minutes longer).",
+      "backup": "Snow on WI-13: take US-2 E, US-51 S and I-39 S instead (more four-lane, about the same time).",
       "book": [],
       "cost": {
         "lines": [
           [
-            "Gas share",
-            7
+            "Coffee",
+            10
           ],
           [
             "Lunch",
@@ -1188,6 +1218,10 @@
           [
             "Groceries",
             8
+          ],
+          [
+            "Gas share",
+            6
           ]
         ]
       }
@@ -1572,7 +1606,7 @@
         {
           "t": "3:30 PM",
           "what": "B: drive home",
-          "detail": "Home about 7:45 PM.",
+          "detail": "Leave along DuSable Lake Shore Drive for a last look at the lake, then I-94 and I-90 home. Home about 7:45 PM.",
           "where": null,
           "cost": 12,
           "tag": "anchor",
@@ -1660,8 +1694,8 @@
       "date": "2027-01-02",
       "dow": "Sat",
       "label": "Jan 2",
-      "title": "Milwaukee on the way home, a Green Bay day, or a Minneapolis send-off",
-      "tagline": "C drives home through Milwaukee's best brewery tour and frozen custard. A and B pick a home day, Lambeau Field and snow tubing in Green Bay, or a Minneapolis night before the flight.",
+      "title": "Lake Michigan shore drive to Milwaukee, a Green Bay day, or a Minneapolis send-off",
+      "tagline": "C drives out along Lake Michigan: Lake Shore Drive, Sheridan Road's lakefront towns, then Milwaukee's best brewery tour, its lakefront and frozen custard. A and B pick a home day, a Green Bay day or a Minneapolis send-off.",
       "stops": [
         "chi",
         "mke",
@@ -1672,21 +1706,21 @@
       "legs": [
         {
           "from": "Chicago hotel",
-          "to": "Wisconsin welcome center, Kenosha",
-          "miles": 60,
-          "time": "1h",
+          "to": "Glencoe",
+          "miles": 25,
+          "time": "1h with stops",
           "driver": "D1",
-          "route": "I-94 W/N",
-          "note": "City driving."
+          "route": "DuSable Lake Shore Drive north to Hollywood Ave, then Sheridan Road through Evanston, Wilmette and Winnetka",
+          "note": "City and suburban roads beside Lake Michigan."
         },
         {
-          "from": "Kenosha",
+          "from": "Glencoe",
           "to": "Lakefront Brewery, Milwaukee",
-          "miles": 40,
-          "time": "40 min",
+          "miles": 70,
+          "time": "1h20",
           "driver": "D2",
-          "route": "I-94 N",
-          "note": "Daylight."
+          "route": "Lake Cook Road west to I-94 N",
+          "note": "Daylight interstate."
         },
         {
           "from": "Milwaukee",
@@ -1700,10 +1734,10 @@
       ],
       "schedule": [
         {
-          "t": "10:00 AM",
-          "what": "C: check out and head north",
-          "detail": "",
-          "where": null,
+          "t": "9:30 AM",
+          "what": "C: check out, DuSable Lake Shore Drive north",
+          "detail": "Ten miles beside Lake Michigan with the skyline behind you, from downtown to Hollywood Avenue.",
+          "where": "DuSable Lake Shore Drive, Chicago IL",
           "cost": null,
           "tag": "core",
           "driver": "D1",
@@ -1712,9 +1746,21 @@
           ]
         },
         {
-          "t": "12:00 PM",
+          "t": "10:15 AM",
+          "what": "C: Sheridan Road along the lake",
+          "detail": "Through Northwestern's lakefront campus in Evanston, then the Bahá'í House of Worship in Wilmette, a white domed temple open daily (a free 20-minute stop), then lakeside Winnetka and Glencoe.",
+          "where": "Baha'i House of Worship, Wilmette IL",
+          "cost": 0,
+          "tag": "core",
+          "driver": "D1",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "1:00 PM",
           "what": "C: Lakefront Brewery tour",
-          "detail": "Known for one of the country's most entertaining brewery tours: about 50 minutes with beer samples, $16–17 on weekends. Book ahead.",
+          "detail": "One of the country's most entertaining brewery tours: about 50 minutes with beer samples, $16–17 on weekends. Book the 1 PM slot.",
           "where": "Lakefront Brewery, 1872 N Commerce St, Milwaukee WI",
           "cost": 17,
           "tag": "anchor",
@@ -1723,7 +1769,7 @@
           ]
         },
         {
-          "t": "1:00 PM",
+          "t": "2:00 PM",
           "what": "C: lunch in Lakefront's beer hall",
           "detail": "Fried cheese curds and Wisconsin pub plates.",
           "where": "Lakefront Brewery, 1872 N Commerce St, Milwaukee WI",
@@ -1734,31 +1780,20 @@
           ]
         },
         {
-          "t": "2:15 PM",
-          "what": "C: Milwaukee Art Museum and the lakefront",
-          "detail": "See Calatrava's winged building from outside (free).",
+          "t": "3:00 PM",
+          "what": "C: Milwaukee's lakefront drive",
+          "detail": "Lincoln Memorial Drive along Lake Michigan past Bradford Beach to Calatrava's winged Art Museum.",
           "where": "Milwaukee Art Museum, 700 N Art Museum Dr, Milwaukee WI",
           "cost": 0,
-          "tag": "flex",
+          "tag": "core",
           "opt": [
             "C"
           ]
         },
         {
-          "t": "3:00 PM",
-          "what": "C: Milwaukee Public Market, Third Ward",
-          "detail": "Snack hall with seafood, spices and sweets.",
-          "where": "Milwaukee Public Market, 400 N Water St, Milwaukee WI",
-          "cost": null,
-          "tag": "flex",
-          "opt": [
-            "C"
-          ]
-        },
-        {
-          "t": "4:00 PM",
+          "t": "3:45 PM",
           "what": "C: Kopp's frozen custard",
-          "detail": "The Milwaukee custard stand; check the flavor of the day. Pick the location on your way to the highway.",
+          "detail": "The Milwaukee custard stand; check the flavor of the day.",
           "where": "Kopp's Frozen Custard, Milwaukee WI",
           "cost": 7,
           "tag": "core",
@@ -1767,9 +1802,9 @@
           ]
         },
         {
-          "t": "4:30 PM",
+          "t": "4:15 PM",
           "what": "C: drive home",
-          "detail": "Home about 7:30 PM. Pack for the flight.",
+          "detail": "Home about 7:15 PM. Pack for the flight.",
           "where": null,
           "cost": null,
           "tag": "core",
@@ -1829,10 +1864,10 @@
           "where": "Kopp's Frozen Custard, Milwaukee WI"
         }
       ],
-      "skip": "C: skip the Art Museum, then the Public Market.",
+      "skip": "C: shorten Sheridan Road to Evanston and Wilmette, then take I-94.",
       "backup": "Snow on I-41: take I-94 W and I-39 N through Madison instead, both interstates.",
       "book": [
-        "Lakefront Brewery tour, Jan 2 around noon (Option C)",
+        "Lakefront Brewery tour, Jan 2 at 1 PM (Option C)",
         "Lambeau Hall of Fame + stadium tour for Jan 2 (A or B, optional)"
       ],
       "cost": {
@@ -1938,7 +1973,7 @@
       "perDay": 83,
       "fit": "4–8 people on a tighter budget",
       "how": "Hotel on Dec 31 near a Blue Line stop (Rosemont/O'Hare, or Oak Park/Forest Park, which is closer to Taylor Street). Train both ways, dim sum and Lincoln Park on Jan 1, home by evening.",
-      "pros": "Nobody drives after drinking. Keeps the whole trip under $100 a day.",
+      "pros": "Nobody drives after drinking. Keeps the whole trip just under $100 a day.",
       "cons": "Jan 1 ends with a 4-hour drive home the day after New Year's Eve, and only half a day in Chicago."
     },
     {
@@ -1951,7 +1986,7 @@
       "fit": "Recommended, for 4–12 people sharing rooms",
       "how": "Hotel or an Airbnb near a Blue Line stop for Dec 31 and Jan 1. A full Jan 1 in Chicago (dim sum, Lincoln Park, ZooLights, blues or Second City) and Milwaukee on the way home Jan 2.",
       "pros": "Recommended. A full Jan 1 in Chicago with no driving the day after New Year's Eve, and Milwaukee on the way home.",
-      "cons": "About $17 a day over the cap for these three days; the whole trip averages about $106 a day. New Year's hotels fill early, so book this week."
+      "cons": "About $17 a day over the cap for these three days; the whole trip averages about $109 a day. New Year's hotels fill early, so book this week."
     }
   ],
   "headcount": [
@@ -1992,7 +2027,7 @@
       },
       {
         "day": "d3",
-        "pp": 60
+        "pp": 70
       },
       {
         "day": "d4",
@@ -2000,15 +2035,15 @@
       },
       {
         "day": "d5",
-        "pp": 101
+        "pp": 111
       },
       {
         "day": "d6",
-        "pp": 27
+        "pp": 36
       }
     ],
-    "plan1Total": 602,
-    "plan1Avg": 100,
+    "plan1Total": 631,
+    "plan1Avg": 105,
     "outside": [
       {
         "day": "d0",
@@ -2025,14 +2060,14 @@
       "C": 350
     },
     "tripAvg": {
-      "A": 85,
-      "B": 94,
-      "C": 106
+      "A": 88,
+      "B": 98,
+      "C": 109
     },
     "notes": [
       "Trip average is Days 1–9 (Dec 25–Jan 2) per person per day.",
-      "Recommended: Plan 1 plus Chicago Option C, about $106 a day. Option B brings the trip to about $94.",
-      "Lutsen day is the splurge ($269). The First Timer Package saves about $16; a second cabin night instead of the lodge saves about $20.",
+      "Recommended: Plan 1 plus Chicago Option C, about $109 a day. Option B brings the trip to about $98.",
+      "Lutsen day is the splurge ($269). The First Timer Package saves about $16; camping a second night instead of the lodge saves about $20.",
       "Optional: dog sledding about $150–250, Second City instead of Kingston Mines about $25, skating about $15, a Jan 2 Green Bay day (A or B) about $80 over a home day.",
       "Pickup and drop-off days (Dec 24, Jan 3) are about $28 per person in gas and snacks, outside the averages."
     ],
@@ -2064,21 +2099,27 @@
     },
     {
       "by": "Dec 10",
-      "task": "Heated camper cabin for Dec 27 (MN DNR reservations: Tettegouche first, then Gooseberry Falls, Split Rock, Temperance River)",
-      "plan": "p1",
-      "link": "https://www.dnr.state.mn.us/state_parks/reservations.html"
-    },
-    {
-      "by": "Dec 10",
       "task": "Lakeshore lodge near Lutsen for Dec 28 (Cascade Lodge, Solbakken, Lutsen Resort, Bluefin Bay)",
       "plan": "p1",
       "link": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen"
     },
     {
       "by": "Dec 10",
-      "task": "Duluth hotel for Dec 26 and Dec 29",
+      "task": "Camping for Dec 27 on the Minnesota DNR site: camper cabin, Tettegouche Camp cabin, or a Split Rock cart-in site",
+      "plan": "p1",
+      "link": "https://www.dnr.state.mn.us/state_parks/winter_camping.html"
+    },
+    {
+      "by": "Dec 10",
+      "task": "Duluth hotel for Dec 26",
       "plan": "p1",
       "link": null
+    },
+    {
+      "by": "Dec 10",
+      "task": "Bayfield lodging for Dec 29 (or Hotel Chequamegon in Ashland)",
+      "plan": "p1",
+      "link": "https://bayfield.org/plan-your-visit/transportation/"
     },
     {
       "by": "Dec 12",
@@ -2124,15 +2165,21 @@
     },
     {
       "by": "Dec 20",
-      "task": "Lakefront Brewery tour for Jan 2 around noon (C)",
-      "plan": "p2",
-      "link": "https://lakefrontbrewery.com/brewery-tours/our-famous-tour"
-    },
-    {
-      "by": "Dec 20",
       "task": "Second City for Jan 1 (C, optional)",
       "plan": "p2",
       "link": "https://www.choosechicago.com/event/best-of-the-second-city/2027-01-01"
+    },
+    {
+      "by": "Dec 20",
+      "task": "Call the Madeline Island ferry about Dec 29 times and fares (715-747-2051)",
+      "plan": "p1",
+      "link": "https://madferry.com/ferry-schedule"
+    },
+    {
+      "by": "Dec 20",
+      "task": "Lakefront Brewery tour for Jan 2 at 1 PM (C)",
+      "plan": "p2",
+      "link": "https://lakefrontbrewery.com/brewery-tours/our-famous-tour"
     },
     {
       "by": "Dec 23",
@@ -2286,10 +2333,6 @@
       "url": "https://www.mnhs.org/splitrock/visit/hours"
     },
     {
-      "name": "Tettegouche High Falls hike",
-      "url": "https://www.theoutbound.com/minnesota/hiking/hike-to-high-falls-and-two-step-falls"
-    },
-    {
       "name": "Bentleyville Tour of Lights dates",
       "url": "https://www.bentleyvilleusa.org/dates-and-times/"
     },
@@ -2320,6 +2363,70 @@
     {
       "name": "Sea smoke on Lake Superior (WPR)",
       "url": "https://wpr.org/dry-cold-air-creates-sea-smoke-phenomenon-lake-superior"
+    },
+    {
+      "name": "Scenic 61 (North Shore Scenic Drive)",
+      "url": "https://northshorevisitor.com/communities/scenic-61/"
+    },
+    {
+      "name": "Scenic 61 as a county highway (St. Louis County)",
+      "url": "https://content.govdelivery.com/accounts/MNSTLOUIS/bulletins/32f9dde"
+    },
+    {
+      "name": "Lake Superior Scenic Byway, WI-13 (Travel Wisconsin)",
+      "url": "https://travelwisconsin.com/tours/lake-superior-byway-254415"
+    },
+    {
+      "name": "Getting to Bayfield (Duluth to Bayfield via WI-13)",
+      "url": "https://bayfield.org/plan-your-visit/transportation/"
+    },
+    {
+      "name": "Old Rittenhouse Inn winter stays",
+      "url": "https://www.rittenhouseinn.com/blog/wisconsin-winter"
+    },
+    {
+      "name": "Hotel Chequamegon, Ashland",
+      "url": "https://www.bestwestern.com/en_US/book/hotels-in-ashland/hotel-chequamegon-bw-signature-collection/propertyCode.50135.html"
+    },
+    {
+      "name": "Deep Water Grille and South Shore Brewery, Ashland",
+      "url": "https://www.travelwisconsin.com/restaurants/deep-water-grille-234997"
+    },
+    {
+      "name": "Madeline Island Ferry schedule",
+      "url": "https://madferry.com/ferry-schedule"
+    },
+    {
+      "name": "Madeline Island Ferry winter FAQ",
+      "url": "https://madferry.com/frequently-asked-questions"
+    },
+    {
+      "name": "Minnesota state parks winter camping",
+      "url": "https://dnr.state.mn.us/state_parks/winter_camping.html"
+    },
+    {
+      "name": "Winter camping in Minnesota (Explore Minnesota)",
+      "url": "https://www.exploreminnesota.com/outdoors/camping/go-winter-camping-minnesota"
+    },
+    {
+      "name": "Tettegouche Camp cabins (MN DNR)",
+      "url": "https://www.dnr.state.mn.us/state-parks/tettegouche/tettegouche-camp/index.html"
+    },
+    {
+      "name": "Tettegouche in winter: High Falls and snowshoe rental (MN DNR)",
+      "url": "https://www.dnr.state.mn.us/state-parks/virtual-tours/tettegouche/dialup.html"
+    },
+    {
+      "name": "Lake Shore Drive",
+      "url": "https://en.wikipedia.org/wiki/Lake_Shore_Drive"
+    },
+    {
+      "name": "Sheridan Road getaway (Axios)",
+      "url": "https://www.axios.com/local/chicago/2023/08/24/sheridan-road-illinois-getaway"
+    },
+    {
+      "name": "Bahá'í House of Worship, Wilmette",
+      "url": "https://www.bahai.us/?p=29"
     }
   ],
   "sourceNote": "Restaurant picks not listed in Sources (Pizza Lucé, Fitger's Brewhouse, Vikre Distillery, Bent Paddle, Sven and Ole's, Gun Flint Tavern, Chachos, Lou Malnati's, MingHin, Harold's, Kingston Mines, Greek Islands (Greektown since 1971), Kopp's, Garrett Popcorn) are long-running local favorites from general knowledge or listings. Lutsen rental and lesson prices may be from last season. Confirm holiday-week hours and prices before you go."
