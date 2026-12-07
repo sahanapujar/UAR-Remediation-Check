@@ -5,7 +5,7 @@
     "dates": "Thu Dec 24, 2026 – Sun Jan 3, 2027",
     "home": "Wisconsin Rapids, WI",
     "asOf": "2026-12-07",
-    "lead": "Ten days, two plans, one Tucson. Plan 1 (Dec 25–30) runs about $91 per person per day across Wausau, Green Bay, Spring Green, the Dells and Madison. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap, in three lodging options from about $65 to $130 per person per day, picked by headcount.",
+    "lead": "Ten days, two plans, one Tucson. Plan 1 (Dec 25–30) is a Lake Superior winter adventure: Duluth, frozen waterfalls and lighthouses on the North Shore, a heated cabin by the lake and skiing Lutsen Mountains, at about $100 per person per day. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap, in three lodging options from about $65 to $130 per person per day, picked by headcount.",
     "assumptions": [
       "Costs are per person with 4 people sharing gas and rooms; a 5th person lowers shared costs by about 20%.",
       "Gas at about $2.75/gal (Wisconsin was near $2.56 in early December 2026) and about 26 mpg for the Tucson AWD (a hybrid would be cheaper).",
@@ -38,9 +38,10 @@
       "Snow falling, ice, dark (after about 4:30 PM) or city traffic: D1 drives. No exceptions on the first few days.",
       "D2 and D3 learn on daylight interstate stretches with D1 in the front passenger seat calling out braking distance and lanes.",
       "Swap every 60–90 minutes at a gas station or rest area. The front passenger runs navigation, 511 road checks and music.",
-      "Wisconsin county roads use letters (County Hwy N, County Hwy BB). Numbered roads (I-, US-, WI-) are highways and get plowed first. If the GPS route uses a lettered road, pick another route.",
+      "County roads are where trouble starts. Wisconsin's use letters (County Hwy N); Minnesota's say County Road or CR (the Gunflint Trail is one). Numbered I-, US-, WI- and MN- highways get plowed first. If the GPS picks a county road, choose another route.",
+      "North of Two Harbors, MN-61 is a two-lane highway: D1 drives it, long shore legs happen in daylight only, and a Winter Storm Warning for Lake or Cook County means stay put or head back to Duluth.",
       "Check road conditions before every drive: 511wi.gov (Wisconsin), gettingaroundillinois.com (Illinois), 511mn.org (Minnesota).",
-      "Keep the tank above half. Kwik Trip stations are everywhere in Wisconsin and open on holidays."
+      "Keep the tank above half. Kwik Trip stations are everywhere in Wisconsin; on the North Shore fill up in Two Harbors, Silver Bay or Tofte."
     ],
     "flexRules": [
       "Anchor = ticketed or fixed-time. Protect these; everything else bends around them.",
@@ -55,6 +56,10 @@
       {
         "place": "Central Wisconsin, late Dec",
         "detail": "Highs about 20–28°F, lows about 0–10°F, below zero with wind chill on cold snaps. Snow likely some days."
+      },
+      {
+        "place": "Lake Superior North Shore, late Dec",
+        "detail": "Grand Marais averages a high near 24°F and a low near 16°F, colder inland and in cold snaps. Lake-effect snow bands can drop heavy snow fast. Never walk on Lake Superior ice."
       },
       {
         "place": "Chicago, Dec 31",
@@ -75,6 +80,10 @@
         "url": "https://511mn.org"
       },
       {
+        "name": "National Weather Service, Duluth office",
+        "url": "https://www.weather.gov/dlh/"
+      },
+      {
         "name": "National Weather Service forecast",
         "url": "https://www.weather.gov"
       },
@@ -85,16 +94,20 @@
       {
         "name": "CTA trains and Ventra app (Chicago)",
         "url": "https://www.transitchicago.com"
+      },
+      {
+        "name": "NOAA aurora forecast",
+        "url": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"
       }
     ]
   },
   "plans": [
     {
       "id": "p1",
-      "name": "Plan 1: Wisconsin Week",
+      "name": "Plan 1: Lake Superior Adventure",
       "range": "Dec 24–30",
-      "summary": "Christmas football and a million lights, first-time night skiing, Lambeau and snow tubing, the strangest house in America, a night at an indoor waterpark, Madison, and a reset day before New Year's.",
-      "avg": 91
+      "summary": "Christmas football and a million lights, then four nights on Lake Superior: Duluth's lift bridge and a sauna plunge into the lake, frozen waterfalls and a cliff-top lighthouse, a heated cabin with a lakeshore campfire, skiing Lutsen Mountains above the lake, and snowshoes in a river gorge.",
+      "avg": 100
     },
     {
       "id": "p2",
@@ -118,28 +131,20 @@
       "name": "Marshfield"
     },
     {
-      "id": "wau",
-      "name": "Wausau"
+      "id": "dul",
+      "name": "Duluth"
     },
     {
-      "id": "gb",
-      "name": "Green Bay"
+      "id": "ns",
+      "name": "North Shore"
     },
     {
-      "id": "sg",
-      "name": "Spring Green"
+      "id": "lut",
+      "name": "Lutsen"
     },
     {
-      "id": "dells",
-      "name": "Wisconsin Dells"
-    },
-    {
-      "id": "mad",
-      "name": "Madison"
-    },
-    {
-      "id": "sp",
-      "name": "Stevens Point"
+      "id": "gm",
+      "name": "Grand Marais"
     },
     {
       "id": "chi",
@@ -148,6 +153,10 @@
     {
       "id": "mke",
       "name": "Milwaukee"
+    },
+    {
+      "id": "gb",
+      "name": "Green Bay"
     }
   ],
   "days": [
@@ -357,7 +366,7 @@
         {
           "t": "7:45 PM",
           "what": "Christmas dinner at home, games and a movie",
-          "detail": "Cook together. Early-ish night: tomorrow is ski day.",
+          "detail": "Cook together, then pack for four nights on Lake Superior. Early-ish night: the road trip starts at 7:30 AM.",
           "where": null,
           "cost": null,
           "tag": "core"
@@ -412,182 +421,169 @@
       "date": "2026-12-26",
       "dow": "Sat",
       "label": "Dec 26",
-      "title": "Wausau: Hmong lunch and first-time night skiing",
-      "tagline": "The splurge day. A mountain-top lookout, food you cannot get in Dallas, then skis under the lights.",
+      "title": "Duluth: the Lift Bridge, a Lake Superior sauna plunge and Bentleyville",
+      "tagline": "Road trip to the biggest lake on earth by area, a steam-then-plunge at sunset, and America's biggest free light walk on what may be its final night.",
       "stops": [
         "wr",
-        "wau",
-        "wr"
+        "dul"
       ],
-      "overnight": "Home, Wisconsin Rapids",
-      "drive": "About 125 miles, about 2h20",
+      "overnight": "Hotel, Duluth (Canal Park or Miller Hill area)",
+      "drive": "About 250 miles, about 4h45",
       "legs": [
         {
           "from": "Home",
-          "to": "Rib Mountain State Park",
-          "miles": 50,
-          "time": "1h",
+          "to": "Eau Claire (Kwik Trip swap)",
+          "miles": 105,
+          "time": "1h45",
           "driver": "D2",
-          "route": "WI-34 N, or US-10 E and I-39 N if snowy",
-          "note": "Daylight practice leg with D1 coaching."
+          "route": "WI-54 W, I-94 W",
+          "note": "Daylight; D1 if snowing."
         },
         {
-          "from": "Wausau lunch",
-          "to": "Granite Peak",
-          "miles": 6,
-          "time": "15 min",
+          "from": "Eau Claire",
+          "to": "Duluth",
+          "miles": 150,
+          "time": "2h40",
           "driver": "D3",
-          "route": "Local, busy roads",
-          "note": "Short city practice."
-        },
-        {
-          "from": "Wausau",
-          "to": "Home",
-          "miles": 55,
-          "time": "1h",
-          "driver": "D1",
-          "route": "WI-34 S or I-39 S",
-          "note": "Night, tired skiers."
+          "route": "US-53 N (four-lane expressway) to Superior, then the bridge to Duluth",
+          "note": "Daylight. Swap to D1 at Rice Lake if it starts snowing."
         }
       ],
       "schedule": [
         {
-          "t": "9:00 AM",
-          "what": "Lazy breakfast, layer up",
-          "detail": "Base layers, snow pants and waterproof gloves go in the car.",
+          "t": "7:30 AM",
+          "what": "Leave with bags for four nights",
+          "detail": "Check 511wi.gov, 511mn.org and the National Weather Service Duluth forecast first.",
           "where": null,
           "cost": null,
-          "tag": "core"
-        },
-        {
-          "t": "10:45 AM",
-          "what": "Leave for Wausau",
-          "detail": "",
-          "where": null,
-          "cost": null,
-          "tag": "core",
+          "tag": "anchor",
           "driver": "D2"
         },
         {
-          "t": "11:45 AM",
-          "what": "Rib Mountain State Park lookout",
-          "detail": "Drive up, short walk to the observation tower, views over Wausau and the ski runs you will be on tonight. Wisconsin day pass about $8–13 per car. Check the summit road is open.",
-          "where": "Rib Mountain State Park, Wausau WI",
-          "cost": 3,
-          "tag": "flex"
+          "t": "9:15 AM",
+          "what": "Eau Claire swap",
+          "detail": "Coffee, restrooms, D3 takes the wheel.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D3"
         },
         {
-          "t": "1:00 PM",
-          "what": "Hmong lunch",
-          "detail": "Wausau has a large Hmong community and this food is a local signature. Yummy Deli: Hmong sausage or pork belly with sticky rice, pho, egg rolls. Or Hmong Eggroll: more than ten kinds of egg rolls, pho, Thai tea.",
-          "where": "Yummy Deli, 1205 Merrill Ave, Wausau WI",
-          "cost": 15,
+          "t": "12:30 PM",
+          "what": "Lunch at Chachos Taqueria, Canal Park",
+          "detail": "Braised pork and chicken mole bowls, a vegetarian taco.",
+          "where": "Chachos Taqueria, Canal Park, Duluth MN",
+          "cost": 12,
           "tag": "core"
         },
         {
-          "t": "2:15 PM",
-          "what": "Downtown Wausau and supplies",
-          "detail": "Coffee, hand warmers, a short walk.",
-          "where": null,
-          "cost": null,
-          "tag": "flex"
+          "t": "1:30 PM",
+          "what": "Canal Park, the Aerial Lift Bridge and the pier lighthouse",
+          "detail": "Walk the Lakewalk and out the ship canal pier. The shipping season runs into January, so a laker may pass under the lifting bridge; check the Duluth shipping schedule.",
+          "where": "Aerial Lift Bridge, Duluth MN",
+          "cost": 0,
+          "tag": "core"
         },
         {
-          "t": "3:15 PM",
-          "what": "Granite Peak: pick up rentals",
-          "detail": "Holiday week means lines, so reserve online. Choose skis over snowboards for a first day; snowboarding is more falling at first.",
-          "where": "Granite Peak Ski Area, Wausau WI",
-          "cost": null,
+          "t": "3:00 PM",
+          "what": "Cedar & Stone Nordic Sauna: steam, then plunge into Lake Superior",
+          "detail": "A floating sauna in Canal Park with a cold plunge into the lake, about 75-minute sessions. Past prices were about $33–55 per person; book a sunset slot now and confirm 2026 hours.",
+          "where": "Cedar and Stone Nordic Sauna, Canal Park, Duluth MN",
+          "cost": 40,
           "tag": "anchor"
         },
         {
-          "t": "4:00 PM",
-          "what": "Optional 1-hour beginner lesson",
-          "detail": "You said no lessons, but 45 minutes on the beginner slope is the difference between riding a chairlift by 6 PM and falling all night. Worth considering.",
+          "t": "4:45 PM",
+          "what": "Hotel check-in and hot showers",
+          "detail": "",
           "where": null,
-          "cost": null,
-          "tag": "flex"
+          "cost": 33,
+          "tag": "core"
         },
         {
-          "t": "4:00–7:45 PM",
-          "what": "Night skiing under the lights",
-          "detail": "Night tickets are valid 4–9 PM. Start on the beginner area, hot chocolate break in the lodge about 6 PM. Three and a half hours is plenty for a first night.",
-          "where": "Granite Peak Ski Area, Wausau WI",
-          "cost": 105,
-          "tag": "anchor"
-        },
-        {
-          "t": "8:15 PM",
-          "what": "Dinner at Red Eye Brewing",
-          "detail": "Downtown Wausau brewpub with wood-fired pizzas. Check Saturday closing time; Kwik Trip is the late backup.",
-          "where": "Red Eye Brewing Company, 612 Washington St, Wausau WI",
+          "t": "6:00 PM",
+          "what": "Dinner at Pizza Lucé or Fitger's Brewhouse",
+          "detail": "Pizza Lucé started in Duluth and has a big vegetarian menu. Fitger's is a brewpub in a historic lakeside brewery.",
+          "where": "Pizza Luce, Duluth MN",
           "cost": 25,
           "tag": "core"
         },
         {
+          "t": "7:30 PM",
+          "what": "Bentleyville Tour of Lights",
+          "detail": "America's largest free walk-through light show at Bayfront Festival Park. Sources disagree on whether 2026 ends Dec 26 or Dec 27, so tonight may be the final night. Parking about $12 a car.",
+          "where": "Bentleyville Tour of Lights, Bayfront Festival Park, Duluth MN",
+          "cost": 3,
+          "tag": "core"
+        },
+        {
           "t": "9:30 PM",
-          "what": "Drive home",
-          "detail": "Home about 10:30 PM.",
-          "where": null,
+          "what": "Vikre Distillery cocktails or the hotel hot tub",
+          "detail": "",
+          "where": "Vikre Distillery, Duluth MN",
           "cost": null,
-          "tag": "core",
-          "driver": "D1"
+          "tag": "flex"
         }
       ],
       "food": [
         {
-          "name": "Yummy Deli (Hmong)",
-          "what": "Hmong sausage, pork belly with sticky rice, pho",
-          "veg": "Ask for vegetable egg rolls, papaya salad without fish sauce",
-          "where": "Yummy Deli, 1205 Merrill Ave, Wausau WI"
+          "name": "Chachos Taqueria",
+          "what": "Braised pork, chicken mole bowls",
+          "veg": "Vegetarian tacos",
+          "where": "Chachos Taqueria, Canal Park, Duluth MN"
         },
         {
-          "name": "Hmong Eggroll (Hmong and Thai)",
-          "what": "Egg rolls, pork meatball pho, Thai tea",
-          "veg": "Vegetable egg rolls, tofu dishes",
-          "where": "Hmong Eggroll, 932 S 3rd Ave, Wausau WI"
+          "name": "Pizza Lucé",
+          "what": "Duluth-born pizza with pork sausage options",
+          "veg": "Large vegetarian and vegan menu",
+          "where": "Pizza Luce, Duluth MN"
         },
         {
-          "name": "Red Eye Brewing Company",
-          "what": "Wood-fired pizza and house beer",
-          "veg": "Margherita and veggie pizzas",
-          "where": "Red Eye Brewing Company, 612 Washington St, Wausau WI"
+          "name": "Fitger's Brewhouse",
+          "what": "Brewpub plates and house beer",
+          "veg": "Veggie burgers and curds",
+          "where": "Fitger's Brewhouse, Duluth MN"
+        },
+        {
+          "name": "Northern Waters Smokehaus",
+          "what": "Smoked-fish and pork sandwiches, a Duluth favorite",
+          "veg": "Limited; best as a lunch alternative",
+          "where": "Northern Waters Smokehaus, Duluth MN"
         }
       ],
-      "skip": "Skip downtown first, then Rib Mountain. Being at Granite Peak by 3:15 PM is the anchor.",
-      "backup": "Hill closed, icy, or wind chill below −20°F: swap with Day 6 (Dec 30) and do that day's easy plan today.",
+      "skip": "Skip the pier walk first. The sauna slot and Bentleyville (possibly its last night) are the anchors.",
+      "backup": "Snow on US-53: leave at 6:30 AM, or take I-94 W to the Twin Cities and I-35 N (all interstate, about 45 minutes longer). Sauna sold out: move it to the evening of Dec 29.",
       "book": [
-        "Granite Peak night lift tickets and rentals for Dec 26, online (holiday week sells out)",
-        "Optional beginner lesson"
+        "Cedar & Stone sauna session for Dec 26 around 3 PM (cedarandstonesauna.com, 218-451-2183)",
+        "Duluth hotel for Dec 26"
       ],
       "cost": {
         "lines": [
           [
-            "Night lift ticket, holiday (est.)",
-            60
-          ],
-          [
-            "Ski or board rental (est.)",
-            45
+            "Gas share",
+            7
           ],
           [
             "Lunch",
-            15
+            12
           ],
           [
-            "Dinner and a drink",
+            "Sauna and lake plunge (est.)",
+            40
+          ],
+          [
+            "Hotel share (est. $130 a night)",
+            33
+          ],
+          [
+            "Dinner",
             25
           ],
           [
-            "State park pass share",
-            3
-          ],
-          [
-            "Gas share",
+            "Bentleyville parking share",
             3
           ]
-        ],
-        "note": "Optional 1-hour lesson adds about $40–60. Last season's non-holiday prices were $69 weekday and $89 weekend for a full day."
+        ]
       }
     },
     {
@@ -597,158 +593,152 @@
       "date": "2026-12-27",
       "dow": "Sun",
       "label": "Dec 27",
-      "title": "Green Bay: Lambeau Field and snow tubing",
-      "tagline": "Walk the players' tunnel, then fly down Titletown's tubing hill as the lights come on.",
+      "title": "North Shore: frozen waterfalls, lighthouses and a cabin by the lake",
+      "tagline": "The most scenic drive in the Midwest, frozen falls and a cliff-top lighthouse, then a heated state-park cabin and a campfire on the shore.",
       "stops": [
-        "wr",
-        "gb",
-        "wr"
+        "dul",
+        "ns"
       ],
-      "overnight": "Home, Wisconsin Rapids",
-      "drive": "About 250 miles, about 4h",
+      "overnight": "Heated camper cabin, North Shore state park (Tettegouche first choice)",
+      "drive": "About 65 miles in short hops, about 1h30 of driving",
       "legs": [
         {
-          "from": "Home",
-          "to": "Appleton (swap at a Kwik Trip)",
-          "miles": 85,
-          "time": "1h20",
-          "driver": "D3",
-          "route": "WI-54 E, I-39 N briefly, US-10 E (four-lane)",
-          "note": "Daylight."
-        },
-        {
-          "from": "Appleton",
-          "to": "Lambeau Field",
-          "miles": 35,
+          "from": "Duluth",
+          "to": "Two Harbors",
+          "miles": 27,
           "time": "35 min",
           "driver": "D2",
-          "route": "I-41 N",
+          "route": "MN-61 expressway (four-lane)",
           "note": "Daylight."
         },
         {
-          "from": "Downtown Green Bay",
-          "to": "Home",
-          "miles": 120,
-          "time": "2h",
+          "from": "Two Harbors",
+          "to": "Gooseberry, Split Rock, Tettegouche",
+          "miles": 35,
+          "time": "about 1h with stops",
           "driver": "D1",
-          "route": "I-41 S, US-10 W, I-39, WI-54 W",
-          "note": "Night."
+          "route": "MN-61 (two-lane, plowed main highway)",
+          "note": "Daylight only. Be at the cabin before dark."
         }
       ],
       "schedule": [
         {
-          "t": "8:15 AM",
-          "what": "Leave for Green Bay",
-          "detail": "Coffee and driver swap in Appleton.",
+          "t": "8:30 AM",
+          "what": "Breakfast and a grocery run in Duluth",
+          "detail": "Buy two days of cabin food: breakfast, a packed lunch, campfire dinner (pork sausages, veggie sausages, s'mores) and hot drinks.",
           "where": null,
-          "cost": null,
-          "tag": "core",
-          "driver": "D3"
-        },
-        {
-          "t": "10:30 AM",
-          "what": "Packers Hall of Fame and Classic stadium tour",
-          "detail": "The tour runs about an hour and goes through the players' tunnel. Book a 10:45–11:15 slot. Tickets are nonrefundable; check 2026–27 holiday hours.",
-          "where": "Lambeau Field Atrium, Green Bay WI",
-          "cost": 45,
+          "cost": 22,
           "tag": "anchor"
         },
         {
-          "t": "12:30 PM",
-          "what": "Lunch at 1919 Kitchen & Tap",
-          "detail": "Inside the Lambeau Atrium; known for Parmesan-breaded cheese curds.",
-          "where": "1919 Kitchen & Tap, Lambeau Field, Green Bay WI",
-          "cost": 20,
-          "tag": "core"
-        },
-        {
-          "t": "1:30 PM",
-          "what": "Pro Shop and the Lambeau and Lombardi statues",
-          "detail": "Free photos outside the stadium.",
-          "where": null,
-          "cost": null,
-          "tag": "flex"
-        },
-        {
-          "t": "2:00–4:30 PM",
-          "what": "Titletown: Ariens Hill snow tubing and the skating trail",
-          "detail": "Tubes provided. Last season's Sunday hours were 11 AM–6 PM with sales ending an hour before close; check this season's hours. The skating trail and fire pits are next to the hill.",
-          "where": "Titletown District, Green Bay WI",
-          "cost": 15,
-          "tag": "core"
-        },
-        {
-          "t": "4:20 PM",
-          "what": "Sunset and Titletown lights",
+          "t": "9:30 AM",
+          "what": "North on MN-61",
           "detail": "",
           "where": null,
           "cost": null,
+          "tag": "core",
+          "driver": "D2"
+        },
+        {
+          "t": "10:00 AM",
+          "what": "Two Harbors lighthouse and the ore docks",
+          "detail": "Walk the breakwall only if it is not icy or wave-washed.",
+          "where": "Two Harbors Lighthouse, Two Harbors MN",
+          "cost": 0,
           "tag": "flex"
         },
         {
-          "t": "5:00 PM",
-          "what": "Dinner at Titletown Brewing Co.",
-          "detail": "Downtown Green Bay in the old railroad depot. Hand-battered cheese curds, chicken, pizza, house beer.",
-          "where": "Titletown Brewing Co, 200 Dousman St, Green Bay WI",
-          "cost": 25,
+          "t": "11:00 AM",
+          "what": "Gooseberry Falls: the frozen falls",
+          "detail": "The Upper Falls trail is maintained in winter. Buy the $7 Minnesota state park day permit here; it covers every park today.",
+          "where": "Gooseberry Falls State Park, Two Harbors MN",
+          "cost": 2,
           "tag": "core"
         },
         {
-          "t": "6:45 PM",
-          "what": "Drive home",
-          "detail": "Home about 8:45 PM. Hot drinks and a movie.",
+          "t": "12:30 PM",
+          "what": "Split Rock Lighthouse and a packed lunch",
+          "detail": "See the lighthouse on its cliff from Pebble Beach and the shore trail in the state park. The historic site's buildings have limited winter hours; check mnhs.org/splitrock.",
+          "where": "Split Rock Lighthouse State Park, Two Harbors MN",
+          "cost": 0,
+          "tag": "core"
+        },
+        {
+          "t": "2:00 PM",
+          "what": "Palisade Head",
+          "detail": "Cliffs 300 feet above the lake, if the access road is open in winter.",
+          "where": "Palisade Head, Silver Bay MN",
+          "cost": 0,
+          "tag": "flex"
+        },
+        {
+          "t": "2:45 PM",
+          "what": "Tettegouche High Falls hike",
+          "detail": "About 1.5–3 miles round trip depending on the trailhead. Wear traction cleats and turn around by 3:45 PM.",
+          "where": "Tettegouche State Park, Silver Bay MN",
+          "cost": 0,
+          "tag": "core"
+        },
+        {
+          "t": "4:15 PM",
+          "what": "Check in to the heated camper cabin",
+          "detail": "Buy firewood at the park. Confirm heat, electricity and drive-up access when booking, and bring sleeping bags and pillows.",
+          "where": "Tettegouche State Park, Silver Bay MN",
+          "cost": 25,
+          "tag": "anchor"
+        },
+        {
+          "t": "4:30 PM",
+          "what": "Sunset campfire by the lake",
+          "detail": "Use a designated fire ring. Roast sausages and s'mores as the light goes.",
           "where": null,
           "cost": null,
-          "tag": "core",
-          "driver": "D1"
+          "tag": "core"
+        },
+        {
+          "t": "7:00 PM",
+          "what": "Cabin night and an aurora check",
+          "detail": "Cards, hot chocolate, a dark-sky walk with headlamps. Check the NOAA aurora forecast; Lake Superior's shore is one of the darkest skies in the Midwest.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
         }
       ],
       "food": [
         {
-          "name": "1919 Kitchen & Tap",
-          "what": "Parmesan cheese curds, chicken sandwiches",
-          "veg": "Curds, salads, flatbreads",
-          "where": "1919 Kitchen & Tap, Lambeau Field, Green Bay WI"
-        },
-        {
-          "name": "Titletown Brewing Co.",
-          "what": "Classic deep-fried curds, chicken, pizza",
-          "veg": "Curds, veggie pizza",
-          "where": "Titletown Brewing Co, 200 Dousman St, Green Bay WI"
-        },
-        {
-          "name": "Hinterland (Titletown District)",
-          "what": "Brewery pub food across from the stadium",
-          "veg": "Curds and veg plates",
-          "where": "Hinterland Brewery Green Bay WI"
+          "name": "Cabin groceries",
+          "what": "Campfire pork sausages, hot drinks, s'mores, a packed lunch",
+          "veg": "Veggie sausages, grilled cheese over the fire",
+          "where": null
         }
       ],
-      "skip": "Skip the Pro Shop first, then cut tubing to one hour.",
-      "backup": "Snowstorm on US-10 or I-41: swap with Day 6. Tour and Hall of Fame are indoors if it is only cold.",
+      "skip": "Skip Palisade Head first, then the Two Harbors breakwall. Be at the cabin before dark.",
+      "backup": "Lake-effect snow or a Winter Storm Warning for Lake County: do Gooseberry and Split Rock only and check in early. Cabin unreachable: a Two Harbors motel.",
       "book": [
-        "Packers Hall of Fame + Classic stadium tour, Dec 27 late morning (packershofandtours.com)"
+        "Heated camper cabin for Dec 27 on the Minnesota DNR reservation site (Tettegouche first; also Gooseberry Falls, Split Rock Lighthouse, Temperance River)",
+        "Cabin groceries in Duluth"
       ],
       "cost": {
         "lines": [
           [
-            "Hall of Fame + stadium tour (est.)",
-            45
+            "Groceries and firewood (two days)",
+            22
           ],
           [
-            "Snow tubing (est.)",
-            15
-          ],
-          [
-            "Lunch",
-            20
-          ],
-          [
-            "Dinner",
+            "Camper cabin share ($90 + $8 fee)",
             25
           ],
           [
+            "State park permit share",
+            2
+          ],
+          [
+            "Coffee and snacks",
+            8
+          ],
+          [
             "Gas share",
-            7
+            3
           ]
         ]
       }
@@ -760,107 +750,113 @@
       "date": "2026-12-28",
       "dow": "Mon",
       "label": "Dec 28",
-      "title": "House on the Rock, then a night at a waterpark",
-      "tagline": "The Christmas season's final day at Wisconsin's strangest house, then 84°F indoors while it is 15°F outside.",
+      "title": "Lutsen Mountains: ski above Lake Superior",
+      "tagline": "The Midwest's biggest ski area, a gondola over the Poplar River valley with the lake on the horizon, then sunset at Grand Marais.",
       "stops": [
-        "wr",
-        "dells",
-        "sg",
-        "dells"
+        "ns",
+        "lut",
+        "gm"
       ],
-      "overnight": "Waterpark resort, Wisconsin Dells (1 room, 2 queens)",
-      "drive": "About 175 miles, about 3h20",
+      "overnight": "Lakeshore lodge or cabin near Lutsen or Tofte (hot showers, a sauna or hot tub)",
+      "drive": "About 90 miles, about 2h",
       "legs": [
         {
-          "from": "Home",
-          "to": "Wisconsin Dells",
-          "miles": 70,
-          "time": "1h15",
-          "driver": "D2",
-          "route": "WI-13 S",
-          "note": "Daylight."
-        },
-        {
-          "from": "Wisconsin Dells",
-          "to": "House on the Rock",
-          "miles": 55,
-          "time": "1h05",
+          "from": "Cabin",
+          "to": "Lutsen Mountains",
+          "miles": 45,
+          "time": "55 min",
           "driver": "D1",
-          "route": "US-12 S, US-14 W, WI-23 S",
-          "note": "Hilly two-lane highways."
+          "route": "MN-61 N",
+          "note": "Leave by 7:45 AM."
         },
         {
-          "from": "House on the Rock",
-          "to": "Dells resort",
-          "miles": 50,
-          "time": "1h",
-          "driver": "D3",
-          "route": "WI-23 N or back the way you came",
-          "note": "Daylight; D1 takes over if snowing."
+          "from": "Lutsen",
+          "to": "Grand Marais",
+          "miles": 20,
+          "time": "25 min",
+          "driver": "D1",
+          "route": "MN-61 N",
+          "note": "Dusk."
+        },
+        {
+          "from": "Grand Marais",
+          "to": "Lodge",
+          "miles": 20,
+          "time": "25 min",
+          "driver": "D1",
+          "route": "MN-61 S",
+          "note": "Dark."
         }
       ],
       "schedule": [
         {
-          "t": "7:30 AM",
-          "what": "Leave with overnight bags and swimsuits",
+          "t": "7:00 AM",
+          "what": "Pack the cabin, quick breakfast",
           "detail": "",
-          "where": null,
-          "cost": null,
-          "tag": "core",
-          "driver": "D2"
-        },
-        {
-          "t": "10:00 AM",
-          "what": "House on the Rock: Christmas Experience",
-          "detail": "Today is the season's last day (Nov 12–Dec 28; 9 AM–4 PM; last entry 2:30 PM). The Infinity Room, a giant carousel and more than 6,000 Santas across Sections 1 and 2. Allow 2–2.5 hours.",
-          "where": "The House on the Rock, Spring Green WI",
-          "cost": 32,
-          "tag": "anchor"
-        },
-        {
-          "t": "12:45 PM",
-          "what": "Lunch in Spring Green",
-          "detail": "Spring Green General Store is a cozy, veg-friendly cafe 10 minutes away; check Monday hours. Or eat in the car and get more pool time.",
-          "where": "Spring Green General Store, Spring Green WI",
-          "cost": 15,
-          "tag": "flex"
-        },
-        {
-          "t": "1:45 PM",
-          "what": "Drive to the Dells",
-          "detail": "",
-          "where": null,
-          "cost": null,
-          "tag": "core",
-          "driver": "D3"
-        },
-        {
-          "t": "3:00 PM",
-          "what": "Check in to the waterpark resort",
-          "detail": "One room with 2 queens and waterpark passes for 4, valid today and tomorrow.",
-          "where": "Wisconsin Dells WI",
-          "cost": 80,
-          "tag": "anchor"
-        },
-        {
-          "t": "3:30–7:30 PM",
-          "what": "Indoor waterpark",
-          "detail": "Slides, wave pool and lazy river at about 84°F. The Wisconsin Dells is the indoor waterpark capital of the US.",
           "where": null,
           "cost": null,
           "tag": "core"
         },
         {
-          "t": "8:00 PM",
-          "what": "Dinner at Moosejaw Pizza & Dells Brewing",
-          "detail": "A huge Northwoods-lodge brewpub and a Dells institution.",
-          "where": "Moosejaw Pizza and Dells Brewing Co, Wisconsin Dells WI",
+          "t": "9:00 AM",
+          "what": "Rentals at Lutsen",
+          "detail": "Beginner rental package about $55. Buy lift tickets online 10+ days ahead: about $121 at the holiday tier, versus $134 at the window.",
+          "where": "Lutsen Mountains, Lutsen MN",
+          "cost": 176,
+          "tag": "anchor"
+        },
+        {
+          "t": "9:30 AM–3:00 PM",
+          "what": "Ski with Lake Superior on the horizon",
+          "detail": "Start on the Flapjack learning area and Magic Carpet. Ride the Summit Express gondola to Moose Mountain for the lake view (included with a lift ticket). Alternative: the First Timer Package ($160: beginner-area pass, rental and a 9:15–10:45 group lesson; 8 spots a day, online only) costs less but skips the gondola.",
+          "where": "Lutsen Mountains, Lutsen MN",
+          "cost": null,
+          "tag": "anchor"
+        },
+        {
+          "t": "12:30 PM",
+          "what": "Lunch on the mountain",
+          "detail": "",
+          "where": null,
+          "cost": 20,
+          "tag": "core"
+        },
+        {
+          "t": "3:30 PM",
+          "what": "Return rentals, drive to Grand Marais",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1"
+        },
+        {
+          "t": "4:00 PM",
+          "what": "Artist's Point and the harbor lighthouse at sunset",
+          "detail": "Sunset about 4:20 PM. Stay off the breakwall if waves are washing over it.",
+          "where": "Artist's Point, Grand Marais MN",
+          "cost": 0,
+          "tag": "core"
+        },
+        {
+          "t": "5:30 PM",
+          "what": "Dinner in Grand Marais",
+          "detail": "Sven and Ole's (pizza, a local institution) or the Gun Flint Tavern; check winter hours.",
+          "where": "Sven and Ole's, Grand Marais MN",
           "cost": 25,
           "tag": "core"
         },
         {
+          "t": "7:00 PM",
+          "what": "Lodge check-in: sauna, hot tub, lake view",
+          "detail": "Options: Cascade Lodge, Solbakken, Lutsen Resort, Bluefin Bay. Call for holiday rates.",
+          "where": "Lutsen MN",
+          "cost": 45,
+          "tag": "anchor"
+        },
+        {
           "t": "9:30 PM",
-          "what": "Arcade, hot tub or the resort bar",
+          "what": "Aurora check from the shore",
           "detail": "",
           "where": null,
           "cost": null,
@@ -869,47 +865,59 @@
       ],
       "food": [
         {
-          "name": "Spring Green General Store",
-          "what": "Soups, sandwiches, baked goods",
-          "veg": "Strong vegetarian menu",
-          "where": "Spring Green General Store, Spring Green WI"
+          "name": "Lutsen on-mountain dining",
+          "what": "Lodge lunch at the base or Summit Chalet",
+          "veg": "Soups, grilled cheese, veg options",
+          "where": "Lutsen Mountains, Lutsen MN"
         },
         {
-          "name": "Moosejaw Pizza & Dells Brewing",
-          "what": "Pizza, wings, house beer",
-          "veg": "Veggie pizzas, curds",
-          "where": "Moosejaw Pizza and Dells Brewing Co, Wisconsin Dells WI"
+          "name": "Sven and Ole's",
+          "what": "Pizza with pork sausage, a Grand Marais classic",
+          "veg": "Veggie pizzas",
+          "where": "Sven and Ole's, Grand Marais MN"
+        },
+        {
+          "name": "Gun Flint Tavern",
+          "what": "Pub plates and local beer",
+          "veg": "Vegetarian plates",
+          "where": "Gun Flint Tavern, Grand Marais MN"
         }
       ],
-      "skip": "Skip the Spring Green lunch first. The 2:30 PM last entry at House on the Rock is hard, and today is its final day.",
-      "backup": "Snow on the hilly roads to Spring Green: D1 drives. In a real storm, skip House on the Rock (it cannot move to another day) and go straight to the Dells.",
+      "skip": "Cut skiing at 2 PM if legs are done. Skip the Grand Marais dinner and eat at the lodge.",
+      "backup": "Lifts on wind hold, or wind chill below −25°F: snowshoe Cascade River and do Grand Marais early, or swap with Dec 29.",
       "book": [
-        "House on the Rock tickets for Dec 28 (online)",
-        "Waterpark resort, Dec 28, 1 night, 2 queens, passes for 4 on both days. Compare Kalahari, Wilderness, Chula Vista and Great Wolf Lodge. Book now."
+        "Lutsen lift tickets and rentals for Dec 28, online by Dec 16 (10+ days ahead is cheaper)",
+        "Optional: the First Timer Package (8 spots a day)",
+        "Lakeshore lodge for Dec 28"
       ],
       "cost": {
         "lines": [
           [
-            "House on the Rock ($29.95 + tax)",
-            32
+            "Lift ticket, holiday tier, bought early",
+            121
           ],
           [
-            "Resort room share (est. $260–400 a night)",
-            80
+            "Beginner rental",
+            55
           ],
           [
             "Lunch",
-            15
+            20
           ],
           [
             "Dinner",
             25
           ],
           [
+            "Lodge share (est. $180 a night)",
+            45
+          ],
+          [
             "Gas share",
-            5
+            3
           ]
-        ]
+        ],
+        "note": "The splurge day. The First Timer Package would bring the ticket and rental down to $160."
       }
     },
     {
@@ -919,159 +927,154 @@
       "date": "2026-12-29",
       "dow": "Tue",
       "label": "Dec 29",
-      "title": "Madison: the Capitol, State Street and a Wisconsin tavern",
-      "tagline": "One more round of slides, then the state capital between two frozen lakes.",
+      "title": "Snowshoes in a river gorge, then back to Duluth",
+      "tagline": "Sunrise sea smoke on the lake, snowshoes along the Temperance or Cascade River, and Duluth's brewery night.",
       "stops": [
-        "dells",
-        "mad",
-        "wr"
+        "lut",
+        "dul"
       ],
-      "overnight": "Home, Wisconsin Rapids",
-      "drive": "About 185 miles, about 3h",
+      "overnight": "Hotel, Duluth",
+      "drive": "About 100 miles, about 2h15",
       "legs": [
         {
-          "from": "Dells resort",
-          "to": "Madison",
-          "miles": 55,
-          "time": "1h",
-          "driver": "D3",
-          "route": "I-90/94 E, US-151",
-          "note": "Daylight interstate."
+          "from": "Lodge",
+          "to": "Temperance River or Cascade River",
+          "miles": 10,
+          "time": "15 min",
+          "driver": "D1",
+          "route": "MN-61",
+          "note": ""
         },
         {
-          "from": "Madison",
-          "to": "Home",
-          "miles": 120,
-          "time": "2h",
+          "from": "Tofte",
+          "to": "Two Harbors",
+          "miles": 55,
+          "time": "1h15",
           "driver": "D1",
-          "route": "I-39 N, WI-54 W",
-          "note": "Night."
+          "route": "MN-61 S (two-lane)",
+          "note": "Leave by 1:30 PM."
+        },
+        {
+          "from": "Two Harbors",
+          "to": "Duluth",
+          "miles": 27,
+          "time": "35 min",
+          "driver": "D2",
+          "route": "MN-61 expressway",
+          "note": "Before dark."
         }
       ],
       "schedule": [
         {
-          "t": "9:00 AM",
-          "what": "Waterpark round two",
-          "detail": "Passes usually cover checkout day; confirm at check-in.",
+          "t": "7:55 AM",
+          "what": "Sunrise over Lake Superior",
+          "detail": "On a very cold morning sea smoke rises off the open water. It also means the ice is not safe, so never walk on the lake.",
           "where": null,
           "cost": null,
           "tag": "flex"
         },
         {
-          "t": "11:00 AM",
-          "what": "Check out and drive to Madison",
+          "t": "9:30 AM",
+          "what": "Snowshoe the Temperance River gorge or Cascade River",
+          "detail": "State parks rent snowshoes for about $6 a day where available; Sawtooth Outfitters in Tofte is the backup. Wear traction cleats on icy stretches.",
+          "where": "Temperance River State Park, Schroeder MN",
+          "cost": 10,
+          "tag": "core"
+        },
+        {
+          "t": "Or",
+          "what": "Optional splurge: dog sledding",
+          "detail": "Cook County kennels such as Points Unknown in Hovland run trips from about December. Prices are not posted (often $150–250 a person); book now and only if the kennel is reached by a plowed main road.",
+          "where": "Points Unknown, Hovland MN",
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "12:00 PM",
+          "what": "Lunch in Tofte or Lutsen",
+          "detail": "",
+          "where": null,
+          "cost": 15,
+          "tag": "core"
+        },
+        {
+          "t": "1:30 PM",
+          "what": "Drive to Duluth",
           "detail": "",
           "where": null,
           "cost": null,
-          "tag": "core",
-          "driver": "D3"
+          "tag": "anchor",
+          "driver": "D1"
         },
         {
-          "t": "12:15 PM",
-          "what": "Lunch at Ian's Pizza",
-          "detail": "Mac and cheese pizza by the slice, a Madison classic, at the top of State Street.",
-          "where": "Ian's Pizza, 100 State St, Madison WI",
-          "cost": 12,
+          "t": "4:00 PM",
+          "what": "Duluth hotel check-in",
+          "detail": "",
+          "where": null,
+          "cost": 33,
           "tag": "core"
         },
         {
-          "t": "1:00 PM",
-          "what": "Wisconsin State Capitol",
-          "detail": "Free guided tours, usually on the hour; check capitoltours.wi.gov. The observation deck is seasonal through December.",
-          "where": "Wisconsin State Capitol, Madison WI",
-          "cost": 0,
-          "tag": "core"
-        },
-        {
-          "t": "2:15 PM",
-          "what": "State Street to the Memorial Union",
-          "detail": "Walk to UW–Madison's Memorial Union for frozen Lake Mendota and Babcock Hall ice cream, made on campus.",
-          "where": "Memorial Union, 800 Langdon St, Madison WI",
-          "cost": 5,
-          "tag": "core"
-        },
-        {
-          "t": "3:45 PM",
-          "what": "Monona Terrace rooftop at sunset",
-          "detail": "Free rooftop on a Frank Lloyd Wright design over Lake Monona.",
-          "where": "Monona Terrace, Madison WI",
-          "cost": 0,
-          "tag": "flex"
-        },
-        {
-          "t": "5:00 PM",
-          "what": "Dinner at The Old Fashioned",
-          "detail": "Wisconsin tavern classics on Capitol Square: fried cheese curds, beer cheese soup, brats, and a brandy old fashioned. Busy, so put a name in early.",
-          "where": "The Old Fashioned, 23 N Pinckney St, Madison WI",
+          "t": "5:30 PM",
+          "what": "Bent Paddle Brewing or Vikre Distillery, then dinner",
+          "detail": "Or the sauna round two, if Dec 26 was sold out.",
+          "where": "Bent Paddle Brewing, Duluth MN",
           "cost": 30,
           "tag": "core"
         },
         {
-          "t": "6:45 PM",
-          "what": "Drinks at the Great Dane",
-          "detail": "Downtown brewpub a block off the Square.",
-          "where": "Great Dane Pub and Brewing, 123 E Doty St, Madison WI",
-          "cost": 15,
-          "tag": "flex"
-        },
-        {
-          "t": "8:00 PM",
-          "what": "Drive home",
-          "detail": "Home about 10 PM.",
+          "t": "9:30 PM",
+          "what": "Early night",
+          "detail": "Home tomorrow.",
           "where": null,
           "cost": null,
-          "tag": "core",
-          "driver": "D1"
+          "tag": "core"
         }
       ],
       "food": [
         {
-          "name": "Ian's Pizza",
-          "what": "Slices, including mac and cheese",
-          "veg": "Most slices are vegetarian",
-          "where": "Ian's Pizza, 100 State St, Madison WI"
+          "name": "Lodge or Tofte lunch",
+          "what": "Resort restaurants keep reduced winter hours; call ahead",
+          "veg": "Ask for the vegetarian plate",
+          "where": "Tofte MN"
         },
         {
-          "name": "The Old Fashioned",
-          "what": "Curds, beer cheese soup, pork brats, Wisconsin beers",
-          "veg": "Curds, veggie options; ask whether the soup is meat-free",
-          "where": "The Old Fashioned, 23 N Pinckney St, Madison WI"
-        },
-        {
-          "name": "Babcock Hall ice cream",
-          "what": "UW–Madison's own dairy",
+          "name": "Fitger's Brewhouse or Pizza Lucé",
+          "what": "Whichever you skipped on Dec 26",
           "veg": "Yes",
-          "where": "Memorial Union, 800 Langdon St, Madison WI"
+          "where": "Fitger's Brewhouse, Duluth MN"
         }
       ],
-      "skip": "Skip the morning waterpark round first, then Monona Terrace.",
-      "backup": "Mostly indoors. In a storm, eat early and leave Madison by 6 PM.",
+      "skip": "Skip the brewery stop. Being off MN-61 before dark is the anchor.",
+      "backup": "Storm warning: leave the shore by noon. Snowshoes unavailable: walk the Temperance River gorge trail in traction cleats.",
       "book": [
-        "Check Capitol tour times the day before"
+        "Optional dog sledding for Dec 29 (book now; ask about road access)",
+        "Duluth hotel for Dec 29"
       ],
       "cost": {
         "lines": [
           [
-            "Lunch",
-            12
+            "Snowshoe rental",
+            10
           ],
           [
-            "Babcock ice cream",
-            5
+            "Breakfast and lunch",
+            25
           ],
           [
-            "Dinner",
+            "Dinner and a drink",
             30
           ],
           [
-            "Drinks",
-            15
+            "Hotel share",
+            33
           ],
           [
             "Gas share",
-            5
+            3
           ]
-        ]
+        ],
+        "note": "Dog sledding would add about $150–250 per person."
       }
     },
     {
@@ -1081,82 +1084,74 @@
       "date": "2026-12-30",
       "dow": "Wed",
       "label": "Dec 30",
-      "title": "Reset day: Stevens Point and an early night",
-      "tagline": "Laundry, packing and a historic brewery, then bed by 9:30. Chicago starts at 6:30 AM.",
+      "title": "Home, reset and an early night",
+      "tagline": "The interstate home, laundry and packing, then bed by 9:30. Chicago starts at 6:30 AM.",
       "stops": [
-        "wr",
-        "sp",
         "wr"
       ],
       "overnight": "Home, Wisconsin Rapids",
-      "drive": "About 55 miles, about 1h",
+      "drive": "About 250 miles, about 4h45",
       "legs": [
         {
-          "from": "Home",
-          "to": "Stevens Point",
-          "miles": 25,
-          "time": "30 min",
+          "from": "Duluth",
+          "to": "Eau Claire",
+          "miles": 150,
+          "time": "2h40",
           "driver": "D3",
-          "route": "WI-54 E",
-          "note": "Daylight practice."
+          "route": "US-53 S",
+          "note": "Daylight."
         },
         {
-          "from": "Stevens Point",
+          "from": "Eau Claire",
           "to": "Home",
-          "miles": 25,
-          "time": "30 min",
+          "miles": 105,
+          "time": "1h45",
           "driver": "D2",
-          "route": "WI-54 W",
-          "note": "D1 if after dark."
+          "route": "I-94 E, WI-54 E",
+          "note": "Daylight."
         }
       ],
       "schedule": [
         {
-          "t": "10:00 AM",
-          "what": "Sleep in, laundry, pack for Chicago",
+          "t": "8:30 AM",
+          "what": "Leave Duluth",
+          "detail": "Check 511wi.gov first.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor",
+          "driver": "D3"
+        },
+        {
+          "t": "11:15 AM",
+          "what": "Eau Claire swap and lunch",
+          "detail": "",
+          "where": null,
+          "cost": 12,
+          "tag": "core",
+          "driver": "D2"
+        },
+        {
+          "t": "1:15 PM",
+          "what": "Home: laundry, pack for Chicago",
           "detail": "A going-out outfit and a warm coat; charge power banks.",
           "where": null,
           "cost": null,
           "tag": "core"
         },
         {
-          "t": "12:00 PM",
+          "t": "3:00 PM",
           "what": "Car prep",
-          "detail": "Fill the tank, top up −20°F washer fluid, check tire pressure, pack the snow kit.",
+          "detail": "Fill the tank, top up −20°F washer fluid, check tire pressure.",
           "where": null,
           "cost": null,
           "tag": "anchor"
         },
         {
-          "t": "1:00 PM",
-          "what": "Stevens Point Brewery",
-          "detail": "Point beer, brewed here since 1857. Tours are small and fill up; call 715-344-9310 to reserve (listed times vary). The taproom is the backup.",
-          "where": "Stevens Point Brewery, 2617 Water St, Stevens Point WI",
-          "cost": 15,
-          "tag": "core"
-        },
-        {
-          "t": "3:00 PM",
-          "what": "Downtown Stevens Point",
-          "detail": "Main Street and the Mathias Mitchell Public Square, coffee.",
-          "where": "Mathias Mitchell Public Square, Stevens Point WI",
-          "cost": 6,
-          "tag": "flex"
-        },
-        {
-          "t": "4:45 PM",
-          "what": "Wylee World light show",
-          "detail": "Free drive-through display; tips go to the local humane society.",
-          "where": "1728 Willow Springs Drive, Stevens Point WI",
-          "cost": 0,
-          "tag": "flex"
-        },
-        {
           "t": "6:00 PM",
           "what": "Easy dinner at home",
-          "detail": "Build the New Year's playlist; post the day-of text in the group chat.",
+          "detail": "Build the New Year's playlist; post the day-of text.",
           "where": null,
-          "cost": null,
+          "cost": 8,
           "tag": "core"
         },
         {
@@ -1166,46 +1161,25 @@
           "where": null,
           "cost": null,
           "tag": "anchor"
-        },
-        {
-          "t": "Optional",
-          "what": "Loved skiing? Granite Peak round two",
-          "detail": "Swap the afternoon for another 4 PM night session. Adds about $100 per person.",
-          "where": "Granite Peak Ski Area, Wausau WI",
-          "cost": null,
-          "tag": "flex"
         }
       ],
-      "food": [
-        {
-          "name": "Home cooking",
-          "what": "Something easy and warm",
-          "veg": "Make it a vegetarian dinner",
-          "where": null
-        }
-      ],
-      "skip": "Everything after the brewery is optional.",
-      "backup": "This is the floater day: any earlier day lost to a storm moves here.",
-      "book": [
-        "Stevens Point Brewery tour for Dec 30 (call 715-344-9310)"
-      ],
+      "food": [],
+      "skip": "",
+      "backup": "Snow on US-53: take I-35 S and I-94 E through the Twin Cities instead (all interstate, about 45 minutes longer).",
+      "book": [],
       "cost": {
         "lines": [
           [
-            "Brewery tour or tasting flight (est.)",
-            15
+            "Gas share",
+            7
           ],
           [
-            "Coffee and snack",
-            6
+            "Lunch",
+            12
           ],
           [
             "Groceries",
-            10
-          ],
-          [
-            "Gas share",
-            2
+            8
           ]
         ]
       }
@@ -1682,8 +1656,8 @@
       "date": "2027-01-02",
       "dow": "Sat",
       "label": "Jan 2",
-      "title": "Milwaukee on the way home, or a send-off in Minneapolis",
-      "tagline": "C drives home through Milwaukee's best brewery tour and frozen custard. A and B choose a home day or a Minneapolis night before the flight.",
+      "title": "Milwaukee on the way home, a Green Bay day, or a Minneapolis send-off",
+      "tagline": "C drives home through Milwaukee's best brewery tour and frozen custard. A and B pick a home day, Lambeau Field and snow tubing in Green Bay, or a Minneapolis night before the flight.",
       "stops": [
         "chi",
         "mke",
@@ -1823,6 +1797,18 @@
             "A",
             "B"
           ]
+        },
+        {
+          "t": "Bonus",
+          "what": "A or B: Green Bay day — Lambeau Field and Titletown tubing",
+          "detail": "About 2 hours each way on US-10 and I-41. Packers Hall of Fame and the Classic stadium tour (about an hour, through the players' tunnel), lunch at 1919 Kitchen & Tap, then snow tubing on Titletown's Ariens Hill. The Packers host the Houston Texans on Mon Jan 4, so check tour availability that weekend. Adds about $80 per person over a home day.",
+          "where": "Lambeau Field Atrium, Green Bay WI",
+          "cost": null,
+          "tag": "flex",
+          "opt": [
+            "A",
+            "B"
+          ]
         }
       ],
       "food": [
@@ -1842,7 +1828,8 @@
       "skip": "C: skip the Art Museum, then the Public Market.",
       "backup": "Snow on I-41: take I-94 W and I-39 N through Madison instead, both interstates.",
       "book": [
-        "Lakefront Brewery tour, Jan 2 around noon (Option C)"
+        "Lakefront Brewery tour, Jan 2 around noon (Option C)",
+        "Lambeau Hall of Fame + stadium tour for Jan 2 (A or B, optional)"
       ],
       "cost": {
         "lines": [
@@ -1935,7 +1922,7 @@
       "perDay": 65,
       "fit": "4–5 people on a tight budget",
       "how": "No hotel. Park at CTA Rosemont, party until about 1:15 AM, one person stays completely sober, nap 2–3 hours at the Belvidere Oasis, home about 9:30 AM on Jan 1.",
-      "pros": "Cheapest by far. Jan 2 is free for a Minneapolis send-off night.",
+      "pros": "Cheapest by far. Jan 2 is free for a Green Bay day or a Minneapolis send-off night.",
       "cons": "One person (realistically D1, the snow driver) cannot drink at their own favorite bar. The 2–6 AM roads on New Year's are the most dangerous of the year. Jan 1 is mostly lost to sleep."
     },
     {
@@ -1947,7 +1934,7 @@
       "perDay": 93,
       "fit": "4–8 people",
       "how": "Hotel on Dec 31 near a Blue Line stop (Rosemont/O'Hare, or Oak Park/Forest Park, which is closer to Taylor Street). Train both ways, dim sum and Lincoln Park on Jan 1, home by evening.",
-      "pros": "Nobody drives after drinking. Stays near the $100 average.",
+      "pros": "Nobody drives after drinking. Keeps the whole trip just under $100 a day.",
       "cons": "Only half a day in Chicago on Jan 1."
     },
     {
@@ -1959,8 +1946,8 @@
       "perDay": 127,
       "fit": "Best with 6–12 people sharing rooms",
       "how": "Hotel or an Airbnb near a Blue Line stop for Dec 31 and Jan 1. A full Jan 1 in Chicago (dim sum, Lincoln Park, ZooLights, blues or Second City) and Milwaukee on the way home Jan 2.",
-      "pros": "The best experience. Plan 1 runs about $9 a day under budget, which keeps the whole trip near $103 a day.",
-      "cons": "About $27 a day over the cap for these three days; New Year's hotels fill early."
+      "pros": "The best experience in Chicago.",
+      "cons": "About $27 a day over the cap for these three days; with Lutsen in Plan 1 the whole trip averages about $109 a day. New Year's hotels fill early."
     }
   ],
   "headcount": [
@@ -1997,27 +1984,27 @@
       },
       {
         "day": "d2",
-        "pp": 151
+        "pp": 120
       },
       {
         "day": "d3",
-        "pp": 112
+        "pp": 60
       },
       {
         "day": "d4",
-        "pp": 157
+        "pp": 269
       },
       {
         "day": "d5",
-        "pp": 67
+        "pp": 101
       },
       {
         "day": "d6",
-        "pp": 33
+        "pp": 27
       }
     ],
-    "plan1Total": 545,
-    "plan1Avg": 91,
+    "plan1Total": 602,
+    "plan1Avg": 100,
     "outside": [
       {
         "day": "d0",
@@ -2034,13 +2021,15 @@
       "C": 380
     },
     "tripAvg": {
-      "A": 82,
-      "B": 91,
-      "C": 103
+      "A": 88,
+      "B": 98,
+      "C": 109
     },
     "notes": [
       "Trip average is Days 1–9 (Dec 25–Jan 2) per person per day.",
+      "Lutsen day is the splurge ($269). The First Timer Package saves about $16; skipping the lodge for a second cabin night saves about $20.",
       "C drops to about $122 a day by skipping skating; Second City instead of Kingston Mines adds about $25.",
+      "Optional dog sledding adds about $150–250 per person; a Jan 2 Green Bay day adds about $80 over a home day.",
       "Pickup and drop-off days (Dec 24, Jan 3) are about $28 per person in gas and snacks, outside the averages."
     ],
     "plan2Days": {
@@ -2065,27 +2054,33 @@
   "booking": [
     {
       "by": "Dec 10",
-      "task": "Waterpark resort for Dec 28: 1 night, 2 queens, passes for 4 on both days",
+      "task": "Heated camper cabin for Dec 27 (MN DNR reservations: Tettegouche first, then Gooseberry Falls, Split Rock, Temperance River)",
       "plan": "p1",
-      "link": "https://www.wisdells.com"
+      "link": "https://www.dnr.state.mn.us/state_parks/reservations.html"
     },
     {
       "by": "Dec 10",
-      "task": "House on the Rock tickets for Dec 28 (the season's last day)",
+      "task": "Lakeshore lodge near Lutsen for Dec 28 (Cascade Lodge, Solbakken, Lutsen Resort, Bluefin Bay)",
       "plan": "p1",
-      "link": "https://www.thehouseontherock.com/buy-tickets/"
+      "link": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen"
+    },
+    {
+      "by": "Dec 10",
+      "task": "Duluth hotel for Dec 26 and Dec 29",
+      "plan": "p1",
+      "link": null
     },
     {
       "by": "Dec 12",
-      "task": "Packers Hall of Fame + Classic stadium tour for Dec 27, late morning",
+      "task": "Cedar & Stone sauna session, Dec 26 around 3 PM",
       "plan": "p1",
-      "link": "https://www.packers.com/lambeau-field/stadium-tours"
+      "link": "https://canalpark.com/listing/cedar-and-stone-nordic-sauna/"
     },
     {
       "by": "Dec 12",
-      "task": "Granite Peak night lift tickets and rentals for Dec 26",
+      "task": "Optional: dog sledding for Dec 29 (ask about plowed road access)",
       "plan": "p1",
-      "link": "https://www.skigranitepeak.com/lift-tickets"
+      "link": "https://www.visitcookcounty.com/adventures/dogsledding-skijoring/"
     },
     {
       "by": "Dec 15",
@@ -2107,6 +2102,12 @@
     },
     {
       "by": "Dec 16",
+      "task": "Lutsen lift tickets and beginner rentals for Dec 28, online (10+ days ahead saves about $13)",
+      "plan": "p1",
+      "link": "https://www.lutsen.com/winter/lift-tickets"
+    },
+    {
+      "by": "Dec 16",
       "task": "Chicago hotel near a Blue Line stop (B or C); check Rosemont garage rules (A)",
       "plan": "p2",
       "link": null
@@ -2125,12 +2126,6 @@
     },
     {
       "by": "Dec 23",
-      "task": "Stevens Point Brewery tour for Dec 30 (call 715-344-9310)",
-      "plan": "p1",
-      "link": "https://www.pointbeer.com/visit/"
-    },
-    {
-      "by": "Dec 23",
       "task": "Groceries for Dec 24–25 and a case of Spotted Cow",
       "plan": "p1",
       "link": null
@@ -2140,6 +2135,12 @@
       "task": "Flight numbers, airlines and landing times from the crew",
       "plan": "p1",
       "link": null
+    },
+    {
+      "by": "Dec 26",
+      "task": "Morning of each drive: 511wi.gov, 511mn.org and the National Weather Service Duluth forecast",
+      "plan": "p1",
+      "link": "https://www.weather.gov/dlh/"
     },
     {
       "by": "Dec 30",
@@ -2163,10 +2164,6 @@
       "url": "https://www.packers.com/news/packers-announce-2026-schedule"
     },
     {
-      "name": "House on the Rock Christmas season dates, hours and price",
-      "url": "https://www.thehouseontherock.com/exhibits/christmas/"
-    },
-    {
       "name": "Lambeau Field stadium tours",
       "url": "https://www.packers.com/lambeau-field/stadium-tours"
     },
@@ -2179,40 +2176,12 @@
       "url": "https://www.titletown.com/visit/tubing"
     },
     {
-      "name": "Granite Peak lift tickets (2026–27 opening and night skiing)",
-      "url": "https://www.skigranitepeak.com/lift-tickets"
-    },
-    {
-      "name": "Granite Peak prices on OnTheSnow",
-      "url": "https://www.onthesnow.com/wisconsin/granite-peak-ski-area/lift-tickets"
-    },
-    {
-      "name": "Hmong and Asian flavors around Wausau (Travel Wisconsin)",
-      "url": "https://www.travelwisconsin.com/article/food-and-drink/exploring-hmong-and-asian-flavors-around-wausau"
-    },
-    {
-      "name": "Best pho spots (Visit Wausau)",
-      "url": "https://www.visitwausau.com/blog/post/best-pho-spots/"
-    },
-    {
       "name": "Rotary Winter Wonderland, Marshfield",
       "url": "https://www.travelwisconsin.com/events/rotary-winter-wonderland"
     },
     {
       "name": "Wisconsin holiday lights guide (Rotary Winter Wonderland dates and Christmas hours)",
       "url": "https://www.northshorefamilyadventures.com/holiday-guides/wisconsin-holiday-lights"
-    },
-    {
-      "name": "Central Wisconsin light displays (Wylee World, Konkols)",
-      "url": "https://www.stevenspointarea.com/blog/stories/post/where-to-find-christmas-light-displays-in-central-wisconsin/"
-    },
-    {
-      "name": "Stevens Point Brewery visits and tours",
-      "url": "https://www.pointbeer.com/visit/"
-    },
-    {
-      "name": "Wisconsin State Capitol tours",
-      "url": "https://capitoltours.wi.gov/"
     },
     {
       "name": "Green Bay eateries (Travel Wisconsin)",
@@ -2259,9 +2228,89 @@
       "url": "https://www.aol.com/articles/wisconsins-average-unleaded-gas-price-180800112.html"
     },
     {
-      "name": "Great Wolf Lodge Wisconsin Dells day passes",
-      "url": "https://www.greatwolf.com/wisconsin-dells/daypass"
+      "name": "Packers Week 17: vs Houston Texans, Mon Jan 4 (TMJ4)",
+      "url": "https://www.tmj4.com/sports/green-bay-packers/packers-announce-2026-nfl-schedule-featuring-holiday-games-primetime-matchups"
+    },
+    {
+      "name": "Lutsen Mountains lift tickets 2026–27",
+      "url": "https://www.lutsen.com/winter/lift-tickets"
+    },
+    {
+      "name": "Lutsen adult lessons and First Timer Package",
+      "url": "https://www.lutsen.com/winter/purchase/lessons/adult-lessons"
+    },
+    {
+      "name": "Lutsen first-timer's guide (Flapjack learning area)",
+      "url": "https://www.lutsen.com/mountain-info/first-timers-guide"
+    },
+    {
+      "name": "Lutsen ski and snowboard rentals",
+      "url": "https://lutsen.com/winter/purchase/equipment-rentals/ski-snowboard-rentals"
+    },
+    {
+      "name": "Lutsen Summit Express gondola",
+      "url": "https://www.lutsen.com/things-to-do/2026-summit-express-gondola"
+    },
+    {
+      "name": "Minnesota state park fees (camper cabins)",
+      "url": "https://www.dnr.state.mn.us/state-parks/fees.html"
+    },
+    {
+      "name": "Minnesota state parks winter camping and lodging",
+      "url": "https://dnr.state.mn.us/news/2025/01/16/minnesota-state-parks-and-recreation-areas-offer-winter-camping-and-lodging"
+    },
+    {
+      "name": "Minnesota state park vehicle permit ($7 a day)",
+      "url": "https://www.dnr.state.mn.us/state-parks/permit.html"
+    },
+    {
+      "name": "Minnesota state park snowshoe rentals",
+      "url": "https://www.dnr.state.mn.us/state-parks/snowshoeing.html"
+    },
+    {
+      "name": "Gooseberry Falls in winter (MN DNR)",
+      "url": "https://dnr.state.mn.us/mcvmagazine/issues/2020/jan-feb/bucket-list.html"
+    },
+    {
+      "name": "Split Rock Lighthouse hours (MNHS)",
+      "url": "https://www.mnhs.org/splitrock/visit/hours"
+    },
+    {
+      "name": "Tettegouche High Falls hike",
+      "url": "https://www.theoutbound.com/minnesota/hiking/hike-to-high-falls-and-two-step-falls"
+    },
+    {
+      "name": "Bentleyville Tour of Lights dates",
+      "url": "https://www.bentleyvilleusa.org/dates-and-times/"
+    },
+    {
+      "name": "Cedar & Stone Nordic Sauna (Canal Park)",
+      "url": "https://canalpark.com/listing/cedar-and-stone-nordic-sauna/"
+    },
+    {
+      "name": "Duluth floating sauna and cold plunge",
+      "url": "https://destinationduluth.org/experience-duluths-floating-nordic-sauna-cold-plunge/"
+    },
+    {
+      "name": "Cook County dog sledding outfitters",
+      "url": "https://www.visitcookcounty.com/adventures/dogsledding-skijoring/"
+    },
+    {
+      "name": "North Shore outfitters (snowshoe rentals)",
+      "url": "https://northshorevisitor.com/outfitters/"
+    },
+    {
+      "name": "Grand Marais December weather (WeatherSpark)",
+      "url": "https://weatherspark.com/y/12231/Average-Weather-in-Grand-Marais-Minnesota-United-States-Year-Round"
+    },
+    {
+      "name": "Ice safety on Lake Superior (MN DNR)",
+      "url": "https://dnr.state.mn.us/safety/ice/ice-formations-conditions.html"
+    },
+    {
+      "name": "Sea smoke on Lake Superior (WPR)",
+      "url": "https://wpr.org/dry-cold-air-creates-sea-smoke-phenomenon-lake-superior"
     }
   ],
-  "sourceNote": "Restaurant picks not listed in Sources (Lou Malnati's, MingHin, Harold's, Kingston Mines, Greek Islands, Ian's Pizza, The Old Fashioned, Great Dane, Moosejaw, Red Eye, Kopp's, Spring Green General Store, Garrett Popcorn) are long-running local favorites from general knowledge. Confirm holiday-week hours before you go."
+  "sourceNote": "Restaurant picks not listed in Sources (Pizza Lucé, Fitger's Brewhouse, Vikre Distillery, Bent Paddle, Sven and Ole's, Gun Flint Tavern, Chachos, Lou Malnati's, MingHin, Harold's, Kingston Mines, Greek Islands, Kopp's, Garrett Popcorn) are long-running local favorites from general knowledge or listings. Lutsen rental and lesson prices may be from last season. Confirm holiday-week hours and prices before you go."
 }

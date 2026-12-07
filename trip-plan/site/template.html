@@ -330,7 +330,7 @@ function renderCrew() {
 
 // ---------- budget ----------
 function renderBudget() {
-  const MAX = 220, rows = days.filter(d => d.n >= 1 && d.n <= 9).map(d => {
+  const MAX = Math.max(220, ...T.budget.plan1.map(x => x.pp), ...Object.values(T.budget.plan2Days).flatMap(o => Object.values(o))) + 10, rows = days.filter(d => d.n >= 1 && d.n <= 9).map(d => {
     const p2 = isP2(d), pp = p2 ? T.budget.plan2Days[optId][d.id] : (T.budget.plan1.find(x => x.day === d.id) || {}).pp;
     return `<div class="brow ${d.plan}"><span>${esc(d.label)} ${esc(shortTitle(d))}</span><span class="b" style="--max:${MAX}"><i data-w="${(pp / MAX * 100).toFixed(1)}"></i></span><span class="v">${money(pp)}</span></div>`; }).join('');
   const opts = T.plan2Options.map(o => `<div class="opt${o.id === optId ? ' sel' : ''}"><h3>${esc(o.id)}: ${esc(o.name)}</h3><div class="big">${money(o.totalPP)}</div><span class="muted">${money(o.perDay)} a day &middot; ${esc(o.nights)} night${o.nights === 1 ? '' : 's'}</span>

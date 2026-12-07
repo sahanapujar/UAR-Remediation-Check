@@ -36,7 +36,7 @@
         {
           "item": "Waterproof snow pants",
           "qty": "1",
-          "note": "Not included with ski rental; buy or borrow. Needed for tubing too."
+          "note": "Not included with ski rental; needed for skiing and snowshoes"
         },
         {
           "item": "Fleece mid-layer",
@@ -114,14 +114,34 @@
       "group": "Activity extras",
       "items": [
         {
+          "item": "Traction cleats (microspikes)",
+          "qty": "1 pair",
+          "note": "Icy waterfall and gorge trails; about $25"
+        },
+        {
+          "item": "Headlamp",
+          "qty": "1",
+          "note": "Cabin outhouse, campfire and dark trails"
+        },
+        {
+          "item": "Sleeping bag",
+          "qty": "1",
+          "note": "Camper cabin night; borrow one, 20°F rating is fine"
+        },
+        {
+          "item": "Small pillow",
+          "qty": "1",
+          "note": "Cabins have bare mattresses"
+        },
+        {
           "item": "Swimsuit",
           "qty": "1",
-          "note": "Required for the indoor waterpark in Wisconsin Dells."
+          "note": "Sauna and Lake Superior plunge in Duluth"
         },
         {
           "item": "Slide sandals",
           "qty": "1 pair",
-          "note": "Pool deck is wet; sneakers stay damp and smelly."
+          "note": "Sauna deck and the walk to the plunge"
         },
         {
           "item": "Quick-dry towel",
@@ -131,7 +151,7 @@
         {
           "item": "Waterproof phone pouch",
           "qty": "1",
-          "note": "Keeps phone dry on slides and in the wave pool."
+          "note": "Plunge photos without killing your phone"
         },
         {
           "item": "Small crossbody bag",
@@ -289,6 +309,21 @@
           "item": "Hand sanitizer",
           "qty": "1 bottle",
           "note": "Shared bottle for gas stations and crowded bars."
+        },
+        {
+          "item": "Lighter and fire starters",
+          "qty": "2",
+          "note": "Lakeshore campfire; buy firewood at the park"
+        },
+        {
+          "item": "Cooler bag and cabin food",
+          "qty": "1",
+          "note": "Two days of easy meals and s'mores"
+        },
+        {
+          "item": "Thermos",
+          "qty": "2",
+          "note": "Hot chocolate on the trail"
         }
       ]
     }

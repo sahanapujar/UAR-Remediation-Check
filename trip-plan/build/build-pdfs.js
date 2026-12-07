@@ -233,7 +233,7 @@ const docs = [
     cover({ cls: 'neutral', title: m.title, sub: m.subtitle, dates: m.dates, lead: m.lead, dayList: days }), crew(),
     ...days.filter(d => d.plan === 'p1').map(dayPage), p2Section(), ...p2Days.map(dayPage),
     budgetFull(), booking(['p1','p2'], 'neutral'), packing('neutral', {}), texts('neutral'), nye('neutral'), weatherRes('neutral'), sources('neutral')] },
-  { file: 'Plan-1-Wisconsin-Week-Dec-24-30', name: 'Plan 1: Wisconsin Week, Dec 24-30', body: () => [
+  { file: 'Plan-1-Lake-Superior-Adventure-Dec-24-30', name: 'Plan 1: Lake Superior Adventure, Dec 24-30', body: () => [
     p1Cover, crew(), ...p1Range.map(dayPage), budget1(), booking(['p1'], 'p1'),
     packing('p1', {}), weatherRes('p1'), sources('p1')] },
   { file: 'Plan-2-Chicago-New-Years-Dec-31-Jan-3', name: "Plan 2: Chicago New Year's, Dec 31-Jan 3", body: () => [
