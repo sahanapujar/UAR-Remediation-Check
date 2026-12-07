@@ -114,11 +114,6 @@
       "group": "Activity extras",
       "items": [
         {
-          "item": "Ice skates",
-          "qty": "rent",
-          "note": "Rent at Titletown and Maggie Daley Park; no need to pack"
-        },
-        {
           "item": "Swimsuit",
           "qty": "1",
           "note": "Required for the indoor waterpark in Wisconsin Dells."
