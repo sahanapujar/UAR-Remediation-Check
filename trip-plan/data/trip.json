@@ -1,0 +1,2267 @@
+{
+  "meta": {
+    "title": "Winter Trip 2026",
+    "subtitle": "A Wisconsin week, then New Year's Eve in Chicago",
+    "dates": "Thu Dec 24, 2026 – Sun Jan 3, 2027",
+    "home": "Wisconsin Rapids, WI",
+    "asOf": "2026-12-07",
+    "lead": "Ten days, two plans, one Tucson. Plan 1 (Dec 25–30) runs about $91 per person per day across Wausau, Green Bay, Spring Green, the Dells and Madison. Plan 2 (Dec 31–Jan 2) is New Year's Eve in Chicago with midnight at Taylor Street Tap, in three lodging options from about $65 to $135 per person per day, picked by headcount.",
+    "assumptions": [
+      "Costs are per person with 4 people sharing gas and rooms; a 5th person lowers shared costs by about 20%.",
+      "Gas at about $2.75/gal (Wisconsin was near $2.56 in early December 2026) and about 26 mpg for the Tucson AWD (a hybrid would be cheaper).",
+      "Prices marked est. are estimates from last season or typical ranges; holiday-week prices change, so confirm when booking.",
+      "Restaurant picks avoid beef entirely. Every food stop lists a vegetarian option."
+    ],
+    "crew": [
+      {
+        "code": "D1",
+        "name": "You (host)",
+        "role": "Snow-confident lead driver. Takes every night, snow, hilly and city leg."
+      },
+      {
+        "code": "D2",
+        "name": "Driver 2",
+        "role": "Daylight, dry-road highway legs with D1 riding shotgun as coach."
+      },
+      {
+        "code": "D3",
+        "name": "Driver 3",
+        "role": "Daylight, dry-road highway legs with D1 riding shotgun as coach."
+      },
+      {
+        "code": "D4",
+        "name": "Friend 5 (if joining)",
+        "role": "Extra daylight driver; same rules as D2 and D3."
+      }
+    ],
+    "driverRules": [
+      "Snow falling, ice, dark (after about 4:30 PM) or city traffic: D1 drives. No exceptions on the first few days.",
+      "D2 and D3 learn on daylight interstate stretches with D1 in the front passenger seat calling out braking distance and lanes.",
+      "Swap every 60–90 minutes at a gas station or rest area. The front passenger runs navigation, 511 road checks and music.",
+      "Wisconsin county roads use letters (County Hwy N, County Hwy BB). Numbered roads (I-, US-, WI-) are highways and get plowed first. If the GPS route uses a lettered road, pick another route.",
+      "Check road conditions before every drive: 511wi.gov (Wisconsin), gettingaroundillinois.com (Illinois), 511mn.org (Minnesota).",
+      "Keep the tank above half. Kwik Trip stations are everywhere in Wisconsin and open on holidays."
+    ],
+    "flexRules": [
+      "Anchor = ticketed or fixed-time. Protect these; everything else bends around them.",
+      "Core = the heart of the day. Do it unless the day goes sideways.",
+      "Flex = nice-to-have. Drop these first when you want to stay longer somewhere you love.",
+      "Every day lists what to skip first if you are running late, plus a bad-weather backup.",
+      "Sunset is about 4:25 PM all trip. Do outdoor photos before 4:30.",
+      "Holiday week changes hours. Call or check the website the morning of.",
+      "The $100 cap is an average: splurge days are paired with cheap days."
+    ],
+    "weather": [
+      {
+        "place": "Central Wisconsin, late Dec",
+        "detail": "Highs about 20–28°F, lows about 0–10°F, below zero with wind chill on cold snaps. Snow likely some days."
+      },
+      {
+        "place": "Chicago, Dec 31",
+        "detail": "Highs about 30–35°F, lows about 18–22°F, with wind off the lake. Midnight usually feels like 10–20°F."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Wisconsin road conditions",
+        "url": "https://511wi.gov"
+      },
+      {
+        "name": "Illinois road conditions",
+        "url": "https://www.gettingaroundillinois.com"
+      },
+      {
+        "name": "Minnesota road conditions",
+        "url": "https://511mn.org"
+      },
+      {
+        "name": "National Weather Service forecast",
+        "url": "https://www.weather.gov"
+      },
+      {
+        "name": "Illinois Tollway Pay By Plate (pay within 14 days, no I-PASS needed)",
+        "url": "https://www.getipass.com"
+      },
+      {
+        "name": "CTA trains and Ventra app (Chicago)",
+        "url": "https://www.transitchicago.com"
+      }
+    ]
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "name": "Plan 1: Wisconsin Week",
+      "range": "Dec 24–30",
+      "summary": "Christmas football and a million lights, first-time night skiing, Lambeau and snow tubing, the strangest house in America, a night at an indoor waterpark, Madison, and a reset day before New Year's.",
+      "avg": 91
+    },
+    {
+      "id": "p2",
+      "name": "Plan 2: Chicago New Year's",
+      "range": "Dec 31–Jan 3",
+      "summary": "Deep dish, the Bean, a Christmas market and a Wrigleyville bar crawl, then midnight at Taylor Street Tap. Lodging option A, B or C depends on headcount, decided by Dec 15.",
+      "avg": null
+    }
+  ],
+  "stops": [
+    {
+      "id": "msp",
+      "name": "Minneapolis (MSP)"
+    },
+    {
+      "id": "wr",
+      "name": "Wisconsin Rapids"
+    },
+    {
+      "id": "mar",
+      "name": "Marshfield"
+    },
+    {
+      "id": "wau",
+      "name": "Wausau"
+    },
+    {
+      "id": "gb",
+      "name": "Green Bay"
+    },
+    {
+      "id": "sg",
+      "name": "Spring Green"
+    },
+    {
+      "id": "dells",
+      "name": "Wisconsin Dells"
+    },
+    {
+      "id": "mad",
+      "name": "Madison"
+    },
+    {
+      "id": "sp",
+      "name": "Stevens Point"
+    },
+    {
+      "id": "chi",
+      "name": "Chicago"
+    },
+    {
+      "id": "mke",
+      "name": "Milwaukee"
+    }
+  ],
+  "days": [
+    {
+      "id": "d0",
+      "plan": "p1",
+      "n": 0,
+      "date": "2026-12-24",
+      "dow": "Thu",
+      "label": "Dec 24",
+      "title": "Airport pickup and a first Kwik Trip",
+      "tagline": "D1 fetches the crew from Minneapolis on Christmas Eve.",
+      "stops": [
+        "wr",
+        "msp",
+        "wr"
+      ],
+      "overnight": "Home, Wisconsin Rapids",
+      "drive": "About 390 miles round trip, about 6h30 of driving",
+      "legs": [
+        {
+          "from": "Wisconsin Rapids",
+          "to": "MSP airport",
+          "miles": 195,
+          "time": "3h15",
+          "driver": "D1",
+          "route": "WI-54 W to I-94 W via Black River Falls",
+          "note": "Leave 3h45 before landing."
+        },
+        {
+          "from": "MSP airport",
+          "to": "Wisconsin Rapids",
+          "miles": 195,
+          "time": "3h15",
+          "driver": "D1",
+          "route": "I-94 E, WI-54 E",
+          "note": "Night drive; friends can sleep."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "Morning",
+          "what": "Grocery run for Dec 24–25",
+          "detail": "Most stores close Christmas Day. Buy brunch, game snacks (pork brats, veggie brats, cheese curds), Christmas dinner and a case of New Glarus Spotted Cow, a beer sold only in Wisconsin.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor"
+        },
+        {
+          "t": "Landing −3:45",
+          "what": "Leave for MSP",
+          "detail": "Ask for flight numbers now. Terminal 1 serves most airlines; Terminal 2 serves Southwest and Sun Country. Confirm on the boarding pass.",
+          "where": "Minneapolis-Saint Paul International Airport",
+          "cost": null,
+          "tag": "anchor",
+          "driver": "D1"
+        },
+        {
+          "t": "Landing +0:45",
+          "what": "Pickup and head east",
+          "detail": "Hand out the spare hats and gloves in the car.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1"
+        },
+        {
+          "t": "First Wisconsin exit",
+          "what": "First Kwik Trip stop",
+          "detail": "Wisconsin's cult gas station: Glazer donuts, hot food, open on Christmas Eve. Easiest Christmas Eve dinner, since restaurants close early.",
+          "where": "Kwik Trip Hudson WI",
+          "cost": 8,
+          "tag": "flex"
+        },
+        {
+          "t": "Landing +3:45",
+          "what": "Home, unpack, early night",
+          "detail": "Big day of nothing tomorrow.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        }
+      ],
+      "food": [
+        {
+          "name": "Kwik Trip",
+          "what": "Glazers, hot breakfast pizza, chicken tenders",
+          "veg": "Glazers, mac and cheese, cheese pizza",
+          "where": "Kwik Trip Hudson WI"
+        }
+      ],
+      "skip": "Skip the Kwik Trip stop if the flight is late; eat at home.",
+      "backup": "Snow on I-94: allow an extra hour and keep the pickup at the curb short (cell phone lot first).",
+      "book": [
+        "Groceries by Dec 24 noon",
+        "Flight numbers and terminals from everyone"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "Gas share (pickup run)",
+            10
+          ],
+          [
+            "Kwik Trip dinner",
+            8
+          ]
+        ],
+        "note": "Pickup day, outside the Plan 1 average."
+      }
+    },
+    {
+      "id": "d1",
+      "plan": "p1",
+      "n": 1,
+      "date": "2026-12-25",
+      "dow": "Fri",
+      "label": "Dec 25",
+      "title": "Christmas: Packers at Bears and a million lights",
+      "tagline": "The rest day: brunch, the NFL's oldest rivalry, then a walk through Marshfield's light park.",
+      "stops": [
+        "wr",
+        "mar",
+        "wr"
+      ],
+      "overnight": "Home, Wisconsin Rapids",
+      "drive": "About 70 miles, about 1h20",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "Wildwood Park, Marshfield",
+          "miles": 35,
+          "time": "40 min",
+          "driver": "D2",
+          "route": "WI-13 N",
+          "note": "D2's first drive with D1 coaching, only if roads are dry; otherwise D1."
+        },
+        {
+          "from": "Marshfield",
+          "to": "Home",
+          "miles": 35,
+          "time": "40 min",
+          "driver": "D1",
+          "route": "WI-13 S",
+          "note": "Dark."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "9:30 AM",
+          "what": "Slow Christmas morning and a cook-together brunch",
+          "detail": "Pajamas, coffee, a big brunch at home.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "11:30 AM",
+          "what": "Game setup",
+          "detail": "Pork brats and veggie brats, fried cheese curds, Spotted Cow. Green and gold if anyone has it.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "12:00 PM",
+          "what": "Packers at Bears, kickoff noon CT on Netflix",
+          "detail": "Wisconsin's biggest rivalry, on Christmas Day. The best possible first lesson in Wisconsin culture. Ends about 3:15 PM.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor"
+        },
+        {
+          "t": "3:30 PM",
+          "what": "First snow for the Texans",
+          "detail": "Snowball fight, snow angels, a snowman. Fifteen minutes is plenty at 20°F.",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "4:45 PM",
+          "what": "Drive to Marshfield",
+          "detail": "About 40 minutes.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D2"
+        },
+        {
+          "t": "5:30 PM",
+          "what": "Rotary Winter Wonderland at Wildwood Park",
+          "detail": "More than a million LED lights, walk-through or drive-through, free with donations welcome. Runs Nov 27–Dec 31; one guide says Christmas Day closes at 9 PM, so check the listing that morning.",
+          "where": "Wildwood Park, 1800 S Roddis Ave, Marshfield WI",
+          "cost": 3,
+          "tag": "core"
+        },
+        {
+          "t": "7:00 PM",
+          "what": "Drive home",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1"
+        },
+        {
+          "t": "7:45 PM",
+          "what": "Christmas dinner at home, games and a movie",
+          "detail": "Cook together. Early-ish night: tomorrow is ski day.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "Optional",
+          "what": "Konkols Christmas Light Show, Wisconsin Rapids",
+          "detail": "A 25-minute light show synced to your car radio at 2730 31st St S. Check it is running this year.",
+          "where": "2730 31st Street South, Wisconsin Rapids WI",
+          "cost": 0,
+          "tag": "flex"
+        }
+      ],
+      "food": [
+        {
+          "name": "Home brunch and Christmas dinner",
+          "what": "Cook together; groceries bought Dec 23–24",
+          "veg": "Plan one fully vegetarian main",
+          "where": null
+        },
+        {
+          "name": "Game spread",
+          "what": "Pork brats in beer and onions, fried cheese curds",
+          "veg": "Veggie brats, curds, pretzels with beer cheese",
+          "where": null
+        }
+      ],
+      "skip": "Skip the snow session first; the lights are the evening's point.",
+      "backup": "Wind chill below −15°F: drive through the lights instead of walking, or watch the Konkols show from the car.",
+      "book": [],
+      "cost": {
+        "lines": [
+          [
+            "Groceries (brunch, game, dinner)",
+            20
+          ],
+          [
+            "Light show donation",
+            3
+          ],
+          [
+            "Gas share",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "plan": "p1",
+      "n": 2,
+      "date": "2026-12-26",
+      "dow": "Sat",
+      "label": "Dec 26",
+      "title": "Wausau: Hmong lunch and first-time night skiing",
+      "tagline": "The splurge day. A mountain-top lookout, food you cannot get in Dallas, then skis under the lights.",
+      "stops": [
+        "wr",
+        "wau",
+        "wr"
+      ],
+      "overnight": "Home, Wisconsin Rapids",
+      "drive": "About 125 miles, about 2h20",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "Rib Mountain State Park",
+          "miles": 50,
+          "time": "1h",
+          "driver": "D2",
+          "route": "WI-34 N, or US-10 E and I-39 N if snowy",
+          "note": "Daylight practice leg with D1 coaching."
+        },
+        {
+          "from": "Wausau lunch",
+          "to": "Granite Peak",
+          "miles": 6,
+          "time": "15 min",
+          "driver": "D3",
+          "route": "Local, busy roads",
+          "note": "Short city practice."
+        },
+        {
+          "from": "Wausau",
+          "to": "Home",
+          "miles": 55,
+          "time": "1h",
+          "driver": "D1",
+          "route": "WI-34 S or I-39 S",
+          "note": "Night, tired skiers."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "9:00 AM",
+          "what": "Lazy breakfast, layer up",
+          "detail": "Base layers, snow pants and waterproof gloves go in the car.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "10:45 AM",
+          "what": "Leave for Wausau",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D2"
+        },
+        {
+          "t": "11:45 AM",
+          "what": "Rib Mountain State Park lookout",
+          "detail": "Drive up, short walk to the observation tower, views over Wausau and the ski runs you will be on tonight. Wisconsin day pass about $8–13 per car. Check the summit road is open.",
+          "where": "Rib Mountain State Park, Wausau WI",
+          "cost": 3,
+          "tag": "flex"
+        },
+        {
+          "t": "1:00 PM",
+          "what": "Hmong lunch",
+          "detail": "Wausau has a large Hmong community and this food is a local signature. Yummy Deli: Hmong sausage or pork belly with sticky rice, pho, egg rolls. Or Hmong Eggroll: more than ten kinds of egg rolls, pho, Thai tea.",
+          "where": "Yummy Deli, 1205 Merrill Ave, Wausau WI",
+          "cost": 15,
+          "tag": "core"
+        },
+        {
+          "t": "2:15 PM",
+          "what": "Downtown Wausau and supplies",
+          "detail": "Coffee, hand warmers, a short walk.",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "3:15 PM",
+          "what": "Granite Peak: pick up rentals",
+          "detail": "Holiday week means lines, so reserve online. Choose skis over snowboards for a first day; snowboarding is more falling at first.",
+          "where": "Granite Peak Ski Area, Wausau WI",
+          "cost": null,
+          "tag": "anchor"
+        },
+        {
+          "t": "4:00 PM",
+          "what": "Optional 1-hour beginner lesson",
+          "detail": "You said no lessons, but 45 minutes on the beginner slope is the difference between riding a chairlift by 6 PM and falling all night. Worth considering.",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "4:00–7:45 PM",
+          "what": "Night skiing under the lights",
+          "detail": "Night tickets are valid 4–9 PM. Start on the beginner area, hot chocolate break in the lodge about 6 PM. Three and a half hours is plenty for a first night.",
+          "where": "Granite Peak Ski Area, Wausau WI",
+          "cost": 105,
+          "tag": "anchor"
+        },
+        {
+          "t": "8:15 PM",
+          "what": "Dinner at Red Eye Brewing",
+          "detail": "Downtown Wausau brewpub with wood-fired pizzas. Check Saturday closing time; Kwik Trip is the late backup.",
+          "where": "Red Eye Brewing Company, 612 Washington St, Wausau WI",
+          "cost": 25,
+          "tag": "core"
+        },
+        {
+          "t": "9:30 PM",
+          "what": "Drive home",
+          "detail": "Home about 10:30 PM.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1"
+        }
+      ],
+      "food": [
+        {
+          "name": "Yummy Deli (Hmong)",
+          "what": "Hmong sausage, pork belly with sticky rice, pho",
+          "veg": "Ask for vegetable egg rolls, papaya salad without fish sauce",
+          "where": "Yummy Deli, 1205 Merrill Ave, Wausau WI"
+        },
+        {
+          "name": "Hmong Eggroll (Hmong and Thai)",
+          "what": "Egg rolls, pork meatball pho, Thai tea",
+          "veg": "Vegetable egg rolls, tofu dishes",
+          "where": "Hmong Eggroll, 932 S 3rd Ave, Wausau WI"
+        },
+        {
+          "name": "Red Eye Brewing Company",
+          "what": "Wood-fired pizza and house beer",
+          "veg": "Margherita and veggie pizzas",
+          "where": "Red Eye Brewing Company, 612 Washington St, Wausau WI"
+        }
+      ],
+      "skip": "Skip downtown first, then Rib Mountain. Being at Granite Peak by 3:15 PM is the anchor.",
+      "backup": "Hill closed, icy, or wind chill below −20°F: swap with Day 6 (Dec 30) and do that day's easy plan today.",
+      "book": [
+        "Granite Peak night lift tickets and rentals for Dec 26, online (holiday week sells out)",
+        "Optional beginner lesson"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "Night lift ticket, holiday (est.)",
+            60
+          ],
+          [
+            "Ski or board rental (est.)",
+            45
+          ],
+          [
+            "Lunch",
+            15
+          ],
+          [
+            "Dinner and a drink",
+            25
+          ],
+          [
+            "State park pass share",
+            3
+          ],
+          [
+            "Gas share",
+            3
+          ]
+        ],
+        "note": "Optional 1-hour lesson adds about $40–60. Last season's non-holiday prices were $69 weekday and $89 weekend for a full day."
+      }
+    },
+    {
+      "id": "d3",
+      "plan": "p1",
+      "n": 3,
+      "date": "2026-12-27",
+      "dow": "Sun",
+      "label": "Dec 27",
+      "title": "Green Bay: Lambeau Field and snow tubing",
+      "tagline": "Walk the players' tunnel, then fly down Titletown's tubing hill as the lights come on.",
+      "stops": [
+        "wr",
+        "gb",
+        "wr"
+      ],
+      "overnight": "Home, Wisconsin Rapids",
+      "drive": "About 250 miles, about 4h",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "Appleton (swap at a Kwik Trip)",
+          "miles": 85,
+          "time": "1h20",
+          "driver": "D3",
+          "route": "WI-54 E, I-39 N briefly, US-10 E (four-lane)",
+          "note": "Daylight."
+        },
+        {
+          "from": "Appleton",
+          "to": "Lambeau Field",
+          "miles": 35,
+          "time": "35 min",
+          "driver": "D2",
+          "route": "I-41 N",
+          "note": "Daylight."
+        },
+        {
+          "from": "Downtown Green Bay",
+          "to": "Home",
+          "miles": 120,
+          "time": "2h",
+          "driver": "D1",
+          "route": "I-41 S, US-10 W, I-39, WI-54 W",
+          "note": "Night."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "8:15 AM",
+          "what": "Leave for Green Bay",
+          "detail": "Coffee and driver swap in Appleton.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D3"
+        },
+        {
+          "t": "10:30 AM",
+          "what": "Packers Hall of Fame and Classic stadium tour",
+          "detail": "The tour runs about an hour and goes through the players' tunnel. Book a 10:45–11:15 slot. Tickets are nonrefundable; check 2026–27 holiday hours.",
+          "where": "Lambeau Field Atrium, Green Bay WI",
+          "cost": 45,
+          "tag": "anchor"
+        },
+        {
+          "t": "12:30 PM",
+          "what": "Lunch at 1919 Kitchen & Tap",
+          "detail": "Inside the Lambeau Atrium; known for Parmesan-breaded cheese curds.",
+          "where": "1919 Kitchen & Tap, Lambeau Field, Green Bay WI",
+          "cost": 20,
+          "tag": "core"
+        },
+        {
+          "t": "1:30 PM",
+          "what": "Pro Shop and the Lambeau and Lombardi statues",
+          "detail": "Free photos outside the stadium.",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "2:00–4:30 PM",
+          "what": "Titletown: Ariens Hill snow tubing and the skating trail",
+          "detail": "Tubes provided. Last season's Sunday hours were 11 AM–6 PM with sales ending an hour before close; check this season's hours. The skating trail and fire pits are next to the hill.",
+          "where": "Titletown District, Green Bay WI",
+          "cost": 15,
+          "tag": "core"
+        },
+        {
+          "t": "4:20 PM",
+          "what": "Sunset and Titletown lights",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "5:00 PM",
+          "what": "Dinner at Titletown Brewing Co.",
+          "detail": "Downtown Green Bay in the old railroad depot. Hand-battered cheese curds, chicken, pizza, house beer.",
+          "where": "Titletown Brewing Co, 200 Dousman St, Green Bay WI",
+          "cost": 25,
+          "tag": "core"
+        },
+        {
+          "t": "6:45 PM",
+          "what": "Drive home",
+          "detail": "Home about 8:45 PM. Hot drinks and a movie.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1"
+        }
+      ],
+      "food": [
+        {
+          "name": "1919 Kitchen & Tap",
+          "what": "Parmesan cheese curds, chicken sandwiches",
+          "veg": "Curds, salads, flatbreads",
+          "where": "1919 Kitchen & Tap, Lambeau Field, Green Bay WI"
+        },
+        {
+          "name": "Titletown Brewing Co.",
+          "what": "Classic deep-fried curds, chicken, pizza",
+          "veg": "Curds, veggie pizza",
+          "where": "Titletown Brewing Co, 200 Dousman St, Green Bay WI"
+        },
+        {
+          "name": "Hinterland (Titletown District)",
+          "what": "Brewery pub food across from the stadium",
+          "veg": "Curds and veg plates",
+          "where": "Hinterland Brewery Green Bay WI"
+        }
+      ],
+      "skip": "Skip the Pro Shop first, then cut tubing to one hour.",
+      "backup": "Snowstorm on US-10 or I-41: swap with Day 6. Tour and Hall of Fame are indoors if it is only cold.",
+      "book": [
+        "Packers Hall of Fame + Classic stadium tour, Dec 27 late morning (packershofandtours.com)"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "Hall of Fame + stadium tour (est.)",
+            45
+          ],
+          [
+            "Snow tubing (est.)",
+            15
+          ],
+          [
+            "Lunch",
+            20
+          ],
+          [
+            "Dinner",
+            25
+          ],
+          [
+            "Gas share",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d4",
+      "plan": "p1",
+      "n": 4,
+      "date": "2026-12-28",
+      "dow": "Mon",
+      "label": "Dec 28",
+      "title": "House on the Rock, then a night at a waterpark",
+      "tagline": "The Christmas season's final day at Wisconsin's strangest house, then 84°F indoors while it is 15°F outside.",
+      "stops": [
+        "wr",
+        "dells",
+        "sg",
+        "dells"
+      ],
+      "overnight": "Waterpark resort, Wisconsin Dells (1 room, 2 queens)",
+      "drive": "About 175 miles, about 3h20",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "Wisconsin Dells",
+          "miles": 70,
+          "time": "1h15",
+          "driver": "D2",
+          "route": "WI-13 S",
+          "note": "Daylight."
+        },
+        {
+          "from": "Wisconsin Dells",
+          "to": "House on the Rock",
+          "miles": 55,
+          "time": "1h05",
+          "driver": "D1",
+          "route": "US-12 S, US-14 W, WI-23 S",
+          "note": "Hilly two-lane highways."
+        },
+        {
+          "from": "House on the Rock",
+          "to": "Dells resort",
+          "miles": 50,
+          "time": "1h",
+          "driver": "D3",
+          "route": "WI-23 N or back the way you came",
+          "note": "Daylight; D1 takes over if snowing."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "7:30 AM",
+          "what": "Leave with overnight bags and swimsuits",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D2"
+        },
+        {
+          "t": "10:00 AM",
+          "what": "House on the Rock: Christmas Experience",
+          "detail": "Today is the season's last day (Nov 12–Dec 28; 9 AM–4 PM; last entry 2:30 PM). The Infinity Room, a giant carousel and more than 6,000 Santas across Sections 1 and 2. Allow 2–2.5 hours.",
+          "where": "The House on the Rock, Spring Green WI",
+          "cost": 32,
+          "tag": "anchor"
+        },
+        {
+          "t": "12:45 PM",
+          "what": "Lunch in Spring Green",
+          "detail": "Spring Green General Store is a cozy, veg-friendly cafe 10 minutes away; check Monday hours. Or eat in the car and get more pool time.",
+          "where": "Spring Green General Store, Spring Green WI",
+          "cost": 15,
+          "tag": "flex"
+        },
+        {
+          "t": "1:45 PM",
+          "what": "Drive to the Dells",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D3"
+        },
+        {
+          "t": "3:00 PM",
+          "what": "Check in to the waterpark resort",
+          "detail": "One room with 2 queens and waterpark passes for 4, valid today and tomorrow.",
+          "where": "Wisconsin Dells WI",
+          "cost": 80,
+          "tag": "anchor"
+        },
+        {
+          "t": "3:30–7:30 PM",
+          "what": "Indoor waterpark",
+          "detail": "Slides, wave pool and lazy river at about 84°F. The Wisconsin Dells is the indoor waterpark capital of the US.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "8:00 PM",
+          "what": "Dinner at Moosejaw Pizza & Dells Brewing",
+          "detail": "A huge Northwoods-lodge brewpub and a Dells institution.",
+          "where": "Moosejaw Pizza and Dells Brewing Co, Wisconsin Dells WI",
+          "cost": 25,
+          "tag": "core"
+        },
+        {
+          "t": "9:30 PM",
+          "what": "Arcade, hot tub or the resort bar",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        }
+      ],
+      "food": [
+        {
+          "name": "Spring Green General Store",
+          "what": "Soups, sandwiches, baked goods",
+          "veg": "Strong vegetarian menu",
+          "where": "Spring Green General Store, Spring Green WI"
+        },
+        {
+          "name": "Moosejaw Pizza & Dells Brewing",
+          "what": "Pizza, wings, house beer",
+          "veg": "Veggie pizzas, curds",
+          "where": "Moosejaw Pizza and Dells Brewing Co, Wisconsin Dells WI"
+        }
+      ],
+      "skip": "Skip the Spring Green lunch first. The 2:30 PM last entry at House on the Rock is hard, and today is its final day.",
+      "backup": "Snow on the hilly roads to Spring Green: D1 drives. In a real storm, skip House on the Rock (it cannot move to another day) and go straight to the Dells.",
+      "book": [
+        "House on the Rock tickets for Dec 28 (online)",
+        "Waterpark resort, Dec 28, 1 night, 2 queens, passes for 4 on both days. Compare Kalahari, Wilderness, Chula Vista and Great Wolf Lodge. Book now."
+      ],
+      "cost": {
+        "lines": [
+          [
+            "House on the Rock ($29.95 + tax)",
+            32
+          ],
+          [
+            "Resort room share (est. $260–400 a night)",
+            80
+          ],
+          [
+            "Lunch",
+            15
+          ],
+          [
+            "Dinner",
+            25
+          ],
+          [
+            "Gas share",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d5",
+      "plan": "p1",
+      "n": 5,
+      "date": "2026-12-29",
+      "dow": "Tue",
+      "label": "Dec 29",
+      "title": "Madison: the Capitol, State Street and a Wisconsin tavern",
+      "tagline": "One more round of slides, then the state capital between two frozen lakes.",
+      "stops": [
+        "dells",
+        "mad",
+        "wr"
+      ],
+      "overnight": "Home, Wisconsin Rapids",
+      "drive": "About 185 miles, about 3h",
+      "legs": [
+        {
+          "from": "Dells resort",
+          "to": "Madison",
+          "miles": 55,
+          "time": "1h",
+          "driver": "D3",
+          "route": "I-90/94 E, US-151",
+          "note": "Daylight interstate."
+        },
+        {
+          "from": "Madison",
+          "to": "Home",
+          "miles": 120,
+          "time": "2h",
+          "driver": "D1",
+          "route": "I-39 N, WI-54 W",
+          "note": "Night."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "9:00 AM",
+          "what": "Waterpark round two",
+          "detail": "Passes usually cover checkout day; confirm at check-in.",
+          "where": null,
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "11:00 AM",
+          "what": "Check out and drive to Madison",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D3"
+        },
+        {
+          "t": "12:15 PM",
+          "what": "Lunch at Ian's Pizza",
+          "detail": "Mac and cheese pizza by the slice, a Madison classic, at the top of State Street.",
+          "where": "Ian's Pizza, 100 State St, Madison WI",
+          "cost": 12,
+          "tag": "core"
+        },
+        {
+          "t": "1:00 PM",
+          "what": "Wisconsin State Capitol",
+          "detail": "Free guided tours, usually on the hour; check capitoltours.wi.gov. The observation deck is seasonal through December.",
+          "where": "Wisconsin State Capitol, Madison WI",
+          "cost": 0,
+          "tag": "core"
+        },
+        {
+          "t": "2:15 PM",
+          "what": "State Street to the Memorial Union",
+          "detail": "Walk to UW–Madison's Memorial Union for frozen Lake Mendota and Babcock Hall ice cream, made on campus.",
+          "where": "Memorial Union, 800 Langdon St, Madison WI",
+          "cost": 5,
+          "tag": "core"
+        },
+        {
+          "t": "3:45 PM",
+          "what": "Monona Terrace rooftop at sunset",
+          "detail": "Free rooftop on a Frank Lloyd Wright design over Lake Monona.",
+          "where": "Monona Terrace, Madison WI",
+          "cost": 0,
+          "tag": "flex"
+        },
+        {
+          "t": "5:00 PM",
+          "what": "Dinner at The Old Fashioned",
+          "detail": "Wisconsin tavern classics on Capitol Square: fried cheese curds, beer cheese soup, brats, and a brandy old fashioned. Busy, so put a name in early.",
+          "where": "The Old Fashioned, 23 N Pinckney St, Madison WI",
+          "cost": 30,
+          "tag": "core"
+        },
+        {
+          "t": "6:45 PM",
+          "what": "Drinks at the Great Dane",
+          "detail": "Downtown brewpub a block off the Square.",
+          "where": "Great Dane Pub and Brewing, 123 E Doty St, Madison WI",
+          "cost": 15,
+          "tag": "flex"
+        },
+        {
+          "t": "8:00 PM",
+          "what": "Drive home",
+          "detail": "Home about 10 PM.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1"
+        }
+      ],
+      "food": [
+        {
+          "name": "Ian's Pizza",
+          "what": "Slices, including mac and cheese",
+          "veg": "Most slices are vegetarian",
+          "where": "Ian's Pizza, 100 State St, Madison WI"
+        },
+        {
+          "name": "The Old Fashioned",
+          "what": "Curds, beer cheese soup, pork brats, Wisconsin beers",
+          "veg": "Curds, veggie options; ask whether the soup is meat-free",
+          "where": "The Old Fashioned, 23 N Pinckney St, Madison WI"
+        },
+        {
+          "name": "Babcock Hall ice cream",
+          "what": "UW–Madison's own dairy",
+          "veg": "Yes",
+          "where": "Memorial Union, 800 Langdon St, Madison WI"
+        }
+      ],
+      "skip": "Skip the morning waterpark round first, then Monona Terrace.",
+      "backup": "Mostly indoors. In a storm, eat early and leave Madison by 6 PM.",
+      "book": [
+        "Check Capitol tour times the day before"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "Lunch",
+            12
+          ],
+          [
+            "Babcock ice cream",
+            5
+          ],
+          [
+            "Dinner",
+            30
+          ],
+          [
+            "Drinks",
+            15
+          ],
+          [
+            "Gas share",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d6",
+      "plan": "p1",
+      "n": 6,
+      "date": "2026-12-30",
+      "dow": "Wed",
+      "label": "Dec 30",
+      "title": "Reset day: Stevens Point and an early night",
+      "tagline": "Laundry, packing and a historic brewery, then bed by 9:30. Chicago starts at 6:30 AM.",
+      "stops": [
+        "wr",
+        "sp",
+        "wr"
+      ],
+      "overnight": "Home, Wisconsin Rapids",
+      "drive": "About 55 miles, about 1h",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "Stevens Point",
+          "miles": 25,
+          "time": "30 min",
+          "driver": "D3",
+          "route": "WI-54 E",
+          "note": "Daylight practice."
+        },
+        {
+          "from": "Stevens Point",
+          "to": "Home",
+          "miles": 25,
+          "time": "30 min",
+          "driver": "D2",
+          "route": "WI-54 W",
+          "note": "D1 if after dark."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "10:00 AM",
+          "what": "Sleep in, laundry, pack for Chicago",
+          "detail": "A going-out outfit and a warm coat; charge power banks.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "12:00 PM",
+          "what": "Car prep",
+          "detail": "Fill the tank, top up −20°F washer fluid, check tire pressure, pack the snow kit.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor"
+        },
+        {
+          "t": "1:00 PM",
+          "what": "Stevens Point Brewery",
+          "detail": "Point beer, brewed here since 1857. Tours are small and fill up; call 715-344-9310 to reserve (listed times vary). The taproom is the backup.",
+          "where": "Stevens Point Brewery, 2617 Water St, Stevens Point WI",
+          "cost": 15,
+          "tag": "core"
+        },
+        {
+          "t": "3:00 PM",
+          "what": "Downtown Stevens Point",
+          "detail": "Main Street and the Mathias Mitchell Public Square, coffee.",
+          "where": "Mathias Mitchell Public Square, Stevens Point WI",
+          "cost": 6,
+          "tag": "flex"
+        },
+        {
+          "t": "4:45 PM",
+          "what": "Wylee World light show",
+          "detail": "Free drive-through display; tips go to the local humane society.",
+          "where": "1728 Willow Springs Drive, Stevens Point WI",
+          "cost": 0,
+          "tag": "flex"
+        },
+        {
+          "t": "6:00 PM",
+          "what": "Easy dinner at home",
+          "detail": "Build the New Year's playlist; post the day-of text in the group chat.",
+          "where": null,
+          "cost": null,
+          "tag": "core"
+        },
+        {
+          "t": "9:30 PM",
+          "what": "Lights out",
+          "detail": "Wake-up is 6:30 AM.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor"
+        },
+        {
+          "t": "Optional",
+          "what": "Loved skiing? Granite Peak round two",
+          "detail": "Swap the afternoon for another 4 PM night session. Adds about $100 per person.",
+          "where": "Granite Peak Ski Area, Wausau WI",
+          "cost": null,
+          "tag": "flex"
+        }
+      ],
+      "food": [
+        {
+          "name": "Home cooking",
+          "what": "Something easy and warm",
+          "veg": "Make it a vegetarian dinner",
+          "where": null
+        }
+      ],
+      "skip": "Everything after the brewery is optional.",
+      "backup": "This is the floater day: any earlier day lost to a storm moves here.",
+      "book": [
+        "Stevens Point Brewery tour for Dec 30 (call 715-344-9310)"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "Brewery tour or tasting flight (est.)",
+            15
+          ],
+          [
+            "Coffee and snack",
+            6
+          ],
+          [
+            "Groceries",
+            10
+          ],
+          [
+            "Gas share",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d7",
+      "plan": "p2",
+      "n": 7,
+      "date": "2026-12-31",
+      "dow": "Thu",
+      "label": "Dec 31",
+      "title": "New Year's Eve in Chicago, midnight at Taylor Street Tap",
+      "tagline": "Deep dish, the Bean, glühwein in Wrigleyville, a bar crawl, then the countdown at your favorite bar.",
+      "stops": [
+        "wr",
+        "chi"
+      ],
+      "overnight": "A: no hotel (car nap at Belvidere Oasis). B and C: hotel near a Blue Line stop.",
+      "drive": "About 265 miles to Chicago, about 4h15 plus stops",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "Portage (Kwik Trip swap)",
+          "miles": 90,
+          "time": "1h20",
+          "driver": "D2",
+          "route": "I-39 S",
+          "note": "Daylight; D1 if snowing."
+        },
+        {
+          "from": "Portage",
+          "to": "Belvidere Oasis (I-90)",
+          "miles": 105,
+          "time": "1h35",
+          "driver": "D3",
+          "route": "I-39/90 S, I-90 E",
+          "note": "Daylight interstate."
+        },
+        {
+          "from": "Belvidere Oasis",
+          "to": "Chicago parking",
+          "miles": 70,
+          "time": "1h15",
+          "driver": "D1",
+          "route": "I-90 E (Jane Addams Tollway)",
+          "note": "City traffic and tolls; pay by plate within 14 days."
+        },
+        {
+          "from": "Rosemont (Option A only)",
+          "to": "Belvidere Oasis, then home",
+          "miles": 245,
+          "time": "1h + nap + 3h",
+          "driver": "D1",
+          "route": "I-90 W, I-39 N",
+          "note": "Driver drinks nothing all night and naps 2–3 hours before the long leg."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "6:30 AM",
+          "what": "Wake up, quick breakfast, final pack",
+          "detail": "Check 511wi.gov and the Chicago forecast.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "7:30 AM",
+          "what": "Leave Wisconsin Rapids",
+          "detail": "Driver swaps in Portage and at the Belvidere Oasis.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor",
+          "driver": "D2",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "11:45 AM",
+          "what": "Park and ride the Blue Line in",
+          "detail": "B and C: park at the hotel. A: park at the CTA Rosemont park-and-ride garage (check the rate) so nobody drives in the city after midnight. Set up the Ventra app.",
+          "where": "Rosemont CTA Blue Line station",
+          "cost": 5,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "12:30 PM",
+          "what": "Deep-dish lunch at Lou Malnati's",
+          "detail": "Order a sausage (pork) Malnati Chicago Classic and a spinach pie. Deep dish takes about 40 minutes, so call ahead.",
+          "where": "Lou Malnati's Pizzeria, 439 N Wells St, Chicago IL",
+          "cost": 20,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "2:00 PM",
+          "what": "Riverwalk, Millennium Park and the Bean",
+          "detail": "Walk the Chicago Riverwalk to Cloud Gate and the Christmas tree.",
+          "where": "Cloud Gate, Millennium Park, Chicago IL",
+          "cost": 0,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "3:00 PM",
+          "what": "Maggie Daley Park Skating Ribbon",
+          "detail": "A skating loop under the skyline. Skate rental about $15–20; check New Year's Eve hours.",
+          "where": "Maggie Daley Park Skating Ribbon, Chicago IL",
+          "cost": 15,
+          "tag": "flex",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "4:45 PM",
+          "what": "Red Line to Addison",
+          "detail": "Sunset is 4:26 PM; grab skyline photos before you go underground.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "5:15 PM",
+          "what": "Christkindlmarket Wrigleyville and dinner",
+          "detail": "Open through Dec 31 at Gallagher Way, next to Wrigley Field. Glühwein in the boot mug, German bites, potato pancakes. Eat a real dinner here or nearby.",
+          "where": "Christkindlmarket Wrigleyville, Gallagher Way, Chicago IL",
+          "cost": 18,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "7:00–10:15 PM",
+          "what": "Wrigleyville New Year's Eve bar crawl",
+          "detail": "A ticketed crawl of 10+ bars, 21+, listed from about $16 and rising as it sells. Wristband check-in; pace yourselves.",
+          "where": "Wrigleyville, Chicago IL",
+          "cost": 25,
+          "tag": "anchor",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "10:15 PM",
+          "what": "CTA to Little Italy",
+          "detail": "Red Line Addison to Lake, transfer to the Pink Line at State/Lake, ride to Polk (about 10 minutes' walk), or Red to Jackson then Blue to Racine. About 45 minutes. Last year CTA rides were free 10 PM–4 AM; check if they repeat it.",
+          "where": "Polk CTA Pink Line station, Chicago IL",
+          "cost": 0,
+          "tag": "anchor",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "11:00 PM",
+          "what": "Taylor Street Tap: midnight",
+          "detail": "1358 W Taylor St, a live music and comedy bar in Little Italy. Its New Year's plans are not online: call ahead about cover, tickets and capacity, and get in by 11 PM.",
+          "where": "Taylor Street Tap, 1358 W Taylor St, Chicago IL",
+          "cost": 55,
+          "tag": "anchor",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "1:15 AM",
+          "what": "A: Blue Line to Rosemont, start the drive home",
+          "detail": "Racine to Rosemont is about 40 minutes (the Blue Line runs 24 hours). The sober driver takes I-90 W to the Belvidere Oasis, open 24 hours, and everyone sleeps 2–3 hours. Leave about 6 AM; home about 9:30 AM.",
+          "where": "Belvidere Oasis, I-90, Belvidere IL",
+          "cost": null,
+          "tag": "anchor",
+          "driver": "D1",
+          "opt": [
+            "A"
+          ]
+        },
+        {
+          "t": "1:15 AM",
+          "what": "B and C: Blue Line back to the hotel",
+          "detail": "From Racine. Rideshare surge eases after about 1:30 AM.",
+          "where": "Racine CTA Blue Line station, Chicago IL",
+          "cost": null,
+          "tag": "core",
+          "opt": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "Alt route",
+          "what": "Stay local instead: Greektown and Taylor Street",
+          "detail": "Skip Wrigleyville. Dinner at Greek Islands (flaming saganaki, chicken, shrimp), then walk-in bars on Taylor Street (Drum & Monkey, Vintage Lounge, Hawkeye's) and into Taylor Street Tap. No tickets, no cross-town train.",
+          "where": "Greek Islands, 200 S Halsted St, Chicago IL",
+          "cost": null,
+          "tag": "flex",
+          "opt": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Lou Malnati's",
+          "what": "Buttercrust deep dish with pork sausage",
+          "veg": "Spinach, mushroom or cheese deep dish",
+          "where": "Lou Malnati's Pizzeria, 439 N Wells St, Chicago IL"
+        },
+        {
+          "name": "Christkindlmarket",
+          "what": "Bratwurst (pork), pretzels, glühwein",
+          "veg": "Potato pancakes, pretzels, raclette",
+          "where": "Christkindlmarket Wrigleyville, Gallagher Way, Chicago IL"
+        },
+        {
+          "name": "Greek Islands (alt route)",
+          "what": "Flaming saganaki, chicken, shrimp",
+          "veg": "Saganaki, spanakopita, Greek salad",
+          "where": "Greek Islands, 200 S Halsted St, Chicago IL"
+        },
+        {
+          "name": "Garrett Popcorn",
+          "what": "Chicago Mix (caramel and cheese) for the train",
+          "veg": "Yes",
+          "where": "Garrett Popcorn Shops, Chicago IL"
+        }
+      ],
+      "skip": "Drop skating first, then the Christkindlmarket. The bar crawl and being inside Taylor Street Tap by 11 PM are the anchors.",
+      "backup": "Bad roads in the morning: leave at 6:30 AM, or take the Milwaukee route (I-41 S, I-94 E). Bitter cold: swap the skating for the Riverwalk's indoor cafes.",
+      "book": [
+        "Bar crawl tickets (each person buys their own)",
+        "Call Taylor Street Tap about New Year's Eve cover and capacity",
+        "Hotel near a Blue Line stop (B and C)",
+        "Call Lou Malnati's the morning of"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "Gas, round trip",
+            16
+          ],
+          [
+            "Illinois tolls",
+            4
+          ],
+          [
+            "Parking or CTA",
+            5
+          ],
+          [
+            "Lunch",
+            20
+          ],
+          [
+            "Market and dinner",
+            18
+          ],
+          [
+            "Bar crawl ticket (est.)",
+            25
+          ],
+          [
+            "Drinks and cover (est.)",
+            55
+          ],
+          [
+            "Skating (optional)",
+            15
+          ]
+        ],
+        "note": "Lodging is in the option table: A $0, B about $55 and C about $100 per person."
+      }
+    },
+    {
+      "id": "d8",
+      "plan": "p2",
+      "n": 8,
+      "date": "2027-01-01",
+      "dow": "Fri",
+      "label": "Jan 1",
+      "title": "New Year's Day: dim sum, Lincoln Park and the blues",
+      "tagline": "Option A recovers at home. B and C eat dim sum in Chinatown; C stays for ZooLights and live blues.",
+      "stops": [
+        "chi"
+      ],
+      "overnight": "A: home. B: home. C: Chicago hotel.",
+      "drive": "B: about 265 miles home, about 4h15. A and C: none.",
+      "legs": [
+        {
+          "from": "Chicago hotel (Option B)",
+          "to": "Home",
+          "miles": 265,
+          "time": "4h15",
+          "driver": "D1",
+          "route": "I-90 W, I-39 N",
+          "note": "Leave by 3:30 PM. Drivers today are whoever drank least last night; nobody drives before noon."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "All day",
+          "what": "A: home recovery day",
+          "detail": "Sleep, a big brunch, leftovers, movies. Optional evening walk.",
+          "where": null,
+          "cost": 15,
+          "tag": "core",
+          "opt": [
+            "A"
+          ]
+        },
+        {
+          "t": "10:30 AM",
+          "what": "Check out (B) or sleep in (C)",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "opt": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "11:00 AM",
+          "what": "Dim sum brunch in Chinatown",
+          "detail": "Shrimp har gow, pork siu mai, veggie dumplings. The best hangover food in the city. Expect a New Year's line; put your name in.",
+          "where": "MingHin Cuisine, 2168 S Archer Ave, Chicago IL",
+          "cost": 20,
+          "tag": "core",
+          "opt": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "1:00 PM",
+          "what": "Lincoln Park: Zoo, Conservatory and North Avenue Beach",
+          "detail": "The zoo and the warm, tropical Conservatory glasshouse are free; check New Year's Day hours. Walk to North Avenue Beach for the frozen-lake skyline view.",
+          "where": "Lincoln Park Conservatory, 2391 N Stockton Dr, Chicago IL",
+          "cost": 0,
+          "tag": "core",
+          "opt": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "t": "3:30 PM",
+          "what": "B: drive home",
+          "detail": "Home about 7:45 PM.",
+          "where": null,
+          "cost": 12,
+          "tag": "anchor",
+          "driver": "D1",
+          "opt": [
+            "B"
+          ]
+        },
+        {
+          "t": "4:45 PM",
+          "what": "C: ZooLights at Lincoln Park Zoo",
+          "detail": "Runs through Jan 3, 4:30–9 PM, last entry 8 PM; Jan 1 is not on the closed list. Check tickets at lpzoo.org.",
+          "where": "Lincoln Park Zoo, Chicago IL",
+          "cost": 5,
+          "tag": "flex",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "6:30 PM",
+          "what": "C: dinner at Harold's Chicken",
+          "detail": "Chicago's fried-chicken institution: order a half white with mild sauce. Several locations; pick the nearest.",
+          "where": "Harold's Chicken Shack Chicago",
+          "cost": 15,
+          "tag": "core",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "8:00 PM",
+          "what": "C: Kingston Mines blues, or Second City comedy",
+          "detail": "Kingston Mines: two stages of Chicago blues, a cover charge and late hours (check Jan 1). Second City lists a Best of The Second City show on Jan 1 (tickets from about $40–65).",
+          "where": "Kingston Mines, 2548 N Halsted St, Chicago IL",
+          "cost": 30,
+          "tag": "core",
+          "opt": [
+            "C"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "MingHin Cuisine",
+          "what": "Dim sum: shrimp har gow, pork siu mai, char siu bao",
+          "veg": "Veg dumplings, turnip cakes, greens",
+          "where": "MingHin Cuisine, 2168 S Archer Ave, Chicago IL"
+        },
+        {
+          "name": "Harold's Chicken",
+          "what": "Half white, mild sauce, fries on the bottom",
+          "veg": "Fries and sides; the veg friend eats better at MingHin",
+          "where": "Harold's Chicken Shack Chicago"
+        }
+      ],
+      "skip": "C: skip ZooLights first.",
+      "backup": "Extreme cold: swap the zoo for the Conservatory only, plus the Art Institute or Field Museum (check New Year's Day hours).",
+      "book": [
+        "Second City tickets for Jan 1 (Option C, optional)",
+        "Hotel second night (Option C)"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "A: home day",
+            15
+          ],
+          [
+            "B: brunch, transit, snack, road dinner",
+            45
+          ],
+          [
+            "C: brunch, transit, ZooLights, dinner, show",
+            75
+          ]
+        ],
+        "note": "C's second hotel night is in the option table."
+      }
+    },
+    {
+      "id": "d9",
+      "plan": "p2",
+      "n": 9,
+      "date": "2027-01-02",
+      "dow": "Sat",
+      "label": "Jan 2",
+      "title": "Milwaukee on the way home, or a send-off in Minneapolis",
+      "tagline": "C drives home through Milwaukee's best brewery tour and frozen custard. A and B choose a home day or a Minneapolis night before the flight.",
+      "stops": [
+        "chi",
+        "mke",
+        "wr"
+      ],
+      "overnight": "Home, or an MSP airport hotel (A or B bonus)",
+      "drive": "C: about 270 miles, about 4h30 with stops",
+      "legs": [
+        {
+          "from": "Chicago hotel",
+          "to": "Wisconsin welcome center, Kenosha",
+          "miles": 60,
+          "time": "1h",
+          "driver": "D1",
+          "route": "I-94 W/N",
+          "note": "City driving."
+        },
+        {
+          "from": "Kenosha",
+          "to": "Lakefront Brewery, Milwaukee",
+          "miles": 40,
+          "time": "40 min",
+          "driver": "D2",
+          "route": "I-94 N",
+          "note": "Daylight."
+        },
+        {
+          "from": "Milwaukee",
+          "to": "Home",
+          "miles": 175,
+          "time": "2h50",
+          "driver": "D3",
+          "route": "I-41 N, US-10 W, I-39, WI-54 W",
+          "note": "D3 until dark (about 4:30 PM), then D1."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "10:00 AM",
+          "what": "C: check out and head north",
+          "detail": "",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D1",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "12:00 PM",
+          "what": "C: Lakefront Brewery tour",
+          "detail": "Known for one of the country's most entertaining brewery tours: about 50 minutes with beer samples, $16–17 on weekends. Book ahead.",
+          "where": "Lakefront Brewery, 1872 N Commerce St, Milwaukee WI",
+          "cost": 17,
+          "tag": "anchor",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "1:00 PM",
+          "what": "C: lunch in Lakefront's beer hall",
+          "detail": "Fried cheese curds and Wisconsin pub plates.",
+          "where": "Lakefront Brewery, 1872 N Commerce St, Milwaukee WI",
+          "cost": 18,
+          "tag": "core",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "2:15 PM",
+          "what": "C: Milwaukee Art Museum and the lakefront",
+          "detail": "See Calatrava's winged building from outside (free).",
+          "where": "Milwaukee Art Museum, 700 N Art Museum Dr, Milwaukee WI",
+          "cost": 0,
+          "tag": "flex",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "3:00 PM",
+          "what": "C: Milwaukee Public Market, Third Ward",
+          "detail": "Snack hall with seafood, spices and sweets.",
+          "where": "Milwaukee Public Market, 400 N Water St, Milwaukee WI",
+          "cost": null,
+          "tag": "flex",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "4:00 PM",
+          "what": "C: Kopp's frozen custard",
+          "detail": "The Milwaukee custard stand; check the flavor of the day. Pick the location on your way to the highway.",
+          "where": "Kopp's Frozen Custard, Milwaukee WI",
+          "cost": 7,
+          "tag": "core",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "4:30 PM",
+          "what": "C: drive home",
+          "detail": "Home about 7:30 PM. Pack for the flight.",
+          "where": null,
+          "cost": null,
+          "tag": "core",
+          "driver": "D3",
+          "opt": [
+            "C"
+          ]
+        },
+        {
+          "t": "All day",
+          "what": "A or B: home day",
+          "detail": "Sleep in, pack, a farewell dinner at home or a Wisconsin Rapids favorite.",
+          "where": null,
+          "cost": 20,
+          "tag": "core",
+          "opt": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "t": "Bonus",
+          "what": "A or B: Minneapolis send-off night",
+          "detail": "Drive to Minneapolis midday (3h15). Minnehaha Falls frozen solid (free), the Stone Arch Bridge, then an airport-area hotel so the Jan 3 flight is a 10-minute ride. Adds about $35–60 per person.",
+          "where": "Minnehaha Falls, Minneapolis MN",
+          "cost": null,
+          "tag": "flex",
+          "opt": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Lakefront Brewery beer hall",
+          "what": "Cheese curds, pub plates",
+          "veg": "Curds and veggie plates",
+          "where": "Lakefront Brewery, 1872 N Commerce St, Milwaukee WI"
+        },
+        {
+          "name": "Kopp's Frozen Custard",
+          "what": "Custard, flavor of the day",
+          "veg": "Yes",
+          "where": "Kopp's Frozen Custard, Milwaukee WI"
+        }
+      ],
+      "skip": "C: skip the Art Museum, then the Public Market.",
+      "backup": "Snow on I-41: take I-94 W and I-39 N through Madison instead, both interstates.",
+      "book": [
+        "Lakefront Brewery tour, Jan 2 around noon (Option C)"
+      ],
+      "cost": {
+        "lines": [
+          [
+            "A or B: home day",
+            20
+          ],
+          [
+            "C: tour, lunch, custard, extra gas",
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d10",
+      "plan": "p2",
+      "n": 10,
+      "date": "2027-01-03",
+      "dow": "Sun",
+      "label": "Jan 3",
+      "title": "Fly home from Minneapolis",
+      "tagline": "D1 drives the crew to MSP.",
+      "stops": [
+        "wr",
+        "msp"
+      ],
+      "overnight": "Dallas (crew); D1 drives home",
+      "drive": "About 195 miles each way",
+      "legs": [
+        {
+          "from": "Home",
+          "to": "MSP airport",
+          "miles": 195,
+          "time": "3h15",
+          "driver": "D1",
+          "route": "WI-54 W, I-94 W",
+          "note": "Leave 5h45 before departure: drive plus 2 hours at the airport plus 30 minutes for snow."
+        }
+      ],
+      "schedule": [
+        {
+          "t": "Departure −5:45",
+          "what": "Leave Wisconsin Rapids",
+          "detail": "Check 511wi.gov and 511mn.org first.",
+          "where": null,
+          "cost": null,
+          "tag": "anchor",
+          "driver": "D1"
+        },
+        {
+          "t": "If the flight is after 4 PM",
+          "what": "Mall of America or Minnehaha Falls",
+          "detail": "Both are about 10 minutes from MSP. The mall opens at 11 AM on Sundays.",
+          "where": "Mall of America, Bloomington MN",
+          "cost": null,
+          "tag": "flex"
+        },
+        {
+          "t": "Departure −2:00",
+          "what": "Airport drop-off",
+          "detail": "Terminal 1 or 2 by airline.",
+          "where": "Minneapolis-Saint Paul International Airport",
+          "cost": null,
+          "tag": "anchor"
+        }
+      ],
+      "food": [],
+      "skip": "",
+      "backup": "Storm forecast: leave the night before and stay at an airport hotel.",
+      "book": [],
+      "cost": {
+        "lines": [
+          [
+            "Gas share",
+            10
+          ]
+        ],
+        "note": "Outside the Plan 2 average."
+      }
+    }
+  ],
+  "plan2Options": [
+    {
+      "id": "A",
+      "name": "Night Owl",
+      "nights": 0,
+      "lodgingPP": 0,
+      "totalPP": 193,
+      "perDay": 65,
+      "fit": "4–5 people on a tight budget",
+      "how": "No hotel. Park at CTA Rosemont, party until about 1:15 AM, one person stays completely sober, nap 2–3 hours at the Belvidere Oasis, home about 9:30 AM on Jan 1.",
+      "pros": "Cheapest by far. Jan 2 is free for a Minneapolis send-off night.",
+      "cons": "One person (realistically D1, the snow driver) cannot drink at their own favorite bar. The 2–6 AM roads on New Year's are the most dangerous of the year. Jan 1 is mostly lost to sleep."
+    },
+    {
+      "id": "B",
+      "name": "One Night",
+      "nights": 1,
+      "lodgingPP": 55,
+      "totalPP": 278,
+      "perDay": 93,
+      "fit": "4–8 people",
+      "how": "Hotel on Dec 31 near a Blue Line stop (Rosemont/O'Hare, or Oak Park/Forest Park, which is closer to Taylor Street). Train both ways, dim sum and Lincoln Park on Jan 1, home by evening.",
+      "pros": "Nobody drives after drinking. Stays near the $100 average.",
+      "cons": "Only half a day in Chicago on Jan 1."
+    },
+    {
+      "id": "C",
+      "name": "Two Nights",
+      "nights": 2,
+      "lodgingPP": 100,
+      "totalPP": 380,
+      "perDay": 127,
+      "fit": "Best with 6–12 people sharing rooms",
+      "how": "Hotel or an Airbnb near a Blue Line stop for Dec 31 and Jan 1. A full Jan 1 in Chicago (dim sum, Lincoln Park, ZooLights, blues or Second City) and Milwaukee on the way home Jan 2.",
+      "pros": "The best experience. Plan 1 runs about $9 a day under budget, which keeps the whole trip near $103 a day.",
+      "cons": "About $27 a day over the cap for these three days; New Year's hotels fill early."
+    }
+  ],
+  "headcount": [
+    {
+      "people": "4",
+      "car": "All 4 in the Tucson",
+      "rooms": "1 hotel room, 2 queens",
+      "pick": "B, or C if budget allows"
+    },
+    {
+      "people": "5",
+      "car": "All 5 (tight, so soft bags)",
+      "rooms": "1 room if the hotel allows 5, otherwise a suite or 2 rooms",
+      "pick": "B or C"
+    },
+    {
+      "people": "6–8",
+      "car": "5 from home; the rest meet in Chicago",
+      "rooms": "2 rooms, or one Airbnb near a Blue Line stop",
+      "pick": "C"
+    },
+    {
+      "people": "9–12",
+      "car": "5 from home; the rest meet in Chicago",
+      "rooms": "3 rooms or a large Airbnb; book this week",
+      "pick": "C, or B"
+    }
+  ],
+  "budget": {
+    "plan1": [
+      {
+        "day": "d1",
+        "pp": 25
+      },
+      {
+        "day": "d2",
+        "pp": 151
+      },
+      {
+        "day": "d3",
+        "pp": 112
+      },
+      {
+        "day": "d4",
+        "pp": 157
+      },
+      {
+        "day": "d5",
+        "pp": 67
+      },
+      {
+        "day": "d6",
+        "pp": 33
+      }
+    ],
+    "plan1Total": 545,
+    "plan1Avg": 91,
+    "outside": [
+      {
+        "day": "d0",
+        "pp": 18
+      },
+      {
+        "day": "d10",
+        "pp": 10
+      }
+    ],
+    "plan2": {
+      "A": 193,
+      "B": 278,
+      "C": 380
+    },
+    "tripAvg": {
+      "A": 82,
+      "B": 91,
+      "C": 103
+    },
+    "notes": [
+      "Trip average is Days 1–9 (Dec 25–Jan 2) per person per day.",
+      "C drops to about $122 a day by skipping skating; Second City instead of Kingston Mines adds about $25.",
+      "Pickup and drop-off days (Dec 24, Jan 3) are about $28 per person in gas and snacks, outside the averages."
+    ],
+    "plan2Days": {
+      "A": {
+        "d7": 158,
+        "d8": 15,
+        "d9": 20
+      },
+      "B": {
+        "d7": 213,
+        "d8": 45,
+        "d9": 20
+      },
+      "C": {
+        "d7": 208,
+        "d8": 125,
+        "d9": 47
+      }
+    },
+    "plan2DaysNote": "Per person per day by option, lodging included (B: $55 room on Dec 31; C: $50 room on each of Dec 31 and Jan 1)."
+  },
+  "booking": [
+    {
+      "by": "Dec 10",
+      "task": "Waterpark resort for Dec 28: 1 night, 2 queens, passes for 4 on both days",
+      "plan": "p1",
+      "link": "https://www.wisdells.com"
+    },
+    {
+      "by": "Dec 10",
+      "task": "House on the Rock tickets for Dec 28 (the season's last day)",
+      "plan": "p1",
+      "link": "https://www.thehouseontherock.com/buy-tickets/"
+    },
+    {
+      "by": "Dec 12",
+      "task": "Packers Hall of Fame + Classic stadium tour for Dec 27, late morning",
+      "plan": "p1",
+      "link": "https://www.packers.com/lambeau-field/stadium-tours"
+    },
+    {
+      "by": "Dec 12",
+      "task": "Granite Peak night lift tickets and rentals for Dec 26",
+      "plan": "p1",
+      "link": "https://www.skigranitepeak.com/lift-tickets"
+    },
+    {
+      "by": "Dec 15",
+      "task": "Group headcount and A/B/C vote (send the texts)",
+      "plan": "p2",
+      "link": null
+    },
+    {
+      "by": "Dec 15",
+      "task": "Wrigleyville bar crawl tickets (each person buys their own)",
+      "plan": "p2",
+      "link": "https://do312.com/events/2026/12/31/chicago-nye-2027-bar-crawl-wrigleyville-s-new-year-s-eve-party-10-bars-tickets"
+    },
+    {
+      "by": "Dec 15",
+      "task": "Call Taylor Street Tap about New Year's Eve cover, tickets and capacity",
+      "plan": "p2",
+      "link": null
+    },
+    {
+      "by": "Dec 16",
+      "task": "Chicago hotel near a Blue Line stop (B or C); check Rosemont garage rules (A)",
+      "plan": "p2",
+      "link": null
+    },
+    {
+      "by": "Dec 20",
+      "task": "Lakefront Brewery tour for Jan 2 around noon (C)",
+      "plan": "p2",
+      "link": "https://lakefrontbrewery.com/brewery-tours/our-famous-tour"
+    },
+    {
+      "by": "Dec 20",
+      "task": "Second City for Jan 1 (C, optional)",
+      "plan": "p2",
+      "link": "https://www.choosechicago.com/event/best-of-the-second-city/2027-01-01"
+    },
+    {
+      "by": "Dec 23",
+      "task": "Stevens Point Brewery tour for Dec 30 (call 715-344-9310)",
+      "plan": "p1",
+      "link": "https://www.pointbeer.com/visit/"
+    },
+    {
+      "by": "Dec 23",
+      "task": "Groceries for Dec 24–25 and a case of Spotted Cow",
+      "plan": "p1",
+      "link": null
+    },
+    {
+      "by": "Dec 23",
+      "task": "Flight numbers, airlines and landing times from the crew",
+      "plan": "p1",
+      "link": null
+    },
+    {
+      "by": "Dec 30",
+      "task": "Tank full, washer fluid, phone chargers, snow kit in the car",
+      "plan": "p2",
+      "link": null
+    }
+  ],
+  "nyeSafety": [
+    "Buddy system: nobody walks alone after 10 PM.",
+    "Share live location in the group chat for the night.",
+    "Lost the group? Meet at Taylor Street Tap's front door at the next full hour.",
+    "Nobody drives after drinking. Options B and C leave the car parked until the next afternoon.",
+    "Eat a real dinner before the crawl, and drink water between rounds.",
+    "Keep phone, ID and card in a front pocket or crossbody bag. A power bank saves the night in the cold.",
+    "Option A: the driver drinks nothing, naps before the long leg, keeps the tailpipe clear of snow and cracks a window."
+  ],
+  "sources": [
+    {
+      "name": "Packers 2026 schedule (Dec 25 at Chicago, noon CT, Netflix)",
+      "url": "https://www.packers.com/news/packers-announce-2026-schedule"
+    },
+    {
+      "name": "House on the Rock Christmas season dates, hours and price",
+      "url": "https://www.thehouseontherock.com/exhibits/christmas/"
+    },
+    {
+      "name": "Lambeau Field stadium tours",
+      "url": "https://www.packers.com/lambeau-field/stadium-tours"
+    },
+    {
+      "name": "Lambeau Field holiday hours",
+      "url": "https://www.packers.com/lambeau-field/holiday-hours-of-operation"
+    },
+    {
+      "name": "Titletown Ariens Hill tubing",
+      "url": "https://www.titletown.com/visit/tubing"
+    },
+    {
+      "name": "Granite Peak lift tickets (2026–27 opening and night skiing)",
+      "url": "https://www.skigranitepeak.com/lift-tickets"
+    },
+    {
+      "name": "Granite Peak prices on OnTheSnow",
+      "url": "https://www.onthesnow.com/wisconsin/granite-peak-ski-area/lift-tickets"
+    },
+    {
+      "name": "Hmong and Asian flavors around Wausau (Travel Wisconsin)",
+      "url": "https://www.travelwisconsin.com/article/food-and-drink/exploring-hmong-and-asian-flavors-around-wausau"
+    },
+    {
+      "name": "Best pho spots (Visit Wausau)",
+      "url": "https://www.visitwausau.com/blog/post/best-pho-spots/"
+    },
+    {
+      "name": "Rotary Winter Wonderland, Marshfield",
+      "url": "https://www.travelwisconsin.com/events/rotary-winter-wonderland"
+    },
+    {
+      "name": "Wisconsin holiday lights guide (Rotary Winter Wonderland dates and Christmas hours)",
+      "url": "https://www.northshorefamilyadventures.com/holiday-guides/wisconsin-holiday-lights"
+    },
+    {
+      "name": "Central Wisconsin light displays (Wylee World, Konkols)",
+      "url": "https://www.stevenspointarea.com/blog/stories/post/where-to-find-christmas-light-displays-in-central-wisconsin/"
+    },
+    {
+      "name": "Stevens Point Brewery visits and tours",
+      "url": "https://www.pointbeer.com/visit/"
+    },
+    {
+      "name": "Wisconsin State Capitol tours",
+      "url": "https://capitoltours.wi.gov/"
+    },
+    {
+      "name": "Green Bay eateries (Travel Wisconsin)",
+      "url": "https://www.travelwisconsin.com/article/culinary-experiences/escape-the-cold-9-green-bay-eateries-to-watch-the-packer-game"
+    },
+    {
+      "name": "Christkindlmarket 2026 dates (Chicago Sun-Times)",
+      "url": "https://chicago.suntimes.com/things-to-do/2026/11/20/christkindlmarket-daley-plaza-wrigleyville-aurora"
+    },
+    {
+      "name": "ZooLights at Lincoln Park Zoo",
+      "url": "https://www.lpzoo.org/event/zoolights/"
+    },
+    {
+      "name": "CTA free rides on New Year's Eve 2025 (Time Out)",
+      "url": "https://www.timeout.com/chicago/news/you-can-ride-cta-trains-and-buses-for-free-today-and-tomorrow-123125"
+    },
+    {
+      "name": "Chicago's 2025 New Year's Eve on the Riverwalk (FOX 32)",
+      "url": "https://www.fox32chicago.com/news/chicago-rings-2026-along-riverwalk-music-fireworks-heightened-security"
+    },
+    {
+      "name": "Wrigleyville New Year's Eve bar crawl 2026 (Do312)",
+      "url": "https://do312.com/events/2026/12/31/chicago-nye-2027-bar-crawl-wrigleyville-s-new-year-s-eve-party-10-bars-tickets"
+    },
+    {
+      "name": "Taylor Street Tap listing (MapQuest)",
+      "url": "https://www.mapquest.com/us/illinois/taylor-street-tap-387536097"
+    },
+    {
+      "name": "Best bars in Little Italy (Time Out)",
+      "url": "https://www.timeout.com/chicago/bars/the-best-bars-in-little-italy-and-university-village"
+    },
+    {
+      "name": "Best of The Second City on Jan 1, 2027 (Choose Chicago)",
+      "url": "https://www.choosechicago.com/event/best-of-the-second-city/2027-01-01"
+    },
+    {
+      "name": "Lakefront Brewery tour",
+      "url": "https://lakefrontbrewery.com/brewery-tours/our-famous-tour"
+    },
+    {
+      "name": "Wisconsin gas prices, early December 2026",
+      "url": "https://www.aol.com/articles/wisconsins-average-unleaded-gas-price-180800112.html"
+    },
+    {
+      "name": "Great Wolf Lodge Wisconsin Dells day passes",
+      "url": "https://www.greatwolf.com/wisconsin-dells/daypass"
+    }
+  ],
+  "sourceNote": "Restaurant picks not listed in Sources (Lou Malnati's, MingHin, Harold's, Kingston Mines, Greek Islands, Ian's Pizza, The Old Fashioned, Great Dane, Moosejaw, Red Eye, Kopp's, Spring Green General Store, Garrett Popcorn) are long-running local favorites from general knowledge. Confirm holiday-week hours before you go."
+}

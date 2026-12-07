@@ -1,0 +1,58 @@
+[
+  {
+    "id": "welcome",
+    "title": "Welcome to the Dallas crew",
+    "sendTo": "The 3 friends flying in from Dallas",
+    "when": "Now",
+    "body": "Yo, so hyped you're coming up! ❄️\nFull plan is here: [PLAN LINK]\nCan each of you send me:\n- airline\n- flight number\n- landing time at MSP\nThe airline tells me which terminal to pick you up at.\nMust-packs:\n- snow pants\n- swimsuit (waterpark night!)\n- ID\n- power bank\nSee you Thu Dec 24!"
+  },
+  {
+    "id": "nye-invite",
+    "title": "NYE in Chicago invite",
+    "sendTo": "Wider NYE group (5 to 12 people)",
+    "when": "Now, well before the Dec 15 deadline",
+    "body": "NYE in Chicago, who's in?\nHere's the Dec 31 plan:\n- Leave Wisconsin Rapids 7:30 AM, arrive about noon\n- Deep-dish lunch at Lou Malnati's, then Millennium Park, the Bean and the Maggie Daley skating ribbon\n- ~5 PM Christkindlmarket in Wrigleyville\n- 7-10 PM Wrigleyville NYE bar crawl\n- ~10:30 PM CTA to Taylor Street Tap, inside by 11 PM, midnight there\nReply by Tue Dec 15 with:\n1. In or out\n2. How many nights (0/1/2)\n3. Arriving from where"
+  },
+  {
+    "id": "lodging-vote",
+    "title": "Lodging vote A/B/C",
+    "sendTo": "Wider NYE group",
+    "when": "Right after the invite, so votes come in by Tue Dec 15",
+    "body": "Lodging vote for Chicago NYE! Reply A, B or C by Tue Dec 15.\nA) Night Owl: no hotel, party till ~1:15 AM, one sober driver, nap at the Belvidere Oasis, home ~9:30 AM Jan 1. About $65 per person per day all-in\nB) One Night: hotel Dec 31 near a Blue Line stop, Jan 1 dim sum + Lincoln Park, then drive home. Room about $55 per person when 4 share\nC) Two Nights: hotel Dec 31 + Jan 1, full day in Chicago, Milwaukee on Jan 2. Rooms about $100 per person total when 4 share\nHeadcount and nights decide it."
+  },
+  {
+    "id": "crawl-tickets",
+    "title": "Bar crawl tickets",
+    "sendTo": "Everyone confirmed for NYE",
+    "when": "Once headcount is known",
+    "body": "Headcount is locked, so bar crawl time!\nBuy your own ticket here: [CRAWL LINK]\nDo it soon. Prices rise as it sells (roughly $16-40).\nCrawl is Dec 31, 7-10 PM in Wrigleyville.\nCheck-in meet-up: [CHECK-IN SPOT] at [CHECK-IN TIME]\nBring a 21+ ID, it's required.\nScreenshot your ticket so it's easy to pull up."
+  },
+  {
+    "id": "nye-day-of",
+    "title": "NYE day-of rundown",
+    "sendTo": "Everyone going to Chicago",
+    "when": "Morning of Thu Dec 31",
+    "body": "It's NYE! Leaving Wisconsin Rapids at 7:30 AM, ETA Chicago about noon.\nIn the afternoon, find the core crew at [AFTERNOON MEETUP SPOT].\nBe at Taylor Street Tap (1358 W Taylor St) by 11 PM.\nCarry:\n- ID\n- Ventra app or card\n- charged phone + power bank\n- warm coat\n- some cash\nSee you all tonight!"
+  },
+  {
+    "id": "nye-safety",
+    "title": "NYE safety plan",
+    "sendTo": "Everyone going to Chicago",
+    "when": "Morning of Dec 31, right after the day-of rundown",
+    "body": "Quick safety stuff for tonight:\n- Buddy system, always know who yours is\n- Everybody share live location in this chat\n- If we get separated, meet at the front door of Taylor Street Tap at [MEET-UP TIME]\n- Nobody drives after drinking, no exceptions\n- Getting back: Blue Line from Racine. Rideshare surges after midnight, so don't count on it\nLook out for each other!"
+  },
+  {
+    "id": "jan1-plan",
+    "title": "Jan 1 brunch and checkout",
+    "sendTo": "Option B and C people",
+    "when": "Night of Dec 31 or morning of Jan 1",
+    "body": "Happy New Year! For the hotel crew:\nBrunch: [BRUNCH SPOT/TIME]\nCheckout: [CHECKOUT TIME]\nOption B people: after brunch we hit Lincoln Park Zoo, then drive home.\nOption C people: Chinatown dim sum, the zoo, then Second City or Kingston Mines tonight. Milwaukee tomorrow on the way home.\nDrink some water first!"
+  },
+  {
+    "id": "cost-split",
+    "title": "Settle up",
+    "sendTo": "Whole trip group",
+    "when": "After the trip",
+    "body": "Trip was amazing, thank you all!\nTotals are in. Your share per person: [TOTAL PER PERSON].\nPlease settle up through [SPLITWISE / VENMO] by [DATE].\nIf something looks off, message me and we'll sort it out.\nCan't wait for the next one."
+  }
+]

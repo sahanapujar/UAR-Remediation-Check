@@ -1,0 +1,378 @@
+{
+  "perPerson": [
+    {
+      "group": "Base layers",
+      "items": [
+        {
+          "item": "Thermal top, long-sleeve",
+          "qty": "2",
+          "note": "Merino or synthetic; cotton holds sweat and chills you."
+        },
+        {
+          "item": "Thermal bottoms",
+          "qty": "2",
+          "note": "Wear under jeans on ski night and cold walks."
+        },
+        {
+          "item": "Midweight base underwear",
+          "qty": "4",
+          "note": "Quick-dry fabric; swap daily to stay dry."
+        },
+        {
+          "item": "Sleepwear",
+          "qty": "1 set",
+          "note": "Cabin and hotel rooms can run chilly overnight."
+        }
+      ]
+    },
+    {
+      "group": "Outer layers",
+      "items": [
+        {
+          "item": "Insulated winter coat",
+          "qty": "1",
+          "note": "Rated for near zero; down or synthetic fill works."
+        },
+        {
+          "item": "Waterproof snow pants",
+          "qty": "1",
+          "note": "Not included with ski rental; buy or borrow. Needed for tubing too."
+        },
+        {
+          "item": "Fleece mid-layer",
+          "qty": "2",
+          "note": "Packs flat; adds warmth under your coat."
+        },
+        {
+          "item": "Windproof shell jacket",
+          "qty": "1",
+          "note": "Blocks Chicago lake wind on NYE walks."
+        }
+      ]
+    },
+    {
+      "group": "Feet",
+      "items": [
+        {
+          "item": "Waterproof insulated winter boots",
+          "qty": "1 pair",
+          "note": "Slush and salt on Chicago sidewalks; boots must stay dry."
+        },
+        {
+          "item": "Wool or ski socks",
+          "qty": "4 pairs",
+          "note": "Thin cotton socks cause blisters; wool keeps feet warm."
+        },
+        {
+          "item": "Fuzzy sleep socks",
+          "qty": "2 pairs",
+          "note": "For cabin floors and the hotel room."
+        },
+        {
+          "item": "Toe warmers",
+          "qty": "4 pairs",
+          "note": "Stick inside boots on ski night and tubing."
+        }
+      ]
+    },
+    {
+      "group": "Hands, head and face",
+      "items": [
+        {
+          "item": "Waterproof gloves or mittens",
+          "qty": "2 pairs",
+          "note": "Not included with ski rental; wet gloves end the day early."
+        },
+        {
+          "item": "Thin glove liners",
+          "qty": "2 pairs",
+          "note": "Wear under mittens for phone use and warmth."
+        },
+        {
+          "item": "Knit beanie",
+          "qty": "2",
+          "note": "Fits under helmet on ski night."
+        },
+        {
+          "item": "Neck gaiter or balaclava",
+          "qty": "2",
+          "note": "Protects face from wind chill near zero."
+        },
+        {
+          "item": "Ski goggles",
+          "qty": "1",
+          "note": "Not included with rentals; buy or borrow for ski night."
+        },
+        {
+          "item": "Chemical hand warmers",
+          "qty": "6",
+          "note": "Stick in gloves and pockets; buy a multipack in Dallas."
+        }
+      ]
+    },
+    {
+      "group": "Activity extras",
+      "items": [
+        {
+          "item": "Ice skates",
+          "qty": "0",
+          "note": "Skip: rent at Titletown and Maggie Daley Park"
+        },
+        {
+          "item": "Swimsuit",
+          "qty": "1",
+          "note": "Required for the indoor waterpark in Wisconsin Dells."
+        },
+        {
+          "item": "Slide sandals",
+          "qty": "1 pair",
+          "note": "Pool deck is wet; sneakers stay damp and smelly."
+        },
+        {
+          "item": "Quick-dry towel",
+          "qty": "1",
+          "note": "Resort towels may cost extra; check before arriving."
+        },
+        {
+          "item": "Waterproof phone pouch",
+          "qty": "1",
+          "note": "Keeps phone dry on slides and in the wave pool."
+        },
+        {
+          "item": "Small crossbody bag",
+          "qty": "1",
+          "note": "Hands-free and zippered; keep phone and cards close."
+        },
+        {
+          "item": "Comfortable flat shoes",
+          "qty": "1 pair",
+          "note": "You will walk many blocks; break them in first."
+        },
+        {
+          "item": "Going-out outfit with a warm layer",
+          "qty": "1",
+          "note": "Bars and midnight crowds run warm; layer under a coat."
+        },
+        {
+          "item": "Reusable water bottle",
+          "qty": "1",
+          "note": "Stay hydrated; dry air and cold hide thirst."
+        }
+      ]
+    },
+    {
+      "group": "Documents and money",
+      "items": [
+        {
+          "item": "Driver's license or state ID",
+          "qty": "1",
+          "note": "Bars scan IDs (21+); drivers must carry theirs"
+        },
+        {
+          "item": "Debit and credit cards",
+          "qty": "2",
+          "note": "Notify your bank of Wisconsin and Illinois travel."
+        },
+        {
+          "item": "Cash",
+          "qty": "$60",
+          "note": "Some Christmas market vendors and tip jars are cash only."
+        },
+        {
+          "item": "Printed or offline reservations",
+          "qty": "1 set",
+          "note": "Rural Wisconsin signal drops; save confirmations offline."
+        }
+      ]
+    },
+    {
+      "group": "Tech",
+      "items": [
+        {
+          "item": "Phone power bank",
+          "qty": "1",
+          "note": "Cold drains batteries fast; keep it inside your coat."
+        },
+        {
+          "item": "Charging cables",
+          "qty": "2",
+          "note": "Cold stiffens cheap cables; bring a spare."
+        },
+        {
+          "item": "Wireless earbuds",
+          "qty": "1",
+          "note": "Charge the case and keep it in an inside pocket."
+        },
+        {
+          "item": "Ventra app with fare loaded",
+          "qty": "1",
+          "note": "Chicago CTA trains; load fare before NYE."
+        },
+        {
+          "item": "Offline maps",
+          "qty": "1",
+          "note": "Download Wisconsin and Chicago maps for weak signal."
+        }
+      ]
+    },
+    {
+      "group": "Health and toiletries",
+      "items": [
+        {
+          "item": "Lip balm with SPF",
+          "qty": "3",
+          "note": "Dry air and wind chap lips fast."
+        },
+        {
+          "item": "Lotion or body moisturizer",
+          "qty": "1 travel bottle",
+          "note": "Winter air dries skin; liquids must be 3.4 oz or less."
+        },
+        {
+          "item": "Sunscreen SPF 30",
+          "qty": "1",
+          "note": "Snow glare burns; use on ski day."
+        },
+        {
+          "item": "Saline nasal spray",
+          "qty": "1",
+          "note": "Dry air causes stuffy noses and nosebleeds."
+        },
+        {
+          "item": "Pain relievers",
+          "qty": "1 bottle",
+          "note": "Ibuprofen helps sore muscles after the first ski day."
+        },
+        {
+          "item": "Prescription medication",
+          "qty": "Trip plus 3 days",
+          "note": "Carry on; pharmacies may close on Dec 25 and Jan 1."
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "group": "Shared gear",
+      "items": [
+        {
+          "item": "Large power bank, 20,000 mAh",
+          "qty": "1",
+          "note": "Charge overnight in car; shared backup for everyone."
+        },
+        {
+          "item": "Waterproof Bluetooth speaker",
+          "qty": "1",
+          "note": "Plays music on the drive and at the house."
+        },
+        {
+          "item": "Card games",
+          "qty": "2 decks",
+          "note": "Downtime at the house on Dec 25 and in the car."
+        },
+        {
+          "item": "Ziploc bags, gallon size",
+          "qty": "2 boxes",
+          "note": "Protect phones, cards, and snacks from melting snow."
+        },
+        {
+          "item": "Soft duffel bags",
+          "qty": "5",
+          "note": "Squish into Tucson gaps; skip hard suitcases."
+        },
+        {
+          "item": "Dry bags",
+          "qty": "2",
+          "note": "Keep wet ski gear separate from clean clothes."
+        },
+        {
+          "item": "Trash bags",
+          "qty": "1 box",
+          "note": "Bag wet and dirty clothes separately in the car."
+        },
+        {
+          "item": "Hand sanitizer",
+          "qty": "1 bottle",
+          "note": "Shared bottle for gas stations and crowded bars."
+        }
+      ]
+    }
+  ],
+  "carKit": [
+    {
+      "group": "Winter emergency kit",
+      "items": [
+        {
+          "item": "Snow brush and ice scraper",
+          "qty": "2",
+          "note": "Clear all windows, mirrors, and lights before driving."
+        },
+        {
+          "item": "Windshield washer fluid rated -20F",
+          "qty": "2 gallons",
+          "note": "Summer fluid freezes; buy -20F rated fluid."
+        },
+        {
+          "item": "Wool blankets",
+          "qty": "2",
+          "note": "Warmth if you sleep in the car at a highway oasis."
+        },
+        {
+          "item": "Small shovel",
+          "qty": "1",
+          "note": "Digs out tires from plowed snow piles."
+        },
+        {
+          "item": "Jumper cables",
+          "qty": "1 set",
+          "note": "Heavy gauge, at least 12 feet long."
+        },
+        {
+          "item": "LED flashlight with spare batteries",
+          "qty": "1",
+          "note": "A headlamp keeps both hands free."
+        },
+        {
+          "item": "Drinking water",
+          "qty": "1 gallon",
+          "note": "Keep inside the cabin; water freezes near zero."
+        },
+        {
+          "item": "Non-perishable snacks",
+          "qty": "2 days",
+          "note": "Granola bars, nuts, and jerky for long stretches."
+        },
+        {
+          "item": "Sand or cat litter",
+          "qty": "1 bag",
+          "note": "Traction under spinning tires; litter works well."
+        },
+        {
+          "item": "First aid kit",
+          "qty": "1",
+          "note": "Bandages, pain relievers, and blister pads."
+        },
+        {
+          "item": "Hand warmers",
+          "qty": "6",
+          "note": "Keep in glovebox for cold hands or stranded moments."
+        },
+        {
+          "item": "Tow strap",
+          "qty": "1",
+          "note": "Helps pull friends out; does not replace traction."
+        }
+      ]
+    }
+  ],
+  "snowDrivingTips": [
+    "Keep your tank above half so you can run the heater if stranded.",
+    "Accelerate and brake gently; sudden moves cause skids on ice.",
+    "Leave three to four times your normal following distance.",
+    "Brake early and smoothly before turns and stops.",
+    "Clear all snow off the roof, windows, and lights before every drive.",
+    "AWD helps you start moving, not stop; the Tucson still needs space.",
+    "If you skid, steer where you want the car to go.",
+    "Watch for black ice on bridges, overpasses, and shaded roads."
+  ]
+}
