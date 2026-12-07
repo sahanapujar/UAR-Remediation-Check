@@ -115,8 +115,8 @@
       "items": [
         {
           "item": "Ice skates",
-          "qty": "0",
-          "note": "Skip: rent at Titletown and Maggie Daley Park"
+          "qty": "rent",
+          "note": "Rent at Titletown and Maggie Daley Park; no need to pack"
         },
         {
           "item": "Swimsuit",
