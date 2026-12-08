@@ -2,10 +2,10 @@
 Generate a 100-account UAR test set with a known answer key.
 
 Outputs (sample_data/):
-  Access_Review_Decisions_SailPoint.xlsx  - review decisions (input 1)
-  AD_Group_Membership_Export.xlsx         - user -> direct MemberOf (input 2, source of truth)
-  AD_Group_Nesting_Export.xlsx            - group -> parent groups (input 3, Get-ADGroup -Properties MemberOf)
-  Expected_Results_AnswerKey.xlsx         - scenario + expected flag per review line (NOT an input; used by tests)
+  Sample_Review_Decisions.xlsx            - review decisions (input 1)
+  Sample_AD_Group_Membership.xlsx         - user -> direct MemberOf (input 2, source of truth)
+  Sample_AD_Group_Nesting.xlsx            - group -> parent groups (input 3, Get-ADGroup -Properties MemberOf)
+  Sample_Expected_Results.xlsx         - scenario + expected flag per review line (NOT an input; used by tests)
 """
 import random
 import pandas as pd
@@ -156,11 +156,11 @@ all_groups = sorted(set(REVIEWABLE) | set(NOISE) | set(NESTING) | {p for v in NE
 nest_rows = [dict(GroupName=g, DistinguishedName=DN(g), MemberOf=";".join(DN(p) for p in NESTING.get(g, [])))
              for g in all_groups]
 
-pd.DataFrame(review).to_excel(OUT + "Access_Review_Decisions_SailPoint.xlsx", sheet_name="Decisions", index=False)
-pd.DataFrame(ad_rows).to_excel(OUT + "AD_Group_Membership_Export.xlsx", sheet_name="AD Export", index=False)
-pd.DataFrame(nest_rows).to_excel(OUT + "AD_Group_Nesting_Export.xlsx", sheet_name="Groups", index=False)
+pd.DataFrame(review).to_excel(OUT + "Sample_Review_Decisions.xlsx", sheet_name="Decisions", index=False)
+pd.DataFrame(ad_rows).to_excel(OUT + "Sample_AD_Group_Membership.xlsx", sheet_name="AD Export", index=False)
+pd.DataFrame(nest_rows).to_excel(OUT + "Sample_AD_Group_Nesting.xlsx", sheet_name="Groups", index=False)
 kdf = pd.DataFrame(key)
-kdf.to_excel(OUT + "Expected_Results_AnswerKey.xlsx", sheet_name="AnswerKey", index=False)
+kdf.to_excel(OUT + "Sample_Expected_Results.xlsx", sheet_name="AnswerKey", index=False)
 
 print(f"Accounts: {len(users)} ({len(deleted)} deleted from AD, {len(disabled)} disabled) + 4 AD-only")
 print(f"Review lines: {len(review)}")

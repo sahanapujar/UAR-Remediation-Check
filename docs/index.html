@@ -192,6 +192,7 @@ const splitGroups=v=>v==null||!String(v).trim()?[]:String(v).split(/[;|\n\r]+/).
 const REVOKE=new Set(["revoke","revoked","remove","removed","remediate","remediated","deny","denied","reject","rejected","delete","revocation","remove access"]);
 const APPROVE=new Set(["approve","approved","keep","retain","certify","certified","allow","allowed","maintain","accept","accepted"]);
 function classify(v){const s=String(v??'').trim().toLowerCase();
+  if(s.includes('exception')||s==='mitigated')return'Exception';
   if(REVOKE.has(s)||["revok","remov","reject","deni","deny"].some(w=>s.includes(w)))return'Revoke';
   if(APPROVE.has(s)||["approv","certif","keep","retain"].some(w=>s.includes(w)))return'Approve';return'Other'}
 
@@ -215,22 +216,26 @@ function reconcile(rv,ad,nest,ov){
     if(!nG||!nC)throw new Error(`Nesting file needs a group column and a MemberOf/parent column. Columns found: ${nc.join(', ')}`);
     for(const r of nest){const ch=normGroup(r[nG]);if(ch){const s=(parents[ch]??=new Set());splitGroups(r[nC]).forEach(x=>s.add(normGroup(x)))}}}
   const hasNest=Object.keys(parents).length>0;
+  const known=new Set([...mem].map(k=>k.split('\u0001')[1]));for(const ch in parents){known.add(ch);parents[ch].forEach(x=>known.add(x))}
+  const GNF="GROUP NOT FOUND IN AD - Check the group name, or whether this line belongs to another application";
   const inh=u=>{const paths={};const q=[...(direct[u]||[])].sort().map(g=>[g,[g]]);const seen=new Set(q.map(x=>x[0]));
     while(q.length){const [g,p]=q.shift();for(const pa of [...(parents[g]||[])].sort()){if(!seen.has(pa)){seen.add(pa);paths[pa]=[...p,pa];q.push([pa,[...p,pa]])}}}return paths};
   const cache={},out=[];
   for(const r of rv){const u=normUser(r[rU]),g=normGroup(r[rE]),dec=classify(r[rD]);const inA=accts.has(u);
     const dir=mem.has(u+'\u0001'+g);if(!(u in cache))cache[u]=hasNest?inh(u):{};const via=cache[u][g];const inh_=!!via;
-    let st,fl;
+    let st,fl;const gk=known.has(g);
     if(dec==='Revoke'){
       if(!inA)[st,fl]=["ACCOUNT NOT IN AD - Verify deletion/disablement evidence","REVIEW"];
+      else if(!gk)[st,fl]=[GNF,"REVIEW"];
       else if(dir&&inh_)[st,fl]=["NOT REMEDIATED - Still a direct member AND inherited via nested group","FAIL"];
       else if(dir)[st,fl]=["NOT REMEDIATED - Revoked access still present in AD","FAIL"];
       else if(inh_)[st,fl]=["NOT REMEDIATED - Direct membership removed but access still inherited via nested group","FAIL"];
       else[st,fl]=["REMEDIATED - Access removed","PASS"];
-    }else if(dec==='Approve'){
+    }else if(dec==='Approve'||dec==='Exception'){const kept=dec==='Exception'?'Approved with exception':'Approved access';
       if(!inA)[st,fl]=["ACCOUNT NOT IN AD - Approved access missing","REVIEW"];
-      else if(dir)[st,fl]=["RETAINED - Approved access present","PASS"];
-      else if(inh_)[st,fl]=["RETAINED - Approved access present via nested group only","PASS"];
+      else if(!gk)[st,fl]=[GNF,"REVIEW"];
+      else if(dir)[st,fl]=[`RETAINED - ${kept} present`,"PASS"];
+      else if(inh_)[st,fl]=[`RETAINED - ${kept} present via nested group only`,"PASS"];
       else[st,fl]=["APPROVED ACCESS MISSING - Removed without revoke decision","REVIEW"];
     }else[st,fl]=[`UNRECOGNIZED DECISION '${r[rD]}'`,"REVIEW"];
     out.push({acct:r[rU],ent:r[rE],decision:r[rD],u,g,cls:dec,inAD:inA?'Yes':'No',enabled:inA?(en[u]??''):'',direct:dir?'Yes':'No',
@@ -240,12 +245,13 @@ function reconcile(rv,ad,nest,ov){
   return{rows:out,dupes,cols:{rU,rE,rD,aU,aG,aEn,nG,nC},nGroups:Object.keys(parents).length,hasNestFile:!!nest}
 }
 
-function metrics(R){const rv=R.rows.filter(o=>o.cls==='Revoke'),ev=rv.filter(o=>o.inAD==='Yes'),ap=R.rows.filter(o=>o.cls==='Approve');
+function metrics(R){const gnf=o=>o.status.startsWith('GROUP NOT FOUND');
+  const rv=R.rows.filter(o=>o.cls==='Revoke'),ev=rv.filter(o=>o.inAD==='Yes'&&!gnf(o)),ap=R.rows.filter(o=>o.cls==='Approve'||o.cls==='Exception');
   const c=f=>rv.filter(f).length;
   return{total:R.rows.length,revoke:rv.length,pass:c(o=>o.flag==='PASS'),fail:c(o=>o.flag==='FAIL'),
     failDirect:c(o=>o.flag==='FAIL'&&o.direct==='Yes'),failNest:c(o=>o.flag==='FAIL'&&o.direct==='No'&&o.nested==='Yes'),
-    gone:c(o=>o.flag==='REVIEW'),rate:ev.length?ev.filter(o=>o.flag==='PASS').length/ev.length:null,
-    approve:ap.length,apMiss:ap.filter(o=>o.flag==='REVIEW').length,other:R.rows.filter(o=>o.cls==='Other').length,dupes:R.dupes}}
+    gone:c(o=>o.flag==='REVIEW'&&o.inAD==='No'),grpMiss:c(o=>o.flag==='REVIEW'&&gnf(o)),revReview:c(o=>o.flag==='REVIEW'),rate:ev.length?ev.filter(o=>o.flag==='PASS').length/ev.length:null,
+    approve:ap.length,apMiss:ap.filter(o=>o.flag==='REVIEW').length,apExc:ap.filter(o=>o.cls==='Exception').length,other:R.rows.filter(o=>o.cls==='Other').length,dupes:R.dupes}}
 
 /* ---------- UI ---------- */
 const files={review:null,ad:null,nest:null};let R=null,M=null;const show=new Set(['FAIL','REVIEW']);
@@ -268,7 +274,7 @@ $('clear').onclick=()=>{['review','ad','nest'].forEach(k=>setFile(k));$('out').h
 async function loadSample(){const msg=$('msg');msg.textContent='Loading sample…';
   try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('Sample file missing: '+u);return r.arrayBuffer()};
     const [a,b,c]=await Promise.all(['sample_review.csv','sample_ad.csv','sample_nesting.csv'].map(get));
-    setFile('review','Sample: Access_Review_Decisions_SailPoint.xlsx',a);setFile('ad','Sample: AD_Group_Membership_Export.xlsx',b);setFile('nest','Sample: AD_Group_Nesting_Export.xlsx',c);run();
+    setFile('review','Sample: Sample_Review_Decisions.xlsx',a);setFile('ad','Sample: Sample_AD_Group_Membership.xlsx',b);setFile('nest','Sample: Sample_AD_Group_Nesting.xlsx',c);run();
     msg.textContent='Showing the 100-account sample. Drop your own files to replace it.';
   }catch(e){msg.className='msg err';msg.textContent=e.message}}
 $('sample').onclick=loadSample;
@@ -278,13 +284,13 @@ function render(){$('out').hidden=$('detail').hidden=false;const bad=M.fail>0;
   $('v-h').className=bad?'bad':'ok';
   $('v-src').textContent=`${files.review.name.replace('Sample: ','')} vs ${files.ad.name.replace('Sample: ','')}`;
   $('v-warn').innerHTML=R.hasNestFile?'':'<div class="warn">No nesting file: only direct membership was checked. Access inherited through nested groups was not evaluated.</div>';
-  const F=[[M.revoke,'Revoke decisions',''],[M.pass,'Remediated','c-pass'],[M.fail,'Not remediated','c-fail'],[M.gone,'Account not in AD','c-rev'],[pct(M.rate),'Remediation rate','']];
+  const F=[[M.revoke,'Revoke decisions',''],[M.pass,'Remediated','c-pass'],[M.fail,'Not remediated','c-fail'],[M.revReview,'Needs review','c-rev'],[pct(M.rate),'Remediation rate','']];
   $('figs').innerHTML=F.map(([n,l,c])=>`<div class="fig1"><div class="fig-n ${c}">${esc(n)}</div><div class="fig-l">${esc(l)}</div></div>`).join('');
   const seg=(n,cls,t)=>n?`<div class="seg ${cls}" style="flex-grow:${n}" title="${esc(t)}: ${n}">${n}</div>`:'';
   const apPass=M.approve-M.apMiss;
   $('bars').innerHTML=`<div><div class="bar-h"><b>Revoke decisions</b><span>${M.revoke} lines</span></div>
-   <div class="bar">${seg(M.pass,'s-pass','Remediated')}${seg(M.failDirect,'s-direct','Still direct member')}${seg(M.failNest,'s-nest','Inherited via nested group')}${seg(M.gone,'s-rev','Account not in AD')}</div>
-   <div class="key"><span style="--c:var(--pass)">Remediated ${M.pass}</span><span style="--c:var(--fail)">Still a direct member ${M.failDirect}</span><span style="--c:var(--nest)">Still inherited via nested group ${M.failNest}</span><span style="--c:var(--rev)">Account not in AD ${M.gone}</span></div></div>
+   <div class="bar">${seg(M.pass,'s-pass','Remediated')}${seg(M.failDirect,'s-direct','Still direct member')}${seg(M.failNest,'s-nest','Inherited via nested group')}${seg(M.revReview,'s-rev','Needs review')}</div>
+   <div class="key"><span style="--c:var(--pass)">Remediated ${M.pass}</span><span style="--c:var(--fail)">Still a direct member ${M.failDirect}</span><span style="--c:var(--nest)">Still inherited via nested group ${M.failNest}</span><span style="--c:var(--rev)">Needs review ${M.revReview} (account not in AD ${M.gone}, group not found ${M.grpMiss})</span></div></div>
    <div><div class="bar-h"><b>Approve decisions</b><span>${M.approve} lines</span></div>
    <div class="bar" style="height:26px">${seg(apPass,'s-pass','Present')}${seg(M.apMiss,'s-rev','Missing')}</div>
    <div class="key"><span style="--c:var(--pass)">Approved and present ${apPass}</span><span style="--c:var(--rev)">Approved but missing ${M.apMiss}</span>${M.other?`<span style="--c:var(--rev)">Unrecognized decisions ${M.other}</span>`:''}</div></div>`;
@@ -312,16 +318,18 @@ function renderSum(){const c=R.cols;const rows=[
  ['Still a direct member',M.failDirect,'The user is still a direct member of the revoked group. The removal was never done, or was rolled back.','sub2'],
  ['Inherited only via nested group',M.failNest,'Direct membership was removed, but a group the user is in is nested inside the revoked group. A direct-only VLOOKUP misses these.','sub2'],
  ['Account not in AD (REVIEW)',M.gone,'The user ID is not in the AD export. Likely deleted, so access is probably gone, but collect deletion evidence before closing. Also check for an ID typo.','sub'],
- ['Remediation rate',pct(M.rate),'Remediated divided by revokes on accounts that still exist in AD. Deleted accounts are left out because they need evidence, not a pass or fail.',''],
- ['Approve decisions',M.approve,'Lines the reviewer certified to keep.',''],
- ['Approved but missing (REVIEW)',M.apMiss,'Approved, but the access or the account is not in AD. Not a control failure, but access changed outside the review.','sub'],
+ ['Group not found in AD (REVIEW)',M.grpMiss,'Revoked, but this group does not appear anywhere in the AD export, so the tool cannot tell whether it was removed. Check the group name, whether the line belongs to another application, and that the AD export is complete.','sub'],
+ ['Remediation rate',pct(M.rate),'Remediated divided by revokes on accounts that still exist in AD. Deleted accounts and groups not found in AD are left out because they need checking, not a pass or fail.',''],
+ ['Approve decisions',M.approve,'Lines the reviewer certified to keep, including approvals with an exception.',''],
+ ['Approved with exception',M.apExc,'Kept under an exception (for example IdentityIQ Allow Exception), usually with an expiry date. Checked like an approval: the access should still be present.','sub'],
+ ['Approved but missing (REVIEW)',M.apMiss,'Approved, but the access, the account or the group is not in AD. Not a control failure, but access changed outside the review.','sub'],
  ['Unrecognized decisions',M.other,'Decision values that are neither approve nor revoke, such as blank, Pending or Delegated. Each needs a manual look.',''],
  ['Duplicate user + entitlement lines',M.dupes,'The same user and group appear more than once in the review, possibly with conflicting decisions.',''],
  ['Columns used: review',`${c.rU} | ${c.rE} | ${c.rD}`,'User, entitlement and decision columns detected in the review file. Confirm they are right.',''],
  ['Columns used: AD',`${c.aU} | ${c.aG}${c.aEn?' | '+c.aEn:''}`,'User, group and enabled columns detected in the AD export.',''],
  ['Group nesting',R.hasNestFile?`${R.nGroups} groups indexed`:'Not provided','Without a nesting file, only direct membership is checked.',''],
  ['FAIL','','Revoked access is still present in AD, directly or inherited. Must be removed and re-tested.',''],
- ['REVIEW','','Cannot be closed automatically. Needs analyst judgment or evidence.',''],
+ ['REVIEW','','Cannot be closed automatically: account not in AD, group not found in AD, approved access missing, or an unreadable decision.',''],
  ['PASS','','AD matches the decision: revoked and gone, or approved and present.','']];
  $('sum').innerHTML=rows.map(([m,v,d,cl])=>`<tr class="${cl}"><td data-l="Metric">${['FAIL','REVIEW','PASS'].includes(m)?`<span class="flag ${m}">${m}</span>`:esc(m)}</td><td data-l="Value">${esc(v)}</td><td data-l="Meaning">${esc(d)}</td></tr>`).join('')}
 

@@ -4,12 +4,12 @@ import pandas as pd
 
 D = "sample_data/"
 OUT = "Remediation_Check_Q4-2026.xlsx"
-cmd = [sys.executable, "remediation_check.py", "--review", D + "Access_Review_Decisions_SailPoint.xlsx",
-       "--ad", D + "AD_Group_Membership_Export.xlsx", "--ad-nesting", D + "AD_Group_Nesting_Export.xlsx", "--out", OUT]
+cmd = [sys.executable, "remediation_check.py", "--review", D + "Sample_Review_Decisions.xlsx",
+       "--ad", D + "Sample_AD_Group_Membership.xlsx", "--ad-nesting", D + "Sample_AD_Group_Nesting.xlsx", "--out", OUT]
 subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
 res = pd.read_excel(OUT, sheet_name="Full Reconciliation", dtype=str)
-key = pd.read_excel(D + "Expected_Results_AnswerKey.xlsx", dtype=str)
+key = pd.read_excel(D + "Sample_Expected_Results.xlsx", dtype=str)
 res["k"] = res["Normalized User"] + "|" + res["Normalized Entitlement"].str.lower()
 key["k"] = key["sAMAccountName"].str.lower() + "|" + key["Entitlement"].str.lower()
 m = key.merge(res[["k", "Flag", "Remediation Status", "Nesting Path"]], on="k", how="left")

@@ -56,8 +56,8 @@ Each review record is evaluated and assigned one of three results:
 | Result | Description |
 |---|---|
 | **FAIL** | Access was marked for revocation but is still present in AD. This includes disabled accounts that retain the entitlement. |
-| **REVIEW** | Additional investigation or evidence is required. Examples include deleted accounts, missing approved access, or unrecognized review decisions. |
-| **PASS** | Current access matches the review decision. Revoked access is no longer present, or approved access remains in place. |
+| **REVIEW** | Additional investigation or evidence is required. Examples include accounts not found in AD, groups not found anywhere in the AD export (renamed group, a line from another application, or an incomplete export), missing approved access, or unrecognized review decisions. |
+| **PASS** | Current access matches the review decision. Revoked access is no longer present, or approved access remains in place. Approvals with an exception (for example IdentityIQ "Allow Exception") are checked the same way as approvals. |
 
 ### 3. Nested group validation
 

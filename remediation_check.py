@@ -4,7 +4,7 @@ SOX access-review remediation check (closed-loop validation).
 
 Inputs : 1) Review decisions export (SailPoint / any cert tool)  -> user, entitlement, decision
          2) AD export (source of truth)                          -> user, group membership
-Output : Excel workbook with Summary, Exceptions, Full Reconciliation, Unmatched rows.
+Output : Excel workbook with Summary, Exceptions, Full Reconciliation (and Duplicates, when any).
 
 Replaces the manual VLOOKUP: every "revoke" is checked against AD and flagged if still present.
 
@@ -87,6 +87,8 @@ def split_groups(v):
 
 def classify(v):
     s = str(v).strip().lower()
+    if "exception" in s or s == "mitigated":   # IdentityIQ "Allow Exception": access kept until an expiry date
+        return "Exception"
     if s in REVOKE_WORDS or any(w in s for w in ("revok", "remov", "reject", "deni", "deny")):
         return "Revoke"
     if s in APPROVE_WORDS or any(w in s for w in ("approv", "certif", "keep", "retain")):
@@ -143,6 +145,10 @@ def run(a):
             if child:
                 parents.setdefault(child, set()).update(norm_group(x) for x in split_groups(row[n_col]))
 
+    # Every group the AD side knows about. A review line whose group is in none of these
+    # cannot be checked (renamed group, other application, broken export) -> REVIEW, never PASS.
+    known_groups = {g for _, g in ad_members} | set(parents) | {p for ps in parents.values() for p in ps}
+
     direct_by_user = {}
     for u, g in ad_members:
         direct_by_user.setdefault(u, set()).add(g)
@@ -174,9 +180,13 @@ def run(a):
         inherited = via is not None
         in_ad = direct or inherited
         path_txt = " > ".join(via) if via else ""
+        group_known = g in known_groups
+        group_msg = "GROUP NOT FOUND IN AD - Check the group name, or whether this line belongs to another application"
         if dec == "Revoke":
             if not in_acct:
                 status, flag = "ACCOUNT NOT IN AD - Verify deletion/disablement evidence", "REVIEW"
+            elif not group_known:
+                status, flag = group_msg, "REVIEW"
             elif direct and inherited:
                 status, flag = "NOT REMEDIATED - Still a direct member AND inherited via nested group", "FAIL"
             elif direct:
@@ -185,20 +195,24 @@ def run(a):
                 status, flag = "NOT REMEDIATED - Direct membership removed but access still inherited via nested group", "FAIL"
             else:
                 status, flag = "REMEDIATED - Access removed", "PASS"
-        elif dec == "Approve":
+        elif dec in ("Approve", "Exception"):
+            kept = "Approved with exception" if dec == "Exception" else "Approved access"
             if not in_acct:
                 status, flag = "ACCOUNT NOT IN AD - Approved access missing", "REVIEW"
+            elif not group_known:
+                status, flag = group_msg, "REVIEW"
             elif direct:
-                status, flag = "RETAINED - Approved access present", "PASS"
+                status, flag = f"RETAINED - {kept} present", "PASS"
             elif inherited:
-                status, flag = "RETAINED - Approved access present via nested group only", "PASS"
+                status, flag = f"RETAINED - {kept} present via nested group only", "PASS"
             else:
                 status, flag = "APPROVED ACCESS MISSING - Removed without revoke decision", "REVIEW"
         else:
             status, flag = f"UNRECOGNIZED DECISION '{row[r_dec]}'", "REVIEW"
         rec = row.to_dict()
         rec.update({
-            "Normalized User": u, "Normalized Entitlement": g, "Decision Class": dec,
+            "Normalized User": u, "Normalized Entitlement": g,
+            "Decision Class": "Approve (exception)" if dec == "Exception" else dec,
             "Account In AD": "Yes" if in_acct else "No",
             "AD Account Enabled": ad_enabled.get(u, "") if in_acct else "",
             "Entitlement In AD": "Yes" if in_ad else "No",
@@ -216,11 +230,13 @@ def run(a):
     dupes = res[res.duplicated(["Normalized User", "Normalized Entitlement"], keep=False)]
 
     rev = res[res["Decision Class"] == "Revoke"]
-    rev_eval = rev[rev["Account In AD"] == "Yes"]
+    grp_missing = res["Remediation Status"].str.startswith("GROUP NOT FOUND")
+    acct_missing = res["Account In AD"] == "No"
+    rev_eval = rev[(rev["Account In AD"] == "Yes") & ~grp_missing.loc[rev.index]]
     rf = rev["Flag"]
     rd = res.loc[rev.index, "Direct Member"]
     ri = res.loc[rev.index, "Inherited Via Nesting"]
-    is_app = res["Decision Class"] == "Approve"
+    is_app = res["Decision Class"].isin(["Approve", "Approve (exception)"])
     D = "" # spacer
     summary = [
         ("Run timestamp", datetime.now().strftime("%Y-%m-%d %H:%M"), "When this check was run."),
@@ -244,14 +260,18 @@ def run(a):
          "The user is still a direct member of the revoked group. The removal was never done (or was rolled back)."),
         ("    of which inherited only via nested group", int(((rf == "FAIL") & (rd == "No") & (ri == "Yes")).sum()),
          "The direct membership was removed, but the user is still in another group nested inside the revoked group, so they still get the access. A direct-only VLOOKUP misses these. See the Nesting Path column."),
-        ("  Account not in AD (REVIEW)", int((rf == "REVIEW").sum()),
+        ("  Account not in AD (REVIEW)", int(((rf == "REVIEW") & acct_missing.loc[rev.index]).sum()),
          "Revoked, but the user ID is not in the AD export at all. Likely deleted or terminated, so access is probably gone, but get deletion evidence (ticket, AD deletion log) before closing. Also check for an ID typo."),
+        ("  Group not found in AD (REVIEW)", int(((rf == "REVIEW") & grp_missing.loc[rev.index]).sum()),
+         "Revoked, but this group does not appear anywhere in the AD export, so the tool cannot tell whether it was removed. Check the group name (renamed, or a display name instead of the AD name), whether the line belongs to another application, and that the AD export is complete."),
         ("Revoke remediation rate (accounts present in AD)",
          f"{(rev_eval['Flag'] == 'PASS').mean():.1%}" if len(rev_eval) else "n/a",
-         "Remediated (PASS) divided by revoke decisions where the account still exists in AD. Deleted accounts are left out because they need evidence, not a pass/fail."),
-        ("Approve decisions", int(is_app.sum()), "Lines the reviewer certified to keep."),
+         "Remediated (PASS) divided by revoke decisions where the account still exists in AD. Deleted accounts and groups not found in AD are left out because they need checking, not a pass/fail."),
+        ("Approve decisions", int(is_app.sum()), "Lines the reviewer certified to keep, including approvals with an exception."),
+        ("  of which approved with exception", int((res["Decision Class"] == "Approve (exception)").sum()),
+         "Kept under an exception (for example IdentityIQ 'Allow Exception'), usually with an expiry date. Checked like an approval: the access should still be present."),
         ("  Approved access missing / account missing (REVIEW)", int((is_app & (res["Flag"] == "REVIEW")).sum()),
-         "Approved, but the access (or the whole account) is not in AD. Not a control failure, but it means access changed outside the review: removed without a revoke, account deleted, or a group rename."),
+         "Approved, but the access, the account or the group is not in AD. Not a control failure, but it means access changed outside the review: removed without a revoke, account deleted, or a group rename."),
         ("Unrecognized decisions", int((res["Decision Class"] == "Other").sum()),
          "Decision values the script could not read as approve or revoke (blank, Pending, Delegated, etc.). Each needs a manual look."),
         ("Duplicate user+entitlement lines in review", len(dupes),
@@ -262,7 +282,7 @@ def run(a):
         (D, D, D),
         ("FLAG LEGEND", D, D),
         ("FAIL (red)", D, "Revoked access is still present in AD, directly or inherited. Must be remediated and re-tested."),
-        ("REVIEW (yellow)", D, "Cannot be auto-closed. Needs analyst judgment or evidence: deleted account, approved access missing, unreadable decision."),
+        ("REVIEW (yellow)", D, "Cannot be auto-closed. Needs analyst judgment or evidence: account not in AD, group not found in AD, approved access missing, unreadable decision."),
         ("PASS (green)", D, "Matches the decision: revoked and gone, or approved and present."),
     ]
     write(a.out, summary, exc, res, dupes)
