@@ -96,7 +96,7 @@ AD membership data can be retrieved using:
 ```powershell
 Get-ADUser -Filter * -Properties MemberOf,Enabled |
   Select-Object SamAccountName, Enabled, @{n='MemberOf';e={$_.MemberOf -join ';'}} |
-  Export-Csv ad_membership.csv -NoTypeInformation
+  Export-Csv ad_membership.csv -NoTypeInformation -Encoding UTF8
 ```
 
 Group nesting information can be retrieved using:
@@ -104,7 +104,7 @@ Group nesting information can be retrieved using:
 ```powershell
 Get-ADGroup -Filter * -Properties MemberOf |
   Select-Object Name, @{n='MemberOf';e={$_.MemberOf -join ';'}} |
-  Export-Csv ad_group_nesting.csv -NoTypeInformation
+  Export-Csv ad_group_nesting.csv -NoTypeInformation -Encoding UTF8
 ```
 
 The `-join ';'` step matters: without it, `Export-Csv` writes `Microsoft.ActiveDirectory.Management.ADPropertyValueCollection` instead of the actual group list.
