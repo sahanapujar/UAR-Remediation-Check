@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winter Trip 2026</title>
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -140,6 +141,22 @@ button{min-height:44px;cursor:pointer}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:800;background:var(--soft)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;border-bottom:2px solid var(--line);padding:6px 0}.stack td{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:8px;border:0;padding:4px 12px}.stack td::before{content:attr(data-l);font-weight:800}}
+/* live + suggestions */
+.banner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:16px 0 12px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--gold) 16%,var(--ground));border:1px solid color-mix(in srgb,var(--gold) 55%,var(--ground))}
+.banner[hidden]{display:none}
+.banner b{font-weight:800}
+.banner select,.banner input,.sgform input,.sgform select,.sgform textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink)}
+.banner input[type=number]{width:6em}
+.banner .note{flex:1 1 14em}
+.livenote{font-size:14px;color:var(--muted);margin:0 0 10px}
+.done{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--pine);color:var(--onplan);font-size:13px;font-weight:700}
+.chk input:disabled+label{cursor:default}
+.sug{margin-top:14px}
+.sgform{display:grid;gap:8px}
+.sgform label{font-weight:700;font-size:14px;margin-top:4px}
+.sgform textarea{min-height:110px;resize:vertical;width:100%}
+.sgform input,.sgform select{width:100%}
+.sgprev{white-space:pre-wrap;font-size:14px;background:var(--soft);border-radius:8px;padding:10px 12px;margin:0}
 /* prep */
 .bkgrid{max-width:900px}
 .pkhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:32px 0 12px}
@@ -176,13 +193,19 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 14p
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="strip" id="strip"><div class="wrap" style="padding:0;max-width:none"><div class="track" id="track"></div></div></div>
 </div>
-<nav class="nav" aria-label="Sections"><div class="wrap"><a href="#days">Days</a><a href="#budget">Budget</a><a href="#prep">Prep</a><a href="#texts">Texts</a><a href="#sources">Sources</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="wrap"><a href="#days">Days</a><a href="#budget">Budget</a><a href="#prep">Prep</a><a href="#texts">Texts</a><a href="#suggest">Suggest</a><a href="#sources">Sources</a></div></nav>
 <main>
+<div class="wrap"><div class="banner" id="groupbanner" hidden></div></div>
 <section id="days" class="wrap" aria-live="polite"><div id="day"></div></section>
-<section id="crew" class="wrap"><h2>Crew and driving rules</h2><p class="muted">Rename the drivers; every badge in the plan updates.</p><div class="crew" id="crewform"></div><div class="two" id="rules"></div></section>
+<section id="crew" class="wrap"><h2>Crew and driving rules</h2><p class="muted">Rename the drivers; every badge in the plan updates.</p><p class="livenote" id="crewnote"></p><div class="crew" id="crewform"></div><div class="two" id="rules"></div></section>
 <section id="budget" class="wrap"><h2>Budget per person</h2><div id="budgetbox"></div></section>
 <section id="prep" class="wrap"><h2>Prep</h2><div id="prepbox"></div></section>
 <section id="texts" class="wrap"><h2>Group texts</h2><p class="muted">Ready to send. Fill in the [BRACKETS] first.</p><div class="texts" id="textbox"></div></section>
+<section id="suggest" class="wrap"><h2>Suggest a change</h2><p>Spotted something to change? A suggestion never changes the plan by itself. The host reviews every one, and only approved changes get made.</p>
+<div class="two"><div class="card"><h3>Comment on the page</h3><p id="sg-cmnote" class="muted"></p><button type="button" class="btn" id="sg-comment" hidden>Suggest a change</button><p id="sg-host" class="muted" hidden>You're the host: suggestions arrive as comments on this page. Review them, then tell Claude which ones to apply.</p></div>
+<div class="card"><h3>Or send it to the group chat</h3><form class="sgform" id="sg-form" novalidate><label for="sg-name">Your name</label><input id="sg-name" type="text" maxlength="40" autocomplete="name">
+<label for="sg-where">Which part</label><select id="sg-where"></select><label for="sg-text">Your suggestion</label><textarea id="sg-text" maxlength="1000"></textarea>
+<div class="row"><button type="submit" class="btn">Copy message</button><span class="hint" id="sg-status" role="status"></span></div><pre class="sgprev" id="sg-prev" hidden></pre></form></div></div></section>
 </main>
 <footer class="foot" id="sources"><div class="wrap" id="footbox"></div></footer>
 <div class="toast" id="toast" role="status"><span id="toastmsg"></span><button type="button" id="toastundo">Undo</button></div>
@@ -294,7 +317,7 @@ function renderDay(animate) {
   const mx = Math.max(1, ...d.cost.lines.map(l => l[1]));
   const bars = d.cost.lines.map(l => { const m = /^([ABC]):/.exec(l[0]); return `<div class="cbar${m && m[1] !== optId ? ' dim' : ''}"><span>${esc(l[0])}</span><span class="b"><i data-w="${(l[1] / mx * 100).toFixed(1)}"></i></span><span class="v">${money(l[1])}</span></div>`; }).join('');
   $('day').innerHTML = `<div class="dayhead"><div><div class="no">Day ${d.n} &middot; ${esc(d.dow)} ${esc(d.label)}</div><h2>${esc(d.title)}</h2><p>${esc(d.tagline)}</p>
-    <div class="chips"><span class="chip"><b>Overnight:</b> ${esc(d.overnight)}</span><span class="chip"><b>Driving:</b> ${esc(d.drive)}</span></div></div>
+    <div class="chips"><span class="chip"><b>Overnight:</b> ${esc(d.overnight)}</span><span class="chip"><b>Driving:</b> ${esc(d.drive)}</span></div><button type="button" class="btn sug" id="daysug">Suggest a change to this day</button></div>
     ${p2 ? `<div><p style="font-weight:800;margin-bottom:6px">Lodging option</p>${optControl('dayopt')}</div>` : ''}</div>
     <div class="cols"><div><h3>Schedule</h3><ol class="sched">${sched}</ol></div>
     <div class="aside"><h3>Drives</h3><div class="card">${legs}</div><h3>Food</h3>${food}
@@ -302,6 +325,7 @@ function renderDay(animate) {
     <h3 style="margin-top:20px">Cost per person</h3>${bars}<div class="total"><span>${p2 ? 'Option ' + esc(optId) + ' total' : 'Total'}</span><span>${money(dayTotal(d))}</span></div>${d.cost.note ? `<p class="muted">${esc(d.cost.note)}</p>` : ''}</div></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.cbar i').forEach(i => i.style.width = i.dataset.w + '%')));
   const o = $('dayopt'); if (o) o.addEventListener('click', optClick);
+  const sb = $('daysug'); if (sb) sb.addEventListener('click', () => suggestAt($('day'), dayLabel(d)));
 }
 function go(i, setHash) {
   i = Math.max(0, Math.min(days.length - 1, i));
@@ -323,6 +347,7 @@ function renderCrew() {
     const c = crew.find(x => x.code === m[1]); c.name = e.target.value.trim() || c.code;
     const o = {}; crew.forEach(x => o[x.code] = x.name); store.set('crew', o);
     document.querySelectorAll('[data-drv]').forEach(b => b.textContent = drvName(b.dataset.drv));
+    if (LIVE.on && LIVE.owner && LIVE.fresh.crew) { clearTimeout(LIVE.crewT); LIVE.crewT = setTimeout(() => liveWrite('status/crew', o), 900); }
   });
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   $('rules').innerHTML = `<div class="card"><h3>Driver rules</h3>${ul(T.meta.driverRules)}</div><div class="card"><h3>Flex rules</h3>${ul(T.meta.flexRules)}</div><div class="card"><h3>Snow driving tips</h3>${ul(PK.snowDrivingTips)}</div>`;
@@ -355,15 +380,16 @@ function packHtml(list, pre) {
 }
 function renderPrep() {
   packKeys.length = 0;
-  const book = T.booking.map((b, i) => `<div class="chk"><input type="checkbox" id="pk-bk${i}" data-k="bk${i}"${ticks['bk' + i] ? ' checked' : ''}><label for="pk-bk${i}"><span class="by">By ${esc(b.by)}</span> &middot; ${esc(b.task)}</label></div>${b.link ? `<div class="chk" style="border:0;padding:0"><span></span><a href="${url(b.link)}" target="_blank" rel="noopener" style="margin:-6px 0 6px;display:inline-block">Open link</a></div>` : ''}`).join('');
-  $('prepbox').innerHTML = `<h3>Booking checklist</h3><div class="prog" id="prog-bk"></div><div class="bkgrid">${book}</div>
+  const lock = bkLocked(), shared = LIVE.on && LIVE.loaded.book;
+  const book = T.booking.map((b, i) => `<div class="chk"><input type="checkbox" id="pk-bk${i}" data-k="bk${i}"${bkDone(i) ? ' checked' : ''}${lock ? ' disabled' : ''}><label for="pk-bk${i}"><span class="by">By ${esc(b.by)}</span> &middot; ${esc(b.task)}${shared && bkDone(i) ? '<span class="done">Booked</span>' : ''}</label></div>${b.link ? `<div class="chk" style="border:0;padding:0"><span></span><a href="${url(b.link)}" target="_blank" rel="noopener" style="margin:-6px 0 6px;display:inline-block">Open link</a></div>` : ''}`).join('');
+  $('prepbox').innerHTML = `<h3>Booking checklist</h3><div class="prog" id="prog-bk"></div><p class="livenote" id="livenote"></p><div class="bkgrid">${book}</div>
     <div class="pkhead"><h3>Packing</h3><div class="prog" id="prog-pk"></div><button type="button" class="btn" id="resetticks">Reset ticks</button></div>
     <div class="pk"><div><h3>Per person</h3>${packHtml(PK.perPerson, 'a')}</div><div><h3>Shared</h3>${packHtml(PK.shared, 'b')}<h3>Car kit</h3>${packHtml(PK.carKit, 'c')}</div></div>`;
-  progress();
+  progress(); liveText();
 }
 function progress() {
   const n = ks => ks.filter(k => ticks[k]).length;
-  $('prog-bk').textContent = `${n(bookKeys)} of ${bookKeys.length} booked`; $('prog-pk').textContent = `${n(packKeys)} of ${packKeys.length} packed`;
+  $('prog-bk').textContent = `${T.booking.filter((b, i) => bkDone(i)).length} of ${bookKeys.length} booked`; $('prog-pk').textContent = `${n(packKeys)} of ${packKeys.length} packed`;
 }
 let toastTimer;
 function toast(msg, undo) {
@@ -372,10 +398,139 @@ function toast(msg, undo) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 7000);
 }
 function bindPrep() {
-  $('prepbox').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; if (e.target.checked) ticks[k] = 1; else delete ticks[k]; store.set('ticks', ticks); progress(); });
+  $('prepbox').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+    if (k.startsWith('bk') && LIVE.on && LIVE.loaded.book) {
+      if (!LIVE.owner) { e.target.checked = !e.target.checked; return; }
+      if (!LIVE.fresh.book) { e.target.checked = !e.target.checked; toast('Still syncing with the shared list; try again in a moment.'); return; }
+      const key = bkKey(T.booking[+k.slice(2)]), nb = { ...LIVE.book };
+      if (e.target.checked) nb[key] = true; else delete nb[key];
+      LIVE.book = nb; liveWrite('status/bookings', nb); progress(); return;
+    }
+    if (e.target.checked) ticks[k] = 1; else delete ticks[k]; store.set('ticks', ticks); progress(); });
   $('prepbox').addEventListener('click', e => { if (e.target.id !== 'resetticks') return;
     const prev = ticks; ticks = {}; store.set('ticks', ticks); renderPrep();
     toast('Ticks cleared.', () => { ticks = prev; store.set('ticks', ticks); renderPrep(); }); });
+}
+
+// ---------- live host updates (db) ----------
+const LIVE = { db: null, owner: false, on: false, failed: false, timer: 0, crewT: 0, cm: null,
+  book: {}, crew: null, group: null, loaded: { book: false, crew: false, group: false }, fresh: { book: false, crew: false, group: false } };
+const bkKey = b => 'b' + [...String(b.task)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36);
+function bkDone(i) { return (LIVE.on && LIVE.loaded.book) ? !!LIVE.book[bkKey(T.booking[i])] : !!ticks['bk' + i]; }
+function bkLocked() { return LIVE.on && LIVE.loaded.book && !LIVE.owner; }
+const writing = {};
+async function liveWrite(path, body) {
+  const w = writing[path] || (writing[path] = { busy: false, next: null });
+  w.next = body; if (w.busy) return;
+  w.busy = true;
+  while (w.next) {
+    const b = w.next; w.next = null;
+    try { await LIVE.db.doc(path).set(b); toast('Saved. Everyone signed in sees it now.'); }
+    catch (e) {
+      const code = e && e.code;
+      if (code === 'invalid_argument') { LIVE.owner = false; toast('Only the host can change shared items.'); guard('prep', renderPrep); applyCrew(); renderBanner(); }
+      else if (code === 'quota_exceeded') toast('The shared list is full; tell the host.');
+      else toast('Could not save right now. Try again in a moment.');
+    }
+  }
+  w.busy = false;
+}
+function liveText() {
+  const msg = !LIVE.on ? (window.claude ? 'Ticks and names are saved on this device only. Sign in to claude.ai to see the host’s live updates.' : 'Offline copy: ticks and names are saved on this device only.')
+    : LIVE.failed ? 'Live updates can’t be reached right now; showing what was last saved.'
+    : LIVE.owner ? 'You’re the host: booking ticks, crew names and the group decision you set update live for everyone signed in.'
+    : 'Live from the host. Only the host changes these; use Suggest a change to propose an edit.';
+  ['livenote', 'crewnote'].forEach(id => { const el = $(id); if (el) el.textContent = msg; });
+}
+function applyCrew() {
+  const sh = LIVE.on && LIVE.loaded.crew && LIVE.crew;
+  crew.forEach(c => {
+    const v = sh && typeof LIVE.crew[c.code] === 'string' ? LIVE.crew[c.code].trim().slice(0, 40) : '';
+    if (v) c.name = v;
+    const inp = $('crew-' + c.code); if (!inp) return;
+    if (document.activeElement !== inp) inp.value = c.name;
+    inp.readOnly = !!(LIVE.on && LIVE.loaded.crew && !LIVE.owner);
+  });
+  document.querySelectorAll('[data-drv]').forEach(b => b.textContent = drvName(b.dataset.drv));
+}
+function renderBanner() {
+  const el = $('groupbanner'); if (!el) return;
+  const g = LIVE.group || {}, opt = /^[ABC]$/.test(g.option) ? g.option : '';
+  const n = Number.isFinite(+g.headcount) && +g.headcount > 0 ? Math.min(99, Math.round(+g.headcount)) : 0;
+  const note = typeof g.note === 'string' ? g.note.slice(0, 140) : '';
+  if (LIVE.on && LIVE.owner && LIVE.loaded.group) {
+    el.hidden = false; el.onclick = null;
+    el.innerHTML = `<b>Group decision</b><label>Chicago option <select id="gd-opt"><option value="">Undecided</option>${T.plan2Options.map(o => `<option value="${esc(o.id)}"${o.id === opt ? ' selected' : ''}>${esc(o.id)}: ${esc(o.name)}</option>`).join('')}</select></label>
+      <label>Going <input id="gd-n" type="number" min="0" max="99" inputmode="numeric" value="${n || ''}"></label><input class="note" id="gd-note" type="text" maxlength="140" placeholder="Note for the group (optional)" value="${esc(note)}" aria-label="Note for the group"><button type="button" class="btn" id="gd-save">Save for everyone</button>`;
+    $('gd-save').onclick = () => {
+      if (!LIVE.fresh.group) { toast('Still syncing; try again in a moment.'); return; }
+      const o = $('gd-opt').value, c = Math.max(0, Math.min(99, Math.round(+$('gd-n').value || 0)));
+      const body = { option: /^[ABC]$/.test(o) ? o : '', headcount: c, note: $('gd-note').value.trim().slice(0, 140) };
+      LIVE.group = body; liveWrite('status/group', body);
+    };
+    return;
+  }
+  if (!opt && !n && !note) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `<b>Group decision</b>${opt ? `<span>Chicago: option ${esc(opt)}, ${esc(OPT_NAMES[opt])}</span>` : ''}${n ? `<span>${n} going</span>` : ''}${note ? `<span>${esc(note)}</span>` : ''}${opt && opt !== optId ? `<button type="button" class="btn" data-o="${esc(opt)}">Show option ${esc(opt)}</button>` : ''}`;
+  el.onclick = optClick;
+}
+function applyLive(key) {
+  if (key === 'book') guard('prep', renderPrep);
+  else if (key === 'crew') guard('crew', applyCrew);
+  else if (key === 'group') guard('banner', renderBanner);
+  liveText();
+}
+async function startLive() {
+  let db = null, user = null;
+  try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) { liveText(); return; }
+  try { user = await window.claude.use('user'); } catch (e) { user = null; }
+  try { LIVE.owner = !!(user && await user.isOwner()); } catch (e) { LIVE.owner = false; }
+  LIVE.db = db; LIVE.on = true;
+  LIVE.timer = setTimeout(() => { if (!LIVE.fresh.book && !LIVE.fresh.crew && !LIVE.fresh.group) { LIVE.failed = true; liveText(); } }, 10000);
+  const sub = (path, key) => db.doc(path).onSnapshot(snap => {
+    const d = snap.exists ? snap.data() : null;
+    LIVE[key] = d ? { ...d } : (key === 'book' ? {} : null);
+    LIVE.loaded[key] = true;
+    if (!snap.metadata.fromCache) { LIVE.fresh[key] = true; LIVE.failed = false; clearTimeout(LIVE.timer); }
+    applyLive(key);
+  }, () => { clearTimeout(LIVE.timer); LIVE.failed = true; liveText(); });
+  try { sub('status/bookings', 'book'); sub('status/crew', 'crew'); sub('status/group', 'group'); }
+  catch (e) { LIVE.on = false; }
+  liveText(); renderBanner();
+}
+
+// ---------- suggestions ----------
+const dayLabel = d => `${d.label}: ${shortTitle(d)}`;
+function renderSuggest() {
+  $('sg-where').innerHTML = ['Whole trip', ...days.map(dayLabel), 'Budget', 'Chicago lodging (A/B/C)', 'Packing list', 'Group texts'].map(x => `<option>${esc(x)}</option>`).join('');
+  $('sg-name').value = store.get('sgname', '');
+  $('sg-cmnote').textContent = 'Checking whether you can comment here…';
+  $('sg-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('sg-name').value.trim(), where = $('sg-where').value, text = $('sg-text').value.trim();
+    if (!name || !text) { $('sg-status').textContent = 'Add your name and a suggestion first.'; return; }
+    store.set('sgname', name);
+    const msg = `Trip plan suggestion from ${name}\nPart: ${where}\n${text}`;
+    const pre = $('sg-prev'); pre.textContent = msg; pre.hidden = false;
+    try { await navigator.clipboard.writeText(msg); $('sg-status').textContent = 'Copied. Paste it in the group chat for the host.'; }
+    catch (err) { try { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e2) {} $('sg-status').textContent = 'Selected. Press Ctrl/Cmd+C, then paste it in the group chat.'; }
+  });
+  $('sg-comment').addEventListener('click', () => suggestAt($('suggest'), 'Whole trip'));
+}
+async function initComments() {
+  try { LIVE.cm = window.claude && window.claude.use ? await window.claude.use('comments') : null; } catch (e) { LIVE.cm = null; }
+  let owner = false; try { const u = window.claude && window.claude.use ? await window.claude.use('user') : null; owner = !!(u && await u.isOwner()); } catch (e) {}
+  $('sg-comment').hidden = !LIVE.cm; $('sg-host').hidden = !(LIVE.cm && owner);
+  $('sg-cmnote').textContent = LIVE.cm ? 'Opens claude.ai’s comment box on that spot. Your name is attached automatically, and the host sees it in the page’s comments.'
+    : 'Commenting isn’t available in this view (it needs a signed-in account with comment access). Use the group-chat message instead.';
+}
+async function suggestAt(el, label) {
+  if (LIVE.cm) { try { const r = await LIVE.cm.openComposer({ element: el }); if (r && r.opened) return; } catch (e) {} }
+  const sel = $('sg-where'); if (sel) sel.value = label;
+  $('suggest').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(() => { const t = $('sg-name').value ? $('sg-text') : $('sg-name'); if (t) t.focus({ preventScroll: true }); }, reduce ? 0 : 400);
 }
 
 // ---------- texts ----------
@@ -417,6 +572,7 @@ guard('head', renderHead); guard('snow', renderSnow); guard('strip', renderStrip
 guard('day', () => renderDay(false)); guard('crew', renderCrew); guard('budget', renderBudget);
 guard('prep', () => { renderPrep(); bindPrep(); }); guard('texts', renderTexts); guard('foot', renderFoot);
 guard('route', () => { fromHash(); moveCar(true); });
+guard('suggest', renderSuggest); guard('live', () => { startLive(); initComments(); });
 }
 </script>
 </body>
